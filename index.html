@@ -349,7 +349,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
       <p id="home-sub">Kompetisi akademik antarkelompok</p>
       <ul class="feats">
         <li><span class="ic" data-ic="shuffle"></span><div><b>Paket soal acak</b><small>Tiap kelompok mendapat soal berbeda atau urutan berbeda.</small></div></li>
-        <li><span class="ic" data-ic="clock"></span><div><b>Waktu terukur</b><small>15–30 soal dalam 15–30 menit, terkirim otomatis saat waktu habis.</small></div></li>
+        <li><span class="ic" data-ic="clock"></span><div><b>Waktu terukur</b><small>15–30 soal dalam 15–120 menit, terkirim otomatis saat waktu habis.</small></div></li>
         <li><span class="ic" data-ic="chart"></span><div><b>Penilaian otomatis</b><small>Nilai & peringkat langsung tersedia untuk panitia.</small></div></li>
       </ul>
     </div>
@@ -873,7 +873,7 @@ async function sessionForm(s){
     '<form id="sf">'+
     '<div class="row3"><label class="f">Nama Sesi<input name="nama" required maxlength="80" value="'+esc(v.nama)+'" placeholder="cth. Babak Penyisihan – Sesi 1"></label>'+
     '<label class="f">Jumlah Soal<input name="jumlah" type="number" min="15" max="30" required value="'+v.jumlah+'"><span class="h">15–30 soal</span></label>'+
-    '<label class="f">Durasi (menit)<input name="durasi" type="number" min="15" max="30" required value="'+v.durasi+'"><span class="h">15–30 menit</span></label></div>'+
+    '<label class="f">Durasi (menit)<input name="durasi" type="number" min="15" max="120" required value="'+v.durasi+'"><span class="h">15–120 menit</span></label></div>'+
     '<label class="f">Paket Soal<select name="paket"><option value="">Semua soal di bank</option>'+S.bank.paket.map(p=>'<option'+(p===v.paket?' selected':'')+'>'+esc(p)+'</option>').join('')+'</select><span class="h">Diambil dari kolom "Paket" di sheet. Soal dengan paket kosong ikut di semua paket.</span></label>'+
     '<div class="lbl">Mode Pembagian Soal</div><div class="modecards">'+
     '<label><input type="radio" name="mode" value="ACAK"'+(v.mode!=='SAMA'?' checked':'')+'><div><b>Soal berbeda tiap kelompok</b><small>Setiap kelompok mendapat soal acak dari bank sesuai komposisi mapel.</small></div></label>'+
