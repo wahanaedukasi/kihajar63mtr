@@ -326,6 +326,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
 
   <div class="home-panel">
     <div class="auth-card">
+      <div id="srv-warn" class="alert bad hidden"></div>
       <div class="seg">
         <button type="button" data-tab="peserta" class="on"><span data-ic="users"></span> Peserta</button>
         <button type="button" data-tab="admin"><span data-ic="shield"></span> Admin</button>
@@ -478,9 +479,28 @@ function api(action,data){
         .withFailureHandler(e=>rej(fail((e&&e.message)||'Gagal terhubung ke server.'))).api(JSON.stringify(body));
     });
   }
-  return fetch(API_URL,{method:'POST',body:JSON.stringify(body)})
-    .then(r=>r.json(),()=>{throw fail('Gagal terhubung ke server. Periksa koneksi internet.')})
-    .then(r=>{if(!r.ok)throw fail(r.error);return r.data});
+  const done=r=>{if(!r||typeof r!=='object')throw fail('Respons server tidak valid.');if(!r.ok)throw fail(r.error);return r.data};
+  return fetch(API_URL,{method:'POST',body:JSON.stringify(body),redirect:'follow'})
+    .then(r=>r.text())
+    .then(t=>{try{return JSON.parse(t)}catch(e){throw 'fallback'}})
+    .catch(()=>jsonp(body))       // jalur cadangan bila fetch/CORS diblokir
+    .then(done);
+}
+const SERVER_ERR='Server Apps Script tidak merespons dengan benar. Panitia: pastikan Code.gs terbaru sudah di-Deploy sebagai "New version" dengan akses "Anyone", lalu fungsi setupSheet sudah dijalankan.';
+function jsonp(body){
+  return new Promise((res,rej)=>{
+    if(!navigator.onLine)return rej(new Error('Perangkat sedang offline. Periksa koneksi internet.'));
+    const cb='__lcc'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+    const s=document.createElement('script');
+    let fin=false;
+    const end=()=>{fin=true;clearTimeout(to);try{delete window[cb]}catch(e){window[cb]=undefined}s.remove()};
+    const to=setTimeout(()=>{if(!fin){end();rej(new Error(SERVER_ERR))}},25000);
+    window[cb]=d=>{end();res(d)};
+    s.onerror=()=>{if(!fin){end();rej(new Error(SERVER_ERR))}};
+    s.onload=()=>setTimeout(()=>{if(!fin){end();rej(new Error(SERVER_ERR))}},50); // termuat tapi bukan respons API
+    s.src=API_URL+'?callback='+cb+'&payload='+encodeURIComponent(JSON.stringify(body))+'&_='+Date.now();
+    document.body.appendChild(s);
+  });
 }
 
 /* ---------------- UI helpers ---------------- */
@@ -499,7 +519,8 @@ document.addEventListener('DOMContentLoaded',init);
 async function init(){
   hydrateIcons();
   bindHome();
-  api('publicInfo').then(applyInfo).catch(()=>{});
+  api('publicInfo').then(d=>{applyInfo(d);$('#srv-warn').classList.add('hidden')})
+    .catch(e=>{const w=$('#srv-warn');w.innerHTML=ic('alert')+'<div><b>Server belum terhubung.</b><br>'+esc(e.message)+'</div>';w.classList.remove('hidden')});
   if(S.admin&&S.admin.token){show('v-admin');adminGo('dash');return}
   if(S.peserta&&S.peserta.token){
     const cur=LS.get('lcc_cur');
