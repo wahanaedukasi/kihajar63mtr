@@ -259,6 +259,38 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
 .modal{position:fixed;inset:0;background:rgba(7,19,52,.55);backdrop-filter:blur(3px);z-index:100;display:grid;place-items:center;padding:18px;overflow:auto}
 .modal-card{background:#fff;border-radius:20px;width:100%;max-width:460px;padding:26px;box-shadow:0 30px 60px -20px rgba(7,19,52,.5);animation:pop .18s ease-out;max-height:calc(100vh - 36px);overflow:auto}
 .modal-card.wide{max-width:780px}
+.modal-card.xl{max-width:960px;padding:0;display:flex;flex-direction:column}
+.rv-head{padding:22px 26px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2;border-radius:20px 20px 0 0}
+.rv-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.rv-sum{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.rv-sum span{background:var(--b50);border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-size:13px;color:var(--mut)}
+.rv-sum b{color:var(--ink)}
+.rv-sum .big{background:var(--b600);border-color:var(--b600);color:#cfe0ff}.rv-sum .big b{color:#fff;font-size:15px}
+.rv-tabs{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.rv-tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 13px;font-weight:700;font-size:13px;color:var(--mut);cursor:pointer}
+.rv-tabs button.on{background:var(--b800);border-color:var(--b800);color:#fff}
+.rv-body{padding:16px 26px;display:grid;gap:12px;background:var(--bg)}
+.rv-item{background:#fff;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:14px;padding:16px 18px}
+.rv-item.ok{border-left-color:var(--ok)}.rv-item.no{border-left-color:var(--bad)}.rv-item.part{border-left-color:var(--gold)}.rv-item.blank{border-left-color:#B6BCC8}
+.rv-item.dirty{box-shadow:0 0 0 3px rgba(245,178,26,.35)}
+.rv-q{font-weight:600;white-space:pre-wrap;margin:8px 0 12px;color:var(--b950)}
+.rv-ans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rv-ans>div{border-radius:10px;padding:10px 12px;background:var(--b50);border:1px solid var(--line)}
+.rv-ans small{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:3px}
+.rv-ans .val{font-weight:700;font-size:15px;word-break:break-word}
+.rv-ans .val.empty{color:#9AA6BD;font-style:italic;font-weight:500}
+.rv-ans .key{background:var(--ok-l);border-color:#A7E3C9}
+.rv-ans .alt{display:inline-block;background:#fff;border:1px solid #A7E3C9;border-radius:6px;padding:1px 7px;margin:2px 4px 2px 0;font-size:14px}
+.rv-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.rv-ctl .lbl{margin-right:4px}
+.rv-ctl .btn.outline.on-ok,.rv-ctl .btn.outline.on-ok:hover{background:var(--ok);color:#fff;border-color:var(--ok)}
+.rv-ctl .btn.outline.on-no,.rv-ctl .btn.outline.on-no:hover{background:var(--bad);color:#fff;border-color:var(--bad)}
+.rv-ctl input::placeholder{color:#A3AEC4;font-weight:500;font-size:12px}
+.rv-ctl input{width:74px;border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;font-weight:700}
+.rv-ctl input:focus{outline:none;border-color:var(--b500)}
+.rv-ctl .pts{margin-left:auto;font-weight:800;color:var(--b700)}
+.rv-foot{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:14px 26px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-radius:0 0 20px 20px}
+@media (max-width:960px){.rv-ans{grid-template-columns:1fr}.rv-head,.rv-body,.rv-foot{padding-left:16px;padding-right:16px}.rv-ctl .pts{margin-left:0;width:100%}}
 @keyframes pop{from{transform:scale(.96);opacity:0}}
 .modal-card h3{font-size:20px;margin-bottom:10px}
 .modal-card p{color:var(--mut)}
@@ -508,7 +540,7 @@ function show(id){$$('.view').forEach(v=>v.classList.toggle('on',v.id===id));win
 function toast(msg,type){const t=document.createElement('div');t.className='toast '+(type||'');t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>{t.style.opacity=0;t.style.transition='.3s'},3600);setTimeout(()=>t.remove(),4000)}
 function loading(on,text){$('#loader').classList.toggle('hidden',!on);if(text)$('#loader-text').textContent=text}
 async function withBtn(btn,fn){if(!btn||btn.disabled)return;const h=btn.innerHTML;btn.disabled=true;btn.innerHTML='<span class="spin sm"></span> Memproses…';try{return await fn()}finally{btn.disabled=false;btn.innerHTML=h}}
-function modal(html,wide){const c=$('#modal-card');c.className='modal-card'+(wide?' wide':'');c.innerHTML=html;$('#modal').classList.remove('hidden');hydrateIcons(c)}
+function modal(html,wide){const c=$('#modal-card');c.className='modal-card'+(wide==='xl'?' xl':wide?' wide':'');c.innerHTML=html;$('#modal').classList.remove('hidden');hydrateIcons(c)}
 function closeModal(){$('#modal').classList.add('hidden');$('#modal-card').innerHTML=''}
 function confirmBox(title,msg,okText,danger){return new Promise(res=>{modal('<h3>'+esc(title)+'</h3><p>'+msg+'</p><div class="m-actions"><button class="btn outline" id="cf-no">Batal</button><button class="btn '+(danger?'danger':'primary')+'" id="cf-yes">'+esc(okText||'Ya, lanjutkan')+'</button></div>');$('#cf-no').onclick=()=>{closeModal();res(false)};$('#cf-yes').onclick=()=>{closeModal();res(true)}})}
 function errBox(msg){return '<div class="alert bad">'+ic('alert')+'<div>'+esc(msg)+'</div></div>'}
@@ -919,11 +951,16 @@ async function admHasil(){
   if(!S.hasilSesi||!list.some(s=>s.id===S.hasilSesi))S.hasilSesi=(list.find(s=>s.status==='Aktif')||list[0]).id;
   c.innerHTML=head('Hasil & Peringkat','Peringkat berdasarkan nilai, lalu waktu pengerjaan tercepat.','<button class="btn outline" id="h-csv">'+ic('download')+' Unduh CSV</button>')+
     '<div class="toolbar"><select class="inp" id="h-sesi" style="min-width:260px">'+list.map(s=>'<option value="'+esc(s.id)+'"'+(s.id===S.hasilSesi?' selected':'')+'>'+esc(s.nama)+' ('+s.status+')</option>').join('')+'</select>'+
-    '<button class="btn soft" id="h-ref">'+ic('refresh')+' Muat ulang</button><label class="switch"><input type="checkbox" id="h-auto" checked> Perbarui otomatis (20 dtk)</label></div><div id="h-box"></div>';
+    '<button class="btn soft" id="h-ref">'+ic('refresh')+' Muat ulang</button><button class="btn outline" id="h-regrade" title="Pakai kunci jawaban terbaru dari sheet">'+ic('check')+' Hitung ulang nilai</button><label class="switch"><input type="checkbox" id="h-auto" checked> Perbarui otomatis (20 dtk)</label></div><div id="h-box"></div>';
   $('#h-sesi').onchange=e=>{S.hasilSesi=e.target.value;loadHasil()};
   $('#h-ref').onclick=()=>loadHasil();
   $('#h-auto').onchange=e=>setAuto(e.target.checked);
   $('#h-csv').onclick=exportCSV;
+  $('#h-regrade').onclick=async e=>{
+    const b=e.currentTarget;
+    if(!(await confirmBox('Hitung ulang nilai?','Semua nilai di sesi ini dihitung ulang memakai <b>kunci jawaban terbaru</b> di Google Sheet. Koreksi manual yang sudah Anda berikan tetap dipertahankan.','Hitung ulang')))return;
+    withBtn(b,async()=>{try{const r=await A('adminRegradeSession',{sesiId:S.hasilSesi});toast(r.dihitung+' pengerjaan dihitung ulang, '+r.berubah+' nilai berubah.','ok');loadHasil(true)}catch(err){toast(err.message,'bad')}});
+  };
   setAuto(true);
   await loadHasil();
 }
@@ -945,10 +982,11 @@ async function loadHasil(silent){
           '<td><b>'+esc(r.kelompok)+'</b><div class="mut" style="font-size:12.5px">'+esc(r.anggota.join(', '))+'</div></td>'+
           '<td>'+(fin?'<span class="badge done">Selesai</span>':'<span class="badge live">Mengerjakan</span><div class="mut" style="font-size:12px;margin-top:4px">'+r.terjawab+'/'+r.total+' terjawab · sisa '+fmtDur(left)+'</div>')+'</td>'+
           '<td class="num" style="color:var(--ok);font-weight:700">'+(fin?r.benar:'—')+'</td><td class="num" style="color:var(--bad)">'+(fin?r.salah:'—')+'</td><td class="num mut">'+(fin?r.kosong:'—')+'</td>'+
-          '<td class="num"><span class="nilai">'+fmtNilai(r.nilai)+'</span></td><td class="num">'+fmtDur(r.durasiDetik)+'</td>'+
+          '<td class="num"><span class="nilai">'+fmtNilai(r.nilai)+'</span>'+(r.dikoreksi?'<div><span class="badge done" style="font-size:11px;margin-top:4px">'+r.dikoreksi+' dikoreksi</span></div>':'')+'</td><td class="num">'+fmtDur(r.durasiDetik)+'</td>'+
           '<td class="num">'+(r.pindahTab?'<span class="badge bad">'+r.pindahTab+'×</span>':'0')+'</td>'+
-          '<td><button class="btn outline sm" data-reset="'+esc(r.id)+'" title="Hapus pengerjaan agar kelompok dapat mengulang">Reset</button></td></tr>';
+          '<td style="white-space:nowrap">'+(fin?'<button class="btn primary sm" data-rev="'+esc(r.id)+'">'+ic('edit')+' Periksa</button> ':'')+'<button class="btn outline sm" data-reset="'+esc(r.id)+'" title="Hapus pengerjaan agar kelompok dapat mengulang">Reset</button></td></tr>';
       }).join('')+'</tbody></table></div>':emptyBox('Belum ada kelompok yang mengerjakan','Data akan muncul begitu kelompok menekan "Mulai".','users'));
+    $$('[data-rev]',box).forEach(b=>b.onclick=()=>withBtn(b,()=>openReview(b.dataset.rev)));
     $$('[data-reset]',box).forEach(b=>b.onclick=async()=>{
       const r=d.rows.find(x=>x.id===b.dataset.reset);
       if(!(await confirmBox('Reset pengerjaan?','Jawaban & nilai kelompok <b>'+esc(r.kelompok)+'</b> di sesi ini akan dihapus, dan mereka bisa mengerjakan ulang dengan paket soal baru.','Reset',true)))return;
@@ -965,6 +1003,81 @@ function exportCSV(){
   const blob=new Blob(['﻿'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Hasil - '+d.sesi.nama.replace(/[\\/:*?"<>|]/g,'')+'.csv';
   document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+
+/* ---------- Periksa & koreksi jawaban ---------- */
+async function openReview(id){
+  let d;
+  try{d=await A('adminAttemptDetail',{id:id})}catch(e){if(e.auth)return adminLogout(e.message);return toast(e.message,'bad')}
+  const R={d:d,pend:{},tab:d.items.some(i=>i.jenis==='ISIAN')?'isian':'semua'};
+  clearInterval(S.timers.hasil); // jeda refresh otomatis selama memeriksa
+  renderReview(R);
+}
+function rvEff(R,it){ // poin efektif (memperhitungkan perubahan yang belum disimpan)
+  const has=Object.prototype.hasOwnProperty.call(R.pend,it.id);
+  const v=has?R.pend[it.id]:it.manual;
+  if(v===null||v===undefined||v==='')return {pts:it.otomatis?it.poin:0,manual:false};
+  return {pts:Math.max(0,Math.min(it.poin,Number(v))),manual:true};
+}
+function renderReview(R){
+  const d=R.d,items=d.items.filter(i=>!i.hilang);
+  const isWrong=i=>rvEff(R,i).pts<i.poin;
+  const tabs=[['semua','Semua',items],['isian','Isian',items.filter(i=>i.jenis==='ISIAN')],['salah','Salah / Kosong',items.filter(isWrong)],['koreksi','Dikoreksi',items.filter(i=>rvEff(R,i).manual)]];
+  const cur=(tabs.find(t=>t[0]===R.tab)||tabs[0])[2];
+  const nPend=Object.keys(R.pend).length;
+  let skor=0;items.forEach(i=>skor+=rvEff(R,i).pts);
+  const nilai=d.maks?Math.round(skor/d.maks*10000)/100:0;
+  const fmtKey=it=>it.jenis==='PG'?esc(it.kunciTampil||it.kunci):String(it.kunci||'').split('|').filter(x=>x.trim()).map(k=>'<span class="alt">'+esc(k.trim())+'</span>').join('')||'<span class="val empty">(kunci kosong)</span>';
+  const card=it=>{
+    const e=rvEff(R,it),blank=!it.jawaban;
+    const cls=e.pts>=it.poin?'ok':e.pts>0?'part':blank?'blank':'no';
+    const st=e.manual?'<span class="badge done">Dikoreksi admin</span>':it.otomatis?'<span class="badge live" style="animation:none">Benar (otomatis)</span>':blank?'<span class="badge draft">Tidak dijawab</span>':'<span class="badge bad">Salah (otomatis)</span>';
+    const dirty=Object.prototype.hasOwnProperty.call(R.pend,it.id);
+    const opsi=it.jenis==='PG'&&it.opsi?'<div class="mut" style="font-size:13px;margin:-4px 0 10px">'+it.opsi.map(o=>'<b>'+o.label+'.</b> '+esc(o.t)).join(' &nbsp;·&nbsp; ')+'</div>':'';
+    return '<div class="rv-item '+cls+(dirty?' dirty':'')+'" data-id="'+esc(it.id)+'">'+
+      '<div class="q-head" style="margin:0"><span class="q-no">No. '+it.no+'</span><span class="chip">'+esc(it.mapel)+'</span><span class="chip'+(it.jenis==='PG'?'':' g')+'">'+(it.jenis==='PG'?'Pilihan Ganda':'Isian Singkat')+'</span><span class="mut" style="font-size:12px">'+esc(it.id)+'</span><span class="sp"></span>'+st+'</div>'+
+      '<div class="rv-q">'+esc(it.soal)+'</div>'+opsi+
+      '<div class="rv-ans"><div><small>Jawaban peserta</small><div class="val'+(blank?' empty':'')+'">'+(blank?'(kosong)':esc(it.jenis==='PG'?(it.jawabanTampil||it.jawaban):it.jawaban))+'</div></div>'+
+      '<div class="key"><small>Kunci jawaban'+(it.jenis==='ISIAN'&&String(it.kunci).includes('|')?' (alternatif)':'')+'</small><div class="val">'+fmtKey(it)+'</div></div></div>'+
+      '<div class="rv-ctl"><span class="lbl">Beri nilai:</span>'+
+      '<button class="btn outline sm'+(e.manual&&e.pts>=it.poin?' on-ok':'')+'" data-act="ok">'+ic('check')+' Benar</button>'+
+      '<button class="btn outline sm'+(e.manual&&e.pts===0?' on-no':'')+'" data-act="no">✕ Salah</button>'+
+      '<span class="mut" style="font-size:13px">Poin</span><input type="number" min="0" max="'+it.poin+'" step="0.5" data-act="pts" value="'+(e.manual?e.pts:'')+'" placeholder="auto" title="Kosongkan untuk penilaian otomatis"><span class="mut" style="font-size:13px">/ '+it.poin+'</span>'+
+      (e.manual?'<button class="btn soft sm" data-act="auto" title="Kembalikan ke penilaian otomatis">'+ic('refresh')+' Otomatis</button>':'')+
+      '<span class="pts">'+(Math.round(e.pts*100)/100)+' / '+it.poin+' poin</span></div></div>';
+  };
+  modal('<div class="rv-head"><div class="rv-top"><div><h3 style="margin:0">Periksa Jawaban — '+esc(d.kelompok)+'</h3><p class="mut" style="font-size:13.5px">'+esc(d.anggota.join(', '))+' · '+esc(d.sesi)+'</p></div><button class="x" id="rv-x">×</button></div>'+
+    '<div class="rv-sum"><span class="big">Nilai <b>'+fmtNilai(nilai)+'</b></span><span>Skor <b>'+(Math.round(skor*100)/100)+' / '+d.maks+'</b></span><span>Isian <b>'+items.filter(i=>i.jenis==='ISIAN').length+'</b></span><span>Dikoreksi <b>'+tabs[3][2].length+'</b></span></div>'+
+    '<div class="rv-tabs">'+tabs.map(t=>'<button data-tab="'+t[0]+'" class="'+(t[0]===R.tab?'on':'')+'">'+t[1]+' ('+t[2].length+')</button>').join('')+'</div></div>'+
+    '<div class="rv-body">'+(cur.length?cur.map(card).join(''):'<div class="empty" style="padding:30px">Tidak ada soal di kategori ini.</div>')+'</div>'+
+    '<div class="rv-foot"><span class="mut">'+(nPend?'<b style="color:var(--gold-d)">'+nPend+' perubahan belum disimpan</b> — nilai di atas adalah pratinjau.':'Tandai jawaban isian yang benar/salah, atau beri poin sebagian.')+'</span>'+
+    '<div style="display:flex;gap:8px"><button class="btn outline" id="rv-close">Tutup</button><button class="btn primary" id="rv-save"'+(nPend?'':' disabled')+'>'+ic('check')+' Simpan Koreksi</button></div></div>','xl');
+  const mc=$('#modal-card');
+  const keepScroll=fn=>{const y=$('#modal').scrollTop,b=$('.rv-body',mc)?mc.scrollTop:0;fn();$('#modal').scrollTop=y;mc.scrollTop=b};
+  $('#modal').dataset.lock=1; // jangan tertutup oleh klik di luar kotak
+  const close=async()=>{if(Object.keys(R.pend).length&&!(await confirmBox('Buang perubahan?','Ada koreksi yang belum disimpan.','Buang',true)))return renderReview(R);delete $('#modal').dataset.lock;closeModal();setAuto($('#h-auto')&&$('#h-auto').checked)};
+  $('#rv-x').onclick=close;$('#rv-close').onclick=close;
+  $$('.rv-tabs button',mc).forEach(b=>b.onclick=()=>{R.tab=b.dataset.tab;renderReview(R)});
+  $$('.rv-item',mc).forEach(el=>{
+    const it=d.items.find(x=>x.id===el.dataset.id);
+    const set=v=>{ // v: angka poin atau null (otomatis)
+      const base=it.manual===null?null:it.manual;
+      if((v===null&&base===null)||(v!==null&&base!==null&&Number(v)===Number(base)))delete R.pend[it.id];else R.pend[it.id]=v;
+      keepScroll(()=>renderReview(R));
+    };
+    $('[data-act=ok]',el).onclick=()=>set(it.poin);
+    $('[data-act=no]',el).onclick=()=>set(0);
+    const a=$('[data-act=auto]',el);if(a)a.onclick=()=>set(null);
+    const inp=$('[data-act=pts]',el);
+    inp.onchange=()=>{const t=inp.value.trim().replace(',','.');if(t===''){set(null);return}const n=Number(t);if(isNaN(n)||n<0||n>it.poin){toast('Poin harus 0–'+it.poin+'.','bad');keepScroll(()=>renderReview(R));return}set(n)};
+  });
+  $('#rv-save').onclick=e=>withBtn(e.currentTarget,async()=>{
+    try{
+      const nd=await A('adminGradeAttempt',{id:d.id,koreksi:R.pend});
+      R.d=nd;R.pend={};toast('Koreksi disimpan. Nilai '+nd.kelompok+' sekarang '+fmtNilai(nd.nilai)+'.','ok');
+      renderReview(R);loadHasil(true);
+    }catch(err){if(err.auth)return adminLogout(err.message);toast(err.message,'bad')}
+  });
 }
 
 /* ---------- Pengaturan ---------- */
