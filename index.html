@@ -223,7 +223,11 @@ code.mathraw{font-family:inherit;background:var(--b50);border-radius:5px;padding
 .me-box .av{width:36px;height:36px;border-radius:10px;background:var(--b600);display:grid;place-items:center;font-weight:800;flex:none}
 .me-box b{display:block;font-size:14px;line-height:1.2}
 .role{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:6px;margin-top:3px}
-.role.r-admin{background:#FDE68A;color:#78350F}.role.r-guru{background:#BBF7D0;color:#14532D}.role.r-pengawas{background:#BAE6FD;color:#0C4A6E}
+.role.r-admin{background:#FDE68A;color:#78350F}.role.r-pemilik{background:#E9D5FF;color:#581C87}
+.pk-list{display:grid;gap:8px;margin-bottom:14px}.pk-opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}.pk-opt input{margin-top:4px}.pk-opt div{flex:1}.pk-opt .hrg{float:right;font-weight:800;color:var(--b600)}.pk-opt small{display:block;color:var(--mut);font-size:12.5px}.pk-opt:has(input:checked){border-color:var(--b600);background:var(--b50)}
+.daftar-link{margin-top:16px;text-align:center;font-size:13.5px;color:var(--mut)}.hp-f{position:absolute;left:-9999px;width:1px;height:1px}
+.cred{background:var(--b50);border:1px solid var(--b200);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.8}.cred code{font-size:15px;font-weight:700}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.g2{grid-template-columns:1fr}}.role.r-guru{background:#BBF7D0;color:#14532D}.role.r-pengawas{background:#BAE6FD;color:#0C4A6E}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
 .role-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.role-card p{font-size:13px;color:var(--mut);margin-top:6px}
 .modecards.three{grid-template-columns:repeat(3,1fr)}
@@ -530,9 +534,11 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
       <form id="f-admin" class="hidden">
         <h2>Masuk Staf</h2>
         <p class="mut lead">Untuk admin, guru, dan pengawas.</p>
+        <label class="f">Kode Sekolah<input name="sekolah" required maxlength="20" autocapitalize="characters" spellcheck="false" placeholder="cth. SDN2MARONGE" style="text-transform:uppercase"></label>
         <label class="f">Username<input name="username" required autocomplete="username"></label>
         <label class="f">Password<input type="password" name="password" required autocomplete="current-password"></label>
         <button type="submit" class="btn primary block lg">Masuk</button>
+        <div class="daftar-link hidden" id="daftar-link">Sekolah Anda belum terdaftar? <a href="#" id="btn-daftar"><b>Daftarkan sekolah</b></a></div>
       </form>
     </div>
   </div>
@@ -586,6 +592,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
       <a data-p="hasil"><span data-ic="chart"></span>Hasil & Analisis</a>
       <a data-p="papan"><span data-ic="tv"></span>Papan Skor</a>
       <a data-p="akun" data-roles="ADMIN"><span data-ic="users"></span>Akun Pengguna</a>
+      <a data-p="ownDaftar" data-roles="PEMILIK"><span data-ic="inbox"></span>Pendaftar</a>
+      <a data-p="ownSekolah" data-roles="PEMILIK"><span data-ic="layers"></span>Sekolah</a>
       <a data-p="set"><span data-ic="gear"></span>Pengaturan</a>
     </nav>
     <button class="btn ghost-l block" id="btn-logout-a">Keluar</button>
@@ -808,7 +816,7 @@ async function init(){
   bindHome();
   api('publicInfo').then(d=>{applyInfo(d);$('#srv-warn').classList.add('hidden')})
     .catch(e=>{const w=$('#srv-warn');w.innerHTML=ic('alert')+'<div><b>Server belum terhubung.</b><br>'+esc(e.message)+'</div>';w.classList.remove('hidden')});
-  if(S.admin&&S.admin.token&&!S.admin.peran){S.admin=null;SS.del('lcc_a')}   // sesi versi lama
+  if(S.admin&&S.admin.token&&(!S.admin.peran||!S.admin.sekolah)){S.admin=null;SS.del('lcc_a')}   // sesi versi lama
   if(S.peserta&&S.peserta.token&&!LS.get('lcc_cur'))lupakanTokenPeserta();  // tidak sedang ujian → token tidak perlu disimpan
   if(S.admin&&S.admin.token){enterStaff();return}
   if(S.peserta&&!S.peserta.tipe){S.peserta=null;LS.del('lcc_p');LS.del('lcc_cur')} // data versi lama
@@ -825,24 +833,24 @@ function applyInfo(d){
   $('#home-sub').textContent=d.subjudul||'';
   $$('.app-title').forEach(e=>e.textContent=d.judul);
   document.title=d.judul+(d.subjudul?' — '+d.subjudul:'');
+  if(d.paket){S.paketList=d.paket;$('#daftar-link').classList.toggle('hidden',!d.daftarBuka||!d.paket.length)}
   if(d.lisensi){const w=$('#lis-warn');w.classList.toggle('hidden',!!d.lisensi.ok);if(!d.lisensi.ok)w.innerHTML=ic('alert')+'<div><b>Web belum dapat dipakai untuk ujian.</b><br>'+esc(d.lisensi.pesan||'Lisensi SAKTI tidak aktif.')+'</div>'}
 }
 /* ---------- Lisensi ---------- */
 const tglID=ms=>new Date(ms).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
 function sisaHari(ms){return Math.ceil((ms-Date.now())/86400000)}
 function lisensiAlert(L){
-  if(!L||L.mode!=='LISENSI')return '';
-  if(!L.ok)return '<div class="alert bad">'+ic('alert')+'<div><b>Lisensi SAKTI tidak aktif.</b> '+esc(L.pesan)+(isRole('ADMIN')?' <a href="#" class="go-lis">Buka pengaturan lisensi</a>':' Hubungi admin.')+'<br><small>Hasil & nilai tetap bisa dilihat, tetapi sesi baru, soal baru, dan peserta masuk ditahan sampai lisensi aktif.</small></div></div>';
-  if(L.berlaku&&sisaHari(L.berlaku)<=14)return '<div class="alert warn">'+ic('alert')+'<div>Lisensi paket <b>'+esc(L.paket)+'</b> berakhir <b>'+tglID(L.berlaku)+'</b> ('+Math.max(0,sisaHari(L.berlaku))+' hari lagi). Hubungi penjual SAKTI untuk perpanjangan.</div></div>';
-  if(L.offline)return '<div class="alert warn">'+ic('info')+'<div>Server lisensi sedang tidak terjangkau. SAKTI tetap berjalan memakai status lisensi terakhir.</div></div>';
+  if(!L||L.mode!=='SEKOLAH')return '';
+  if(!L.ok)return '<div class="alert bad">'+ic('alert')+'<div><b>Langganan SAKTI tidak aktif.</b> '+esc(L.pesan)+' <a href="#" class="go-lis">Lihat detail</a><br><small>Hasil & nilai tetap bisa dilihat, tetapi sesi baru, soal baru, dan peserta masuk ditahan sampai langganan aktif kembali.</small></div></div>';
+  if(L.berlaku&&sisaHari(L.berlaku)<=14)return '<div class="alert warn">'+ic('alert')+'<div>Langganan paket <b>'+esc(L.paket)+'</b> berakhir <b>'+tglID(L.berlaku)+'</b> ('+Math.max(0,sisaHari(L.berlaku))+' hari lagi). Hubungi pengelola SAKTI untuk perpanjangan.</div></div>';
   return '';
 }
 function lisensiPanel(L){
   if(!L)return '';
-  if(L.mode!=='LISENSI')return isRole('ADMIN')?'<div class="panel"><div class="panel-h"><h3>Lisensi</h3><span class="badge done">Mode pribadi</span></div><p class="mut" style="margin:0">SAKTI ini berjalan tanpa server lisensi. Versi '+esc(L.versi)+'.</p></div>':'';
+  if(L.mode!=='SEKOLAH')return '';
   const batas=(n,pakai)=>n?pakai+' / '+n:pakai+' <span class="mut">(tanpa batas)</span>';
   const st=L.ok?'<span class="badge live">Aktif</span>':'<span class="badge draft" style="background:var(--bad-l);color:#991B1B">'+esc(L.status==='KEDALUWARSA'?'Kedaluwarsa':L.status==='BELUM'?'Belum aktivasi':L.status==='NONAKTIF'?'Nonaktif':'Tidak aktif')+'</span>';
-  return '<div class="panel" id="lis-panel"><div class="panel-h"><h3>Lisensi SAKTI</h3>'+st+'</div>'+
+  return '<div class="panel" id="lis-panel"><div class="panel-h"><h3>Langganan Sekolah</h3>'+st+'</div>'+
     (L.ok?'':'<div class="alert bad">'+ic('alert')+'<div>'+esc(L.pesan)+'</div></div>')+
     '<table class="tbl" style="margin-bottom:12px"><tbody>'+
     '<tr><td class="mut">Paket</td><td><b>'+esc(L.paket)+'</b></td></tr>'+
@@ -850,10 +858,9 @@ function lisensiPanel(L){
     '<tr><td class="mut">Berlaku sampai</td><td>'+(L.berlaku?tglID(L.berlaku)+(L.ok?' <span class="mut">('+Math.max(0,sisaHari(L.berlaku))+' hari lagi)</span>':''):'Tanpa batas waktu')+'</td></tr>'+
     '<tr><td class="mut">Akun aktif</td><td>'+batas(L.maksAkun,L.akun)+'</td></tr>'+
     '<tr><td class="mut">Sesi dibuka sekaligus</td><td>'+batas(L.maksSesi,L.sesiAktif)+'</td></tr>'+
-    (L.kode?'<tr><td class="mut">Kode</td><td><code>'+esc(L.kode)+'</code></td></tr>':'')+
+    (L.kode?'<tr><td class="mut">Kode Sekolah</td><td><code>'+esc(L.kode)+'</code></td></tr>':'')+
     '<tr><td class="mut">Versi</td><td>'+esc(L.versi)+'</td></tr></tbody></table>'+
-    (isRole('ADMIN')?'<form id="lis-form" autocomplete="off"><label class="f">'+(L.kode?'Ganti / perbarui kode lisensi':'Masukkan kode lisensi')+'<input name="kode" required placeholder="SAKTI-XXXX-XXXX-XXXX" maxlength="30" autocapitalize="characters" spellcheck="false" style="font-family:monospace;text-transform:uppercase"></label>'+
-    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="submit">'+ic('key')+' Aktifkan</button><button class="btn outline" type="button" id="lis-cek">'+ic('refresh')+' Cek ulang status</button></div></form>':'')+'</div>';
+    '<p class="mut" style="margin:0;font-size:13px">Perpanjangan atau perubahan paket: hubungi pengelola SAKTI.</p></div>';
 }
 function bindLisensi(rerender){
   const f=$('#lis-form');if(!f)return;
@@ -891,11 +898,15 @@ function bindHome(){
     e.preventDefault();const f=e.target;
     withBtn(f.querySelector('[type=submit]'),async()=>{
       try{
-        const d=await api('adminLogin',{username:f.username.value,password:f.password.value});
-        S.admin={token:d.token,username:d.username,nama:d.nama,peran:d.peran,peranLabel:d.peranLabel};SS.set('lcc_a',S.admin);f.reset();enterStaff();toast('Selamat datang, '+d.nama+' ('+d.peranLabel+').','ok');
+        const sk=f.sekolah.value.replace(/[\s\-_.]/g,'').toUpperCase();
+        const d=sk==='PUSAT'?await api('ownerLogin',{username:f.username.value,password:f.password.value}):await api('adminLogin',{sekolah:sk,username:f.username.value,password:f.password.value});
+        LS.set('lcc_sk',sk);
+        S.admin={token:d.token,username:d.username,nama:d.nama,peran:d.peran,peranLabel:d.peranLabel,sekolah:d.sekolah,namaSekolah:d.namaSekolah};SS.set('lcc_a',S.admin);f.reset();f.sekolah.value=sk;enterStaff();toast('Selamat datang, '+d.nama+' ('+d.peranLabel+').','ok');
       }catch(err){toast(err.message,'bad')}
     });
   };
+  const skLalu=LS.get('lcc_sk');if(skLalu)$('#f-admin').sekolah.value=skLalu;
+  $('#btn-daftar').onclick=e=>{e.preventDefault();formDaftar()};
   $('#btn-logout-p').onclick=()=>logoutPeserta();
   $('#btn-logout-a').onclick=()=>adminLogout();
   $$('#adm-nav a').forEach(a=>a.onclick=()=>adminGo(a.dataset.p));
@@ -1184,23 +1195,23 @@ function adminLogout(msg){
   $$('.seg button')[1].click();if(msg)toast(msg,'warn');
 }
 /* ---------- Peran ---------- */
-const ROLE_LBL={ADMIN:'Admin',GURU:'Guru',PENGAWAS:'Pengawas'};
+const ROLE_LBL={ADMIN:'Admin',GURU:'Guru',PENGAWAS:'Pengawas',PEMILIK:'Pemilik'};
 const isRole=(...r)=>!!S.admin&&r.includes(S.admin.peran);
 function enterStaff(){
   const me=S.admin;
   $('#me-box').innerHTML='<div class="av">'+esc((me.nama||'?').charAt(0).toUpperCase())+'</div><div><b>'+esc(me.nama)+'</b><span class="role r-'+me.peran.toLowerCase()+'">'+esc(ROLE_LBL[me.peran])+'</span></div>';
-  $('#me-panel').textContent='Panel '+ROLE_LBL[me.peran];
+  $('#me-panel').textContent=me.peran==='PEMILIK'?'Panel Pemilik SAKTI':(me.namaSekolah||('Panel '+ROLE_LBL[me.peran]));
   $('.nav-bank').textContent=me.peran==='ADMIN'?'Bank Soal':'Soal Saya';
-  $$('#adm-nav a').forEach(a=>{const r=a.dataset.roles;a.classList.toggle('hidden',!!r&&!r.split(',').includes(me.peran))});
-  show('v-admin');adminGo('dash');
+  $$('#adm-nav a').forEach(a=>{const r=a.dataset.roles;const lihat=me.peran==='PEMILIK'?(a.dataset.p==='set'||(!!r&&r.split(',').includes('PEMILIK'))):(!r||r.split(',').includes(me.peran));a.classList.toggle('hidden',!lihat)});
+  show('v-admin');adminGo(me.peran==='PEMILIK'?'ownDaftar':'dash');
 }
 function adminGo(page){
-  const nav=$('#adm-nav a[data-p="'+page+'"]');if(nav&&nav.classList.contains('hidden'))page='dash';
+  const nav=$('#adm-nav a[data-p="'+page+'"]');if(nav&&nav.classList.contains('hidden'))page=isRole('PEMILIK')?'ownDaftar':'dash';
   clearInterval(S.timers.hasil);
   $$('#adm-nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===page));
   const c=$('#adm-content');
   c.innerHTML='<div class="stats"><div class="skel" style="height:84px"></div><div class="skel" style="height:84px"></div><div class="skel" style="height:84px"></div></div><div class="skel" style="height:260px"></div>';
-  ({dash:admDash,sesi:admSesi,bank:admBank,tp:admTP,siswa:admSiswa,hasil:admHasil,papan:admPapan,akun:admAkun,set:admSet})[page]().then(()=>hydrateIcons(c)).catch(e=>{if(e.auth)return adminLogout(e.message);c.innerHTML=errBox(e.message)});
+  ({dash:admDash,sesi:admSesi,bank:admBank,tp:admTP,siswa:admSiswa,hasil:admHasil,papan:admPapan,akun:admAkun,set:isRole('PEMILIK')?ownSet:admSet,ownDaftar:ownDaftar,ownSekolah:ownSekolah})[page]().then(()=>hydrateIcons(c)).catch(e=>{if(e.auth)return adminLogout(e.message);c.innerHTML=errBox(e.message)});
 }
 function head(title,sub,right){return '<div class="page-head"><div><h2>'+esc(title)+'</h2><p class="mut">'+esc(sub)+'</p></div><div style="display:flex;gap:8px;flex-wrap:wrap">'+(right||'')+'</div></div>'}
 function stat(icon,cls,val,label){return '<div class="stat"><div class="ic '+cls+'">'+ic(icon)+'</div><div><b>'+val+'</b><small>'+esc(label)+'</small></div></div>'}
@@ -1752,6 +1763,112 @@ function renderReview(R){
       renderReview(R);loadHasil(true);
     }catch(err){if(err.auth)return adminLogout(err.message);toast(err.message,'bad')}
   });
+}
+
+/* ---------- Pendaftaran sekolah (publik) ---------- */
+const rupiah=n=>n?'Rp'+Number(n).toLocaleString('id-ID'):'Gratis';
+function paketRingkas(x){return (x.hari?x.hari+' hari':'Tanpa batas waktu')+' · '+(x.maksAkun?x.maksAkun+' akun':'akun tanpa batas')+' · '+(x.maksSesi?x.maksSesi+' sesi dibuka sekaligus':'sesi tanpa batas')}
+function formDaftar(){
+  const pk=S.paketList||[];
+  modal('<h3>Daftarkan Sekolah</h3><p class="mut" style="margin-bottom:14px">Setelah disetujui, akun admin sekolah dikirim ke email & WhatsApp Anda.</p><form id="fd" autocomplete="on">'+
+    '<label class="f" style="margin-bottom:6px">Pilih paket</label><div class="pk-list">'+pk.map((x,i)=>'<label class="pk-opt"><input type="radio" name="paket" value="'+esc(x.paket)+'"'+(i===0?' checked':'')+'><div><b>'+esc(x.paket)+'</b><span class="hrg">'+rupiah(x.harga)+'</span><small>'+esc(paketRingkas(x))+'</small>'+(x.ket?'<small>'+esc(x.ket)+'</small>':'')+'</div></label>').join('')+'</div>'+
+    '<label class="f">Nama lengkap<input name="nama" required maxlength="100"></label>'+
+    '<div class="g2"><label class="f">Sekolah / instansi<input name="sekolah" required maxlength="120"></label><label class="f">Jabatan<input name="jabatan" maxlength="60" placeholder="cth. Kepala sekolah"></label></div>'+
+    '<div class="g2"><label class="f">No. WhatsApp<input name="wa" required inputmode="tel" maxlength="20" placeholder="08xxxxxxxxxx"></label><label class="f">Email<input name="email" type="email" required maxlength="120"></label></div>'+
+    '<label class="f">Catatan (opsional)<textarea name="catatan" rows="2" maxlength="300"></textarea></label><input class="hp-f" name="situs" tabindex="-1" autocomplete="off">'+
+    '<div class="m-actions"><button type="button" class="btn outline" id="fd-x">Batal</button><button class="btn primary" type="submit">'+ic('check')+' Kirim pendaftaran</button></div></form>','wide');
+  $('#fd-x').onclick=closeModal;
+  $('#fd').onsubmit=e=>{e.preventDefault();const f=e.target,p=f.querySelector('[name=paket]:checked');
+    const d={paket:p?p.value:''};['nama','sekolah','jabatan','wa','email','catatan','situs'].forEach(k=>d[k]=f[k].value);
+    withBtn(f.querySelector('[type=submit]'),async()=>{try{await api('daftarSekolah',d);
+      modal('<div style="text-align:center"><div style="font-size:44px">✅</div><h3>Pendaftaran terkirim</h3><p class="mut" style="margin:8px 0 16px">Terima kasih, '+esc(d.nama)+'. Kami akan memeriksa pendaftaran <b>'+esc(d.sekolah)+'</b> dan mengirim akun login ke <b>'+esc(d.email)+'</b> serta WhatsApp Anda.</p><button class="btn primary" id="fd-ok">Tutup</button></div>');$('#fd-ok').onclick=closeModal;
+    }catch(err){toast(err.message,'bad')}})};
+}
+
+/* ---------- Panel Pemilik ---------- */
+function O(action,data){return A(action,data)}
+const tglIn=ms=>{if(!ms)return '';const d=new Date(ms);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const tglJam=ms=>ms?new Date(ms).toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+function saranKode(n){let s=String(n||'').toUpperCase().replace(/SEKOLAH DASAR/g,'SD').replace(/NEGERI/g,'N').replace(/SWASTA/g,'S').replace(/MADRASAH IBTIDAIYAH/g,'MI').replace(/[^A-Z0-9]/g,'');return s.slice(0,16)||'SEKOLAH'}
+function salin(t,label){const ok=()=>toast((label||'Teks')+' disalin.','ok');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>toast('Salin manual.','warn'));else{const i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');ok()}catch(e){}i.remove()}}
+function hasilAkun(judul,r,extra){
+  modal('<h3>'+esc(judul)+'</h3>'+(extra||'')+'<div class="cred">Kode Sekolah: <code>'+esc(r.kode||'')+'</code><br>Username: <code>'+esc(r.username)+'</code><br>Password: <code>'+esc(r.password)+'</code></div>'+
+    '<p class="mut" style="margin:10px 0">'+(r.terkirim?ic('check')+' Email terkirim'+(r.email?' ke '+esc(r.email):'')+'.':'<span style="color:var(--bad)">Email tidak terkirim. Kirim lewat WhatsApp.</span>')+'</p>'+
+    '<div class="m-actions">'+(r.pesan?'<button class="btn outline" id="ha-copy">'+ic('copy')+' Salin pesan</button>':'')+(r.waUrl?'<a class="btn gold" href="'+esc(r.waUrl)+'" target="_blank" rel="noopener">Kirim via WhatsApp</a>':'')+'<button class="btn primary" id="ha-ok">Selesai</button></div>');
+  const c=$('#ha-copy');if(c)c.onclick=()=>salin(r.pesan,'Pesan');$('#ha-ok').onclick=closeModal;
+}
+async function ownDaftar(){
+  const d=await O('ownerData');S.own=d;
+  const tunggu=d.pendaftaran.filter(x=>x.status==='Menunggu');
+  const badge=st=>st==='Menunggu'?'<span class="badge draft" style="background:var(--gold-l);color:#7A5300">Menunggu</span>':st==='Disetujui'?'<span class="badge live">Disetujui</span>':'<span class="badge draft" style="background:var(--bad-l);color:#991B1B">Ditolak</span>';
+  $('#adm-content').innerHTML=head('Pendaftar','Calon pengguna yang mendaftar lewat web. Setujui setelah pembayaran diterima.',
+      '<button class="btn outline" id="od-link">'+ic('copy')+' Salin link web</button><a class="btn outline" href="'+esc(d.pusatUrl)+'" target="_blank" rel="noopener">'+ic('file')+' Sheet Pusat</a>')+
+    '<div class="stats">'+stat('inbox','o',tunggu.length,'Menunggu persetujuan')+stat('layers','g',d.sekolah.filter(x=>x.status==='Aktif').length,'Sekolah aktif')+stat('users','s',d.pendaftaran.length,'Total pendaftar')+'</div>'+
+    (d.pendaftaran.length?'<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Waktu</th><th>Pendaftar</th><th>Sekolah</th><th>Kontak</th><th>Paket</th><th>Status</th><th></th></tr></thead><tbody>'+
+    d.pendaftaran.map(x=>'<tr><td style="white-space:nowrap">'+esc(tglJam(x.waktu))+'</td><td><b>'+esc(x.nama)+'</b>'+(x.jabatan?'<br><small class="mut">'+esc(x.jabatan)+'</small>':'')+(x.catatan?'<br><small class="mut">“'+esc(x.catatan)+'”</small>':'')+'</td>'+
+      '<td>'+esc(x.sekolah)+(x.kodeSekolah?'<br><code>'+esc(x.kodeSekolah)+'</code>':'')+'</td><td><a href="https://wa.me/'+esc(x.wa)+'" target="_blank" rel="noopener">+'+esc(x.wa)+'</a><br><small>'+esc(x.email)+'</small></td>'+
+      '<td>'+esc(x.paket)+'</td><td>'+badge(x.status)+(x.ketAdmin?'<br><small class="mut">'+esc(x.ketAdmin)+'</small>':'')+'</td>'+
+      '<td style="white-space:nowrap">'+(x.status==='Menunggu'?'<button class="btn primary sm" data-ok="'+esc(x.id)+'">'+ic('check')+' Setujui</button> <button class="btn outline sm" data-no="'+esc(x.id)+'">Tolak</button>':'')+'</td></tr>').join('')+
+    '</tbody></table></div>':emptyBox('Belum ada pendaftar','Bagikan link web SAKTI. Calon pengguna mendaftar lewat tombol "Daftarkan sekolah" di halaman login.','inbox'));
+  $('#od-link').onclick=()=>salin(d.webUrl,'Link web');
+  $$('[data-ok]').forEach(b=>b.onclick=()=>setujui(d.pendaftaran.find(x=>x.id===b.dataset.ok)));
+  $$('[data-no]').forEach(b=>b.onclick=()=>tolak(d.pendaftaran.find(x=>x.id===b.dataset.no)));
+}
+function opsiPaket(pilih){return (S.own.paket||[]).map(x=>'<option'+(x.paket===pilih?' selected':'')+'>'+esc(x.paket)+'</option>').join('')}
+function setujui(x){
+  modal('<h3>Setujui '+esc(x.sekolah)+'</h3><p class="mut" style="margin-bottom:12px">Sheet sekolah dan akun admin dibuat otomatis, lalu dikirim ke '+esc(x.email)+'.</p><form id="fa">'+
+    '<label class="f">Nama sekolah<input name="nama" required maxlength="120" value="'+esc(x.sekolah)+'"></label>'+
+    '<div class="g2"><label class="f">Kode sekolah (untuk login)<input name="kode" required maxlength="16" value="'+esc(saranKode(x.sekolah))+'" style="text-transform:uppercase"></label>'+
+    '<label class="f">Paket<select name="paket">'+opsiPaket(x.paket)+'</select></label></div>'+
+    '<div class="alert info" style="margin:0 0 12px">'+ic('info')+'<div>Pastikan pembayaran sudah diterima (kecuali paket gratis). Kode sekolah tidak bisa diubah setelah dibuat.</div></div>'+
+    '<div class="m-actions"><button type="button" class="btn outline" id="fa-x">Batal</button><button class="btn primary" type="submit">'+ic('check')+' Setujui & buat akun</button></div></form>');
+  $('#fa-x').onclick=closeModal;
+  $('#fa').onsubmit=e=>{e.preventDefault();const f=e.target;withBtn(f.querySelector('[type=submit]'),async()=>{
+    try{const r=await O('ownerApprove',{id:x.id,nama:f.nama.value,kode:f.kode.value,paket:f.paket.value});hasilAkun('Sekolah aktif ✅',r);ownDaftar()}catch(err){toast(err.message,'bad')}})};
+}
+function tolak(x){
+  modal('<h3>Tolak '+esc(x.sekolah)+'?</h3><form id="ft"><label class="f">Alasan (dikirim ke email pendaftar, opsional)<textarea name="alasan" rows="3" maxlength="300"></textarea></label>'+
+    '<div class="m-actions"><button type="button" class="btn outline" id="ft-x">Batal</button><button class="btn danger" type="submit">Tolak</button></div></form>');
+  $('#ft-x').onclick=closeModal;
+  $('#ft').onsubmit=e=>{e.preventDefault();withBtn(e.target.querySelector('[type=submit]'),async()=>{try{await O('ownerReject',{id:x.id,alasan:e.target.alasan.value});closeModal();toast('Pendaftar ditolak.','ok');ownDaftar()}catch(err){toast(err.message,'bad')}})};
+}
+async function ownSekolah(){
+  const d=await O('ownerData');S.own=d;
+  $('#adm-content').innerHTML=head('Sekolah','Semua sekolah pengguna SAKTI. Ubah status, paket, dan masa berlaku di sini.','<a class="btn outline" href="'+esc(d.pusatUrl)+'" target="_blank" rel="noopener">'+ic('file')+' Sheet Pusat</a>')+
+    (d.sekolah.length?'<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Kode</th><th>Sekolah</th><th>Paket</th><th>Berlaku sampai</th><th>Status</th><th>Kontak</th><th></th></tr></thead><tbody>'+
+    d.sekolah.map(x=>{const habis=x.berlaku&&x.berlaku<Date.now(),dekat=x.berlaku&&!habis&&sisaHari(x.berlaku)<=14;
+      return '<tr><td><code>'+esc(x.kode)+'</code></td><td><b>'+esc(x.nama)+'</b>'+(x.admin?'<br><small class="mut">'+esc(x.admin)+'</small>':'')+'</td><td>'+esc(x.paket)+'<br><small class="mut">'+(x.maksAkun||'∞')+' akun · '+(x.maksSesi||'∞')+' sesi</small></td>'+
+      '<td style="white-space:nowrap">'+(x.berlaku?tglID(x.berlaku)+'<br><small style="color:'+(habis?'var(--bad)':dekat?'var(--warn)':'var(--mut)')+'">'+(habis?'sudah habis':sisaHari(x.berlaku)+' hari lagi')+'</small>':'Tanpa batas')+'</td>'+
+      '<td>'+(x.status==='Aktif'&&!habis?'<span class="badge live">Aktif</span>':'<span class="badge draft" style="background:var(--bad-l);color:#991B1B">'+(habis?'Habis':'Nonaktif')+'</span>')+'</td>'+
+      '<td>'+(x.wa?'<a href="https://wa.me/'+esc(x.wa)+'" target="_blank" rel="noopener">+'+esc(x.wa)+'</a><br>':'')+'<small>'+esc(x.email)+'</small></td>'+
+      '<td style="white-space:nowrap"><button class="btn soft sm" data-ed="'+esc(x.kode)+'">'+ic('edit')+' Ubah</button> <button class="btn outline sm" data-rs="'+esc(x.kode)+'" title="Buat password baru untuk admin sekolah">'+ic('key')+'</button> '+(x.sheetUrl?'<a class="btn outline sm" href="'+esc(x.sheetUrl)+'" target="_blank" rel="noopener" title="Buka Google Sheet sekolah">'+ic('file')+'</a>':'')+'</td></tr>'}).join('')+
+    '</tbody></table></div>':emptyBox('Belum ada sekolah','Sekolah muncul di sini setelah pendaftarnya disetujui.','layers'));
+  $$('[data-ed]').forEach(b=>b.onclick=()=>ubahSekolah(d.sekolah.find(x=>x.kode===b.dataset.ed)));
+  $$('[data-rs]').forEach(b=>b.onclick=async()=>{const x=d.sekolah.find(y=>y.kode===b.dataset.rs);
+    if(!await confirmBox('Reset password admin?','Password admin <b>'+esc(x.nama)+'</b> diganti dengan password baru dan dikirim ke '+esc(x.email||'-')+'.','Reset password'))return;
+    try{const r=await O('ownerResetAdmin',{kode:x.kode});hasilAkun('Password admin baru',Object.assign({kode:x.kode,email:x.email},r))}catch(err){toast(err.message,'bad')}});
+}
+function ubahSekolah(x){
+  modal('<h3>Ubah '+esc(x.nama)+'</h3><p class="mut" style="margin-bottom:12px">Kode sekolah: <code>'+esc(x.kode)+'</code></p><form id="fs">'+
+    '<label class="f">Nama sekolah<input name="nama" required maxlength="120" value="'+esc(x.nama)+'"></label>'+
+    '<div class="g2"><label class="f">Status<select name="status"><option'+(x.status==='Aktif'?' selected':'')+'>Aktif</option><option'+(x.status!=='Aktif'?' selected':'')+'>Nonaktif</option></select></label>'+
+    '<label class="f">Paket<select name="paket">'+opsiPaket(x.paket)+'</select></label></div>'+
+    '<div class="g2"><label class="f">Maks akun (0 = tanpa batas)<input name="maksAkun" type="number" min="0" value="'+x.maksAkun+'"></label><label class="f">Maks sesi dibuka (0 = tanpa batas)<input name="maksSesi" type="number" min="0" value="'+x.maksSesi+'"></label></div>'+
+    '<label class="f">Berlaku sampai (kosong = tanpa batas)<input name="berlaku" type="date" value="'+tglIn(x.berlaku)+'"></label>'+
+    '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 14px">'+[30,90,365].map(h=>'<button type="button" class="btn soft sm" data-tambah="'+h+'">+'+h+' hari</button>').join('')+'</div>'+
+    '<div class="m-actions"><button type="button" class="btn outline" id="fs-x">Batal</button><button class="btn primary" type="submit">'+ic('check')+' Simpan</button></div></form>');
+  const f=$('#fs');$('#fs-x').onclick=closeModal;
+  f.paket.onchange=()=>{const p=(S.own.paket||[]).find(q=>q.paket===f.paket.value);if(p){f.maksAkun.value=p.maksAkun;f.maksSesi.value=p.maksSesi}};
+  $$('[data-tambah]').forEach(b=>b.onclick=()=>{const cur=f.berlaku.value?new Date(f.berlaku.value+'T00:00:00'):null;const dasar=cur&&cur>new Date()?cur:new Date();dasar.setDate(dasar.getDate()+Number(b.dataset.tambah));f.berlaku.value=tglIn(dasar.getTime())});
+  f.onsubmit=e=>{e.preventDefault();withBtn(f.querySelector('[type=submit]'),async()=>{try{await O('ownerUpdateSekolah',{s:{kode:x.kode,nama:f.nama.value,status:f.status.value,paket:f.paket.value,maksAkun:f.maksAkun.value,maksSesi:f.maksSesi.value,berlaku:f.berlaku.value}});closeModal();toast('Data sekolah disimpan.','ok');ownSekolah()}catch(err){toast(err.message,'bad')}})};
+}
+async function ownSet(){
+  $('#adm-content').innerHTML=head('Pengaturan','Password akun pemilik SAKTI.')+'<div class="grid2"><div class="panel"><div class="panel-h"><h3>Akun Pemilik</h3><span class="role r-pemilik">Pemilik</span></div><form id="op">'+
+    '<label class="f">Username<input value="'+esc(S.admin.username)+'" disabled></label><label class="f">Password lama<input name="oldPassword" type="password" required></label>'+
+    '<label class="f">Password baru (min. 8 karakter)<input name="newPassword" type="password" required minlength="8"></label><label class="f">Ulangi password baru<input name="newPassword2" type="password" required minlength="8"></label>'+
+    '<button class="btn primary" type="submit">'+ic('shield')+' Ganti Password</button></form></div></div>';
+  $('#op').onsubmit=e=>{e.preventDefault();const f=e.target;if(f.newPassword.value!==f.newPassword2.value)return toast('Ulangi password tidak sama.','bad');
+    withBtn(f.querySelector('[type=submit]'),async()=>{try{await O('ownerChangePassword',{oldPassword:f.oldPassword.value,newPassword:f.newPassword.value});f.reset();toast('Password pemilik diganti.','ok')}catch(err){toast(err.message,'bad')}})};
 }
 
 /* ---------- Pengaturan ---------- */
