@@ -297,6 +297,10 @@ tr.row-bad td{background:#FFF5F5}
 .adm-side nav a.on{background:var(--b600);color:#fff;box-shadow:0 8px 18px -10px rgba(59,130,246,.9)}
 .adm-side .brand small{display:block;font-weight:500;color:#8EA6D8;font-size:12px}
 .adm-main{padding:28px 32px 60px;min-width:0}
+.adm-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-6px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line,#E2E8F0)}
+.adm-crumb{font-size:13px;color:var(--mut);font-weight:600}.adm-crumb b{color:var(--ink,#0F172A)}
+.adm-who{display:flex;align-items:center;gap:10px}.adm-who .t{text-align:right;line-height:1.2}.adm-who .t b{display:block;font-size:13.5px}.adm-who .t small{color:var(--mut);font-size:12px}
+.ingat{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--mut);margin:-4px 0 12px;cursor:pointer}.ingat input{margin-top:2px}
 .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:22px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--sh);display:flex;gap:14px;align-items:center}
 .stat .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--b100);color:var(--b600);flex:none}
@@ -470,7 +474,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
   .adm-side nav{display:flex;overflow:auto;gap:4px}
   .adm-side nav a{white-space:nowrap;padding:.5em .7em;font-size:13.5px}
   .adm-side nav a svg{display:none}
-  .adm-side>.btn{width:auto}
+  .adm-side>.btn{display:none}
+  .adm-who .t{display:none}
   .adm-main{padding:20px 14px 50px}
   .grid2,.row3,.modecards,.two{grid-template-columns:1fr!important}
   .modecards.four{grid-template-columns:1fr 1fr!important}
@@ -539,6 +544,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
         <label class="f">Kode Sekolah<input name="sekolah" required maxlength="20" autocapitalize="characters" spellcheck="false" placeholder="cth. SDN2MARONGE" style="text-transform:uppercase"></label>
         <label class="f">Username<input name="username" required autocomplete="username"></label>
         <label class="f">Password<input type="password" name="password" required autocomplete="current-password"></label>
+        <label class="ingat"><input type="checkbox" name="ingat"><span>Tetap masuk di perangkat ini <small>(jangan dicentang di komputer bersama)</small></span></label>
         <button type="submit" class="btn primary block lg">Masuk</button>
       </form>
       <div class="daftar-box" id="daftar-link">
@@ -601,9 +607,9 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
       <a data-p="ownSekolah" data-roles="PEMILIK"><span data-ic="layers"></span>Sekolah</a>
       <a data-p="set"><span data-ic="gear"></span>Pengaturan</a>
     </nav>
-    <button class="btn ghost-l block" id="btn-logout-a">Keluar</button>
+    <button class="btn ghost-l block" id="btn-logout-a"><span data-ic="logout"></span> Keluar</button>
   </aside>
-  <main class="adm-main"><div id="adm-content"></div></main>
+  <main class="adm-main"><div class="adm-top"><div class="adm-crumb" id="adm-crumb"></div><div class="adm-who"><div class="t"><b id="adm-who-n"></b><small id="adm-who-r"></small></div><button class="btn outline sm" id="btn-logout-top"><span data-ic="logout"></span> Keluar</button></div></div><div id="adm-content"></div></main>
 </section>
 
 <!-- ============================ PAPAN SKOR ============================ -->
@@ -664,6 +670,7 @@ const IC = {
   edit:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/>',
   trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>',
   download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
   star:'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
   inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1Z"/>'
 };
@@ -679,6 +686,9 @@ const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return 
 /* Token staf disimpan di sessionStorage: otomatis hilang saat tab/browser ditutup (aman di komputer bersama). Password TIDAK pernah disimpan. */
 const SS={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
 LS.del('lcc_a');   // bersihkan token staf versi lama dari localStorage
+/* Token staf: default di sessionStorage (bertahan saat refresh, hilang saat tab ditutup).
+   Jika "Tetap masuk" dicentang → localStorage (bertahan sampai Keluar / token kedaluwarsa di server). */
+const SIMPAN_STAF={get(){return SS.get('lcc_a')||LS.get('lcc_staf')},set(v,ingat){if(ingat===undefined)ingat=!!LS.get('lcc_staf');SS.del('lcc_a');LS.del('lcc_staf');(ingat?LS:SS).set(ingat?'lcc_staf':'lcc_a',v)},del(){SS.del('lcc_a');LS.del('lcc_staf')}};
 const pad=n=>String(n).padStart(2,'0');
 function fmtDur(sec){if(sec==null)return '—';const m=Math.floor(sec/60),s=sec%60;return m+'m '+pad(s)+'d'}
 function fmtTime(ms){if(!ms)return '—';const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
@@ -768,7 +778,7 @@ function mathBar(withBraces){
 }
 function bindMathBar(root,el){$$('.mb',root).forEach(b=>b.onmousedown=e=>{e.preventDefault();insertAtCursor(el,b.dataset.ins,+b.dataset.back||0)})}
 
-const S={peserta:LS.get('lcc_p'),admin:SS.get('lcc_a'),exam:null,bank:null,hasilSesi:null,timers:{}};
+const S={peserta:LS.get('lcc_p'),admin:SIMPAN_STAF.get(),exam:null,bank:null,hasilSesi:null,timers:{}};
 
 /* ---------------- API ---------------- */
 function api(action,data){
@@ -806,6 +816,47 @@ function jsonp(body){
 
 /* ---------------- UI helpers ---------------- */
 function show(id){$$('.view').forEach(v=>v.classList.toggle('on',v.id===id));window.scrollTo(0,0)}
+
+/* ---------------- Rute: setiap menu punya alamat sendiri (#/panel/bank-soal, dst.) ----------------
+   Refresh / buka ulang alamat → kembali ke halaman yang sama. Tombol Back/Forward browser ikut berfungsi. */
+const RUTE_PANEL={dash:'dashboard',sesi:'sesi',bank:'bank-soal',tp:'tujuan-pembelajaran',siswa:'data-siswa',hasil:'hasil',papan:'papan-skor',akun:'akun',set:'pengaturan',ownDaftar:'pendaftar',ownSekolah:'sekolah'};
+const PANEL_DARI={};Object.keys(RUTE_PANEL).forEach(k=>PANEL_DARI[RUTE_PANEL[k]]=k);
+const DI_GAS=typeof google!=='undefined'&&!!(google.script&&google.script.history);
+const normRute=h=>String(h||'').replace(/^#/,'').replace(/^\/+/,'').replace(/\/+$/,'');
+function bacaRute(){
+  if(DI_GAS)return new Promise(res=>{try{google.script.url.getLocation(l=>res(normRute(l&&l.hash)))}catch(e){res('')}});
+  return Promise.resolve(normRute(location.hash));
+}
+function setRute(path,ganti){
+  path=normRute(path);
+  if(DI_GAS){try{google.script.history[ganti?'replace':'push'](null,null,'/'+path)}catch(e){}return}
+  const h=path?'#/'+path:location.pathname+location.search;
+  if(normRute(location.hash)===path)return;
+  try{history[ganti?'replaceState':'pushState'](null,'',h)}catch(e){location.hash='#/'+path}
+}
+function bindRute(){
+  if(DI_GAS){try{google.script.history.setChangeHandler(e=>ikutiRute(normRute(e&&e.location&&e.location.hash)))}catch(e){}}
+  else window.addEventListener('popstate',()=>ikutiRute(normRute(location.hash)));
+}
+const halamanAwal=()=>isRole('PEMILIK')?'ownDaftar':'dash';
+function showHome(tab,ganti){
+  if(!$('#v-home').classList.contains('on'))show('v-home');
+  const b=$('.seg button[data-tab="'+(tab==='admin'?'admin':'peserta')+'"]');if(b)b.click();
+  setRute(tab==='admin'?'masuk':'',ganti);
+}
+/* Dipanggil saat tombol Back/Forward ditekan */
+function ikutiRute(path){
+  if(S.exam)return setRute('ujian',true);                       // sedang ujian: tetap di halaman soal
+  if(S.admin&&S.admin.token){
+    if(path.indexOf('layar/')===0){const p=path.split('/');if(!S.board||S.board.id!==decodeURIComponent(p[1]))openBoard(decodeURIComponent(p[1]),p[2]==='sembunyi','diam');return}
+    if(S.board)tutupLayar_();
+    const pg=PANEL_DARI[path.replace(/^panel\//,'')];
+    if(!$('#v-admin').classList.contains('on'))show('v-admin');
+    adminGo(pg||halamanAwal(),pg?'diam':'ganti');return;
+  }
+  if(path==='masuk'||path===''){if($('#v-home').classList.contains('on'))showHome(path==='masuk'?'admin':'','ganti');return}
+  if(/^(panel|layar)\//.test(path)){S.next=path;showHome('admin',true)}
+}
 function toast(msg,type){const t=document.createElement('div');t.className='toast '+(type||'');t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>{t.style.opacity=0;t.style.transition='.3s'},3600);setTimeout(()=>t.remove(),4000)}
 function loading(on,text){$('#loader').classList.toggle('hidden',!on);if(text)$('#loader-text').textContent=text}
 async function withBtn(btn,fn){if(!btn||btn.disabled)return;const h=btn.innerHTML;btn.disabled=true;btn.innerHTML='<span class="spin sm"></span> Memproses…';try{return await fn()}finally{btn.disabled=false;btn.innerHTML=h}}
@@ -820,18 +871,23 @@ document.addEventListener('DOMContentLoaded',init);
 async function init(){
   hydrateIcons();
   bindHome();
+  bindRute();
   api('publicInfo').then(d=>{applyInfo(d);$('#srv-warn').classList.add('hidden')})
     .catch(e=>{const w=$('#srv-warn');w.innerHTML=ic('alert')+'<div><b>Server belum terhubung.</b><br>'+esc(e.message)+'</div>';w.classList.remove('hidden')});
-  if(S.admin&&S.admin.token&&(!S.admin.peran||!S.admin.sekolah)){S.admin=null;SS.del('lcc_a')}   // sesi versi lama
-  if(S.peserta&&S.peserta.token&&!LS.get('lcc_cur'))lupakanTokenPeserta();  // tidak sedang ujian → token tidak perlu disimpan
-  if(S.admin&&S.admin.token){enterStaff();return}
+  const rute=await bacaRute();
+  if(S.admin&&S.admin.token&&(!S.admin.peran||!S.admin.sekolah)){S.admin=null;SIMPAN_STAF.del()}   // sesi versi lama
+  if(S.peserta&&S.peserta.token&&!LS.get('lcc_cur')&&!LS.get('lcc_ready'))lupakanTokenPeserta();  // tidak sedang ujian → token tidak perlu disimpan
+  if(S.admin&&S.admin.token){enterStaff(rute);return}
   if(S.peserta&&!S.peserta.tipe){S.peserta=null;LS.del('lcc_p');LS.del('lcc_cur')} // data versi lama
   const cur=LS.get('lcc_cur');
   if(S.peserta&&S.peserta.token&&cur&&cur.sesiId){
     S.sesi=cur.sesi||null;
     try{await openAttempt(cur.sesiId);return}catch(e){LS.del('lcc_cur');if(e.auth)return logoutPeserta(e.message);toast(e.message,'bad')}
   }
-  show('v-home');
+  const rd=LS.get('lcc_ready');
+  if(S.peserta&&S.peserta.token&&rd&&rd.sesi){S.sesi=rd.sesi;showReady('');return}   // refresh di halaman "Siap Mulai"
+  if(/^(panel|layar)\//.test(rute)){S.next=rute;showHome('admin',true);return}        // buka alamat panel tanpa login → login dulu, lalu diarahkan ke sana
+  showHome(rute==='masuk'?'admin':'',true);
 }
 function applyInfo(d){
   if(!d)return;
@@ -896,6 +952,7 @@ function bindHome(){
     $$('.seg button').forEach(x=>x.classList.toggle('on',x===b));
     $('#f-peserta').classList.toggle('hidden',b.dataset.tab!=='peserta');
     $('#f-admin').classList.toggle('hidden',b.dataset.tab!=='admin');
+    if($('#v-home').classList.contains('on')&&!S.admin)setRute(b.dataset.tab==='admin'?'masuk':'',true);
   });
   $('#p-step1').onsubmit=e=>{
     e.preventDefault();const f=e.target;
@@ -924,15 +981,16 @@ function bindHome(){
         const sk=f.sekolah.value.replace(/[\s\-_.]/g,'').toUpperCase();
         const d=sk==='PUSAT'?await api('ownerLogin',{username:f.username.value,password:f.password.value}):await api('adminLogin',{sekolah:sk,username:f.username.value,password:f.password.value});
         LS.set('lcc_sk',sk);
-        S.admin={token:d.token,username:d.username,nama:d.nama,peran:d.peran,peranLabel:d.peranLabel,sekolah:d.sekolah,namaSekolah:d.namaSekolah};SS.set('lcc_a',S.admin);f.reset();f.sekolah.value=sk;enterStaff();toast('Selamat datang, '+d.nama+' ('+d.peranLabel+').','ok');
+        const ingat=f.ingat.checked;S.admin={token:d.token,username:d.username,nama:d.nama,peran:d.peran,peranLabel:d.peranLabel,sekolah:d.sekolah,namaSekolah:d.namaSekolah};SIMPAN_STAF.set(S.admin,ingat);f.reset();f.sekolah.value=sk;enterStaff();toast('Selamat datang, '+d.nama+' ('+d.peranLabel+').','ok');
       }catch(err){toast(err.message,'bad')}
     });
   };
   const skLalu=LS.get('lcc_sk');if(skLalu)$('#f-admin').sekolah.value=skLalu;
   $$('.btn-daftar').forEach(b=>b.onclick=e=>{e.preventDefault();formDaftar()});
   $('#btn-logout-p').onclick=()=>logoutPeserta();
-  $('#btn-logout-a').onclick=()=>adminLogout();
-  $$('#adm-nav a').forEach(a=>a.onclick=()=>adminGo(a.dataset.p));
+  const tanyaKeluar=async()=>{if(await confirmBox('Keluar dari akun?','Anda akan kembali ke halaman login. Pekerjaan yang sudah disimpan tetap aman.','Keluar',true))adminLogout()};
+  $('#btn-logout-a').onclick=tanyaKeluar;$('#btn-logout-top').onclick=tanyaKeluar;
+  $$('#adm-nav a').forEach(a=>{a.href='#/panel/'+RUTE_PANEL[a.dataset.p];a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.button===1)return;e.preventDefault();adminGo(a.dataset.p)}});
   $('#bd-close').onclick=closeBoard;
   $('#bd-fs').onclick=()=>{const el=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen().catch(()=>{})};
   $('#btn-submit').onclick=openSubmit;
@@ -946,7 +1004,7 @@ function bindHome(){
 
 /* ======================= PESERTA ======================= */
 function logoutPeserta(msg){
-  stopExam();S.peserta=null;LS.del('lcc_p');LS.del('lcc_cur');
+  stopExam();S.peserta=null;LS.del('lcc_p');LS.del('lcc_cur');LS.del('lcc_ready');
   backHome();if(msg)toast(msg,'warn');
 }
 /* Setelah selesai: hapus token peserta, simpan identitas saja (untuk mengisi otomatis form berikutnya) */
@@ -956,7 +1014,7 @@ function lupakanTokenPeserta(){
   LS.set('lcc_p',S.peserta);LS.del('lcc_cur');LS.del('lcc_ready');
 }
 function backHome(){
-  show('v-home');$('#p-step2').classList.add('hidden');$('#p-step1').classList.remove('hidden');$('#p-step1').reset();
+  showHome('',true);$('#p-step2').classList.add('hidden');$('#p-step1').classList.remove('hidden');$('#p-step1').reset();
 }
 function whoLine(p){
   p=p||S.peserta||{};
@@ -1025,9 +1083,9 @@ function showReady(status){
     '<li>'+ic('send')+'<span>Saat waktu habis, jawaban dikumpulkan otomatis.</span></li></ul>'+
     '<button class="btn '+(lanjut?'gold':'primary')+' block lg" id="rd-go" style="margin-top:20px">'+(lanjut?ic('play')+' Lanjutkan Mengerjakan':'Mulai Mengerjakan '+ic('arrow'))+'</button>'+
     '<button class="btn outline block" id="rd-not" style="margin-top:8px">Bukan saya — kembali</button></div>';
-  show('v-ready');
+  show('v-ready');setRute('siap',true);
   $('#rd-go').onclick=e=>withBtn(e.currentTarget,()=>openAttempt(i.id).catch(handlePErr));
-  $('#rd-not').onclick=()=>{show('v-home');renderIdentity(S.cek||i)};
+  $('#rd-not').onclick=()=>{LS.del('lcc_ready');showHome('',true);renderIdentity(S.cek||i)};
 }
 function handlePErr(e){if(e.auth)return logoutPeserta(e.message);toast(e.message,'bad')}
 async function openAttempt(sesiId){
@@ -1054,7 +1112,7 @@ function startExam(d){
   };
   $('#ex-sesi').textContent=d.sesi.nama;
   $('#ex-kel').textContent=S.peserta.nama+(S.peserta.tipe==='INDIVIDU'?' · '+whoLine():'');
-  show('v-exam');renderQ();renderNav();tick();setSave('');
+  show('v-exam');setRute('ujian',true);renderQ();renderNav();tick();setSave('');
   S.timers.tick=setInterval(tick,1000);
   S.timers.save=setInterval(()=>autoSave(false),4000);
 }
@@ -1214,24 +1272,33 @@ function showResult(r){
 function A(action,data){return api(action,Object.assign({token:S.admin&&S.admin.token},data||{}))}
 function adminLogout(msg){
   if(S.admin)api('adminLogout',{token:S.admin.token}).catch(()=>{});
-  clearInterval(S.timers.hasil);S.admin=null;SS.del('lcc_a');show('v-home');
-  $$('.seg button')[1].click();if(msg)toast(msg,'warn');
+  clearInterval(S.timers.hasil);clearInterval(S.timers.board);clearInterval(S.timers.clock);S.board=null;
+  S.admin=null;SIMPAN_STAF.del();closeModal();showHome('admin',true);if(msg)toast(msg,'warn');
 }
 /* ---------- Peran ---------- */
 const ROLE_LBL={ADMIN:'Admin',GURU:'Guru',PENGAWAS:'Pengawas',PEMILIK:'Pemilik'};
 const isRole=(...r)=>!!S.admin&&r.includes(S.admin.peran);
-function enterStaff(){
+function enterStaff(tujuan){
   const me=S.admin;
+  $('#adm-who-n').textContent=me.nama||me.username;
+  $('#adm-who-r').textContent=(ROLE_LBL[me.peran]||me.peran)+(me.peran==='PEMILIK'?' · SAKTI Pusat':me.namaSekolah?' · '+me.namaSekolah:'');
   $('#me-box').innerHTML='<div class="av">'+esc((me.nama||'?').charAt(0).toUpperCase())+'</div><div><b>'+esc(me.nama)+'</b><span class="role r-'+me.peran.toLowerCase()+'">'+esc(ROLE_LBL[me.peran])+'</span></div>';
   $('#me-panel').textContent=me.peran==='PEMILIK'?'Panel Pemilik SAKTI':(me.namaSekolah||('Panel '+ROLE_LBL[me.peran]));
   $('.nav-bank').textContent=me.peran==='ADMIN'?'Bank Soal':'Soal Saya';
   $$('#adm-nav a').forEach(a=>{const r=a.dataset.roles;const lihat=me.peran==='PEMILIK'?(a.dataset.p==='set'||(!!r&&r.split(',').includes('PEMILIK'))):(!r||r.split(',').includes(me.peran));a.classList.toggle('hidden',!lihat)});
-  show('v-admin');adminGo(me.peran==='PEMILIK'?'ownDaftar':'dash');
+  show('v-admin');
+  tujuan=normRute(tujuan||S.next||'');S.next=null;
+  if(tujuan.indexOf('layar/')===0){const p=tujuan.split('/');adminGo('papan','diam');return openBoard(decodeURIComponent(p[1]),p[2]==='sembunyi','ganti')}
+  const pg=PANEL_DARI[tujuan.replace(/^panel\//,'')];
+  adminGo(pg||halamanAwal(),'ganti');
 }
-function adminGo(page){
-  const nav=$('#adm-nav a[data-p="'+page+'"]');if(nav&&nav.classList.contains('hidden'))page=isRole('PEMILIK')?'ownDaftar':'dash';
+function adminGo(page,mode){   // mode: undefined = catat di riwayat, 'ganti' = ganti alamat, 'diam' = alamat tidak diubah
+  const nav=$('#adm-nav a[data-p="'+page+'"]');if(!RUTE_PANEL[page]||!nav||nav.classList.contains('hidden')){page=halamanAwal();mode='ganti'}
   clearInterval(S.timers.hasil);
   $$('#adm-nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===page));
+  const aktif=$('#adm-nav a[data-p="'+page+'"]');
+  $('#adm-crumb').innerHTML=esc(S.admin.peran==='PEMILIK'?'SAKTI Pusat':(S.admin.namaSekolah||'Panel'))+' / <b>'+esc(aktif?aktif.textContent.trim():'')+'</b>';
+  if(mode!=='diam')setRute('panel/'+RUTE_PANEL[page],mode==='ganti');
   const c=$('#adm-content');
   c.innerHTML='<div class="stats"><div class="skel" style="height:84px"></div><div class="skel" style="height:84px"></div><div class="skel" style="height:84px"></div></div><div class="skel" style="height:260px"></div>';
   ({dash:admDash,sesi:admSesi,bank:admBank,tp:admTP,siswa:admSiswa,hasil:admHasil,papan:admPapan,akun:admAkun,set:isRole('PEMILIK')?ownSet:admSet,ownDaftar:ownDaftar,ownSekolah:ownSekolah})[page]().then(()=>hydrateIcons(c)).catch(e=>{if(e.auth)return adminLogout(e.message);c.innerHTML=errBox(e.message)});
@@ -1250,7 +1317,7 @@ async function admDash(){
     (isRole('PENGAWAS')?'':'<div class="panel"><div class="panel-h"><h3>'+(guru?'Soal Saya per Mata Pelajaran':'Komposisi Bank Soal per Mata Pelajaran')+'</h3><div class="legend" style="margin:0;display:flex;gap:14px"><span><i class="a"></i>PG</span><span><i class="k2"></i>PG Kompleks</span><span><i class="r"></i>Isian</span><span><i class="u2"></i>Uraian</span></div></div>'+
     (d.mapel.length?d.mapel.map(m=>'<div class="bar-row"><b>'+esc(m.mapel)+'</b><div class="bar"><i class="pg" style="width:'+(m.pg/max*100)+'%"></i><i class="pk" style="width:'+((m.pgk||0)/max*100)+'%"></i><i class="is" style="width:'+(m.isian/max*100)+'%"></i><i class="ur" style="width:'+((m.uraian||0)/max*100)+'%"></i></div><span class="mut" style="font-size:12.5px">'+[m.pg+' PG',(m.pgk||0)+' PGK',m.isian+' Is',(m.uraian||0)+' Ur'].join(' · ')+'</span></div>').join(''):(guru?'<p class="mut">Anda belum membuat soal. Klik "Soal Baru" atau impor dari Excel di menu Soal Saya.</p>':'<p class="mut">Bank soal masih kosong.</p>'))+'</div>')+
     '<div class="grid2"><div class="alert info" style="margin:0">'+ic('trophy')+'<div><b>Alur lomba:</b> isi soal → buat sesi <b>Lomba</b> (kelompok) → <b>Buka</b> & bagikan kode → tampilkan <b>Papan Skor</b> di proyektor → <b>Tutup</b> saat selesai.</div></div>'+
-    '<div class="alert info" style="margin:0">'+ic('student')+'<div><b>Alur STS/SAS:</b> isi soal (paket mis. "STS Ganjil 5") & sheet <b>Siswa</b> → buat sesi <b>STS/SAS</b> (perorangan, KKTP) → <b>Buka</b> & bagikan kode → cek <b>Hasil & Analisis</b> → <b>Reset</b> untuk remedial.</div></div></div>';
+    '<div class="alert info" style="margin:0">'+ic('student')+'<div><b>Alur STS/SAS:</b> isi soal (paket mis. "STS Ganjil 5") & <b>Data Siswa</b> → buat sesi <b>STS/SAS</b> (perorangan, KKTP) → <b>Buka</b> & bagikan kode → cek <b>Hasil & Analisis</b> → <b>Reset</b> untuk remedial.</div></div></div>';
   if(bisaBuat){$('#dash-new').onclick=()=>sessionForm(null);$('#dash-soal').onclick=()=>soalForm(null)}
   const db=$('#dash-bank');if(db)db.onclick=e=>{e.preventDefault();adminGo('bank')};
   $$('.go-lis').forEach(a=>a.onclick=e=>{e.preventDefault();adminGo('set')});
@@ -1341,7 +1408,7 @@ async function sessionForm(s){
     '<label class="f">Jumlah Soal<input name="jumlah" type="number" readonly tabindex="-1" class="ro" value="0"><span class="h" id="sf-jhint"></span></label>'+
     '<label class="f">Durasi (menit)<input name="durasi" type="number" min="15" max="120" required value="'+v.durasi+'"><span class="h">15–120 menit</span></label></div>'+
     '<div class="lbl">Peserta</div><div class="modecards">'+
-      radio('peserta','KELOMPOK',v.peserta,'Kelompok','Nama kelompok + nama anggota')+radio('peserta','INDIVIDU',v.peserta,'Perorangan','Siswa memilih kelas & nama (dari sheet Siswa)')+'</div>'+
+      radio('peserta','KELOMPOK',v.peserta,'Kelompok','Nama kelompok + nama anggota')+radio('peserta','INDIVIDU',v.peserta,'Perorangan','Siswa memilih kelas & nama (dari Data Siswa)')+'</div>'+
     '<div id="sf-kel" class="row3" style="grid-template-columns:1fr 2fr"><label class="f">Jumlah anggota<select name="anggota">'+[1,2,3,4,5].map(n=>'<option'+(n==v.anggota?' selected':'')+'>'+n+'</option>').join('')+'</select></label><div></div></div>'+
     '<div id="sf-ind"><label class="f">Kelas peserta<input name="kelas" value="'+esc((v.kelas||[]).join(', '))+'" placeholder="cth. 5A, 5B  (kosongkan = semua kelas)"><span class="h">Klik untuk menambah: '+(ros.kelas.length?ros.kelas.map(k=>'<a href="#" class="kchip" data-k="'+esc(k.kelas)+'">'+esc(k.kelas)+' ('+k.jumlah+')</a>').join(' '):'<i>sheet Siswa masih kosong — siswa akan mengetik nama & no. absen sendiri</i>')+'</span></label></div>'+
     '<div class="row3" style="grid-template-columns:1fr 1fr 1fr"><label class="f">KKTP<input name="kktp" type="number" min="0" max="100" step="any" value="'+(v.kktp==null?'':v.kktp)+'" placeholder="kosong = tanpa KKTP"><span class="h">Batas tuntas (0–100)</span></label>'+
@@ -1442,16 +1509,46 @@ async function sessionForm(s){
 async function admSiswa(){
   const d=await A('adminRoster');
   const c=$('#adm-content');
-  c.innerHTML=head('Data Siswa','Daftar siswa untuk sesi perorangan (STS/SAS/Latihan). Dikelola di sheet "Siswa".','<button class="btn outline" id="sw-ref">'+ic('refresh')+' Muat ulang</button>'+(d.sheetUrl?'<a class="btn primary" href="'+esc(d.sheetUrl)+'" target="_blank" rel="noopener">'+ic('edit')+' Edit di Google Sheet</a>':''))+
-    '<div class="alert info">'+ic('info')+'<div>Isi sheet <b>Siswa</b> dengan kolom <b>Kelas</b> (cth. 5A), <b>No. Absen</b>, <b>NIS</b> (opsional), dan <b>Nama Siswa</b>. Saat ujian, siswa cukup memilih kelas lalu namanya sendiri, jadi tidak ada salah ketik. Kelas yang belum terdaftar tetap bisa ikut ujian dengan mengetik nama dan nomor absen.</div></div>'+
-    (d.siswa.length?'<div class="toolbar"><select class="inp" id="sw-kelas"><option value="">Semua kelas ('+d.siswa.length+')</option>'+d.kelas.map(k=>'<option value="'+esc(k.kelas)+'">Kelas '+esc(k.kelas)+' ('+k.jumlah+')</option>').join('')+'</select><input class="inp" id="sw-q" placeholder="Cari nama…" style="flex:1"></div>'+
-    '<div class="tbl-wrap" style="max-height:64vh"><table class="tbl"><thead><tr><th>Kelas</th><th class="num">No. Absen</th><th>NIS</th><th>Nama Siswa</th></tr></thead><tbody id="sw-body"></tbody></table></div>'
-    :emptyBox('Sheet Siswa masih kosong','Isi daftar siswa di Google Sheet, lalu klik "Muat ulang".','student'));
-  $('#sw-ref').onclick=()=>adminGo('siswa');
+  c.innerHTML=head('Data Siswa','Daftar siswa untuk sesi perorangan (STS/SAS/Latihan). Siswa cukup memilih kelas lalu namanya saat ujian.',
+      '<button class="btn soft" id="sw-add">'+ic('plus')+' Tambah Siswa</button><button class="btn primary" id="sw-imp">'+ic('upload')+' Tempel dari Excel</button>')+
+    (d.siswa.length?'<div class="toolbar"><select class="inp" id="sw-kelas"><option value="">Semua kelas ('+d.siswa.length+')</option>'+d.kelas.map(k=>'<option value="'+esc(k.kelas)+'">Kelas '+esc(k.kelas)+' ('+k.jumlah+')</option>').join('')+'</select><input class="inp" id="sw-q" placeholder="Cari nama…" style="flex:1"><button class="btn outline hidden" id="sw-delk">'+ic('trash')+' Hapus kelas ini</button></div>'+
+    '<div class="tbl-wrap" style="max-height:64vh"><table class="tbl"><thead><tr><th>Kelas</th><th class="num">No. Absen</th><th>NIS</th><th>Nama Siswa</th><th></th></tr></thead><tbody id="sw-body"></tbody></table></div>'
+    :emptyBox('Belum ada data siswa','Klik "Tempel dari Excel" untuk memasukkan satu kelas sekaligus, atau "Tambah Siswa" satu per satu.','student'));
+  $('#sw-add').onclick=()=>siswaForm(null);
+  $('#sw-imp').onclick=siswaImpor;
   if(!d.siswa.length)return;
-  const render=()=>{const k=$('#sw-kelas').value,q=$('#sw-q').value.toLowerCase();
-    $('#sw-body').innerHTML=d.siswa.filter(r=>(!k||r.kelas===k)&&(!q||r.nama.toLowerCase().includes(q))).map(r=>'<tr><td><b>'+esc(r.kelas)+'</b></td><td class="num">'+r.absen+'</td><td>'+esc(r.nis||'—')+'</td><td>'+esc(r.nama)+'</td></tr>').join('')};
+  const render=()=>{const k=$('#sw-kelas').value,q=$('#sw-q').value.toLowerCase();$('#sw-delk').classList.toggle('hidden',!k);
+    $('#sw-body').innerHTML=d.siswa.filter(r=>(!k||r.kelas===k)&&(!q||r.nama.toLowerCase().includes(q))).map((r,i)=>'<tr><td><b>'+esc(r.kelas)+'</b></td><td class="num">'+r.absen+'</td><td>'+esc(r.nis||'—')+'</td><td>'+esc(r.nama)+'</td><td style="white-space:nowrap;text-align:right"><button class="x sm" data-sed="'+d.siswa.indexOf(r)+'" title="Ubah">'+ic('edit')+'</button><button class="x sm" data-sdel="'+d.siswa.indexOf(r)+'" title="Hapus">'+ic('trash')+'</button></td></tr>').join('');
+    hydrateIcons($('#sw-body'));
+    $$('[data-sed]').forEach(b=>b.onclick=()=>siswaForm(d.siswa[+b.dataset.sed]));
+    $$('[data-sdel]').forEach(b=>b.onclick=async()=>{const r=d.siswa[+b.dataset.sdel];if(!await confirmBox('Hapus siswa?','<b>'+esc(r.nama)+'</b> (kelas '+esc(r.kelas)+', no. '+r.absen+') dihapus dari daftar. Nilai yang sudah ada tidak ikut terhapus.','Hapus',true))return;
+      try{await A('adminDeleteSiswa',{kelas:r.kelas,absen:r.absen});toast('Siswa dihapus.','ok');adminGo('siswa')}catch(err){toast(err.message,'bad')}})};
   $('#sw-kelas').onchange=render;$('#sw-q').oninput=render;render();
+  $('#sw-delk').onclick=async()=>{const k=$('#sw-kelas').value;if(!k)return;if(!await confirmBox('Hapus semua siswa kelas '+k+'?','Daftar siswa kelas <b>'+esc(k)+'</b> dihapus. Nilai yang sudah ada tidak ikut terhapus.','Hapus kelas',true))return;
+    try{const r=await A('adminDeleteSiswa',{kelas:k,semua:true});toast(r.dihapus+' siswa dihapus.','ok');adminGo('siswa')}catch(err){toast(err.message,'bad')}};
+}
+function siswaForm(r){
+  modal('<h3>'+(r?'Ubah Siswa':'Tambah Siswa')+'</h3><form id="sf1"><div class="g2"><label class="f">Kelas<input name="kelas" required maxlength="20" placeholder="cth. 5A" value="'+esc(r?r.kelas:'')+'" style="text-transform:uppercase"'+(r?' readonly':'')+'></label><label class="f">No. Absen<input name="absen" type="number" min="1" max="999" required value="'+(r?r.absen:'')+'"'+(r?' readonly':'')+'></label></div>'+
+    '<label class="f">Nama Siswa<input name="nama" required maxlength="80" value="'+esc(r?r.nama:'')+'"></label><label class="f">NIS (opsional)<input name="nis" maxlength="30" value="'+esc(r?r.nis||'':'')+'"></label>'+
+    '<div class="m-actions"><button type="button" class="btn outline" id="sf1-x">Batal</button><button class="btn primary" type="submit">'+ic('check')+' Simpan</button></div></form>');
+  $('#sf1-x').onclick=closeModal;
+  $('#sf1').onsubmit=e=>{e.preventDefault();const f=e.target;withBtn(f.querySelector('[type=submit]'),async()=>{try{await A('adminSaveSiswa',{rows:[{kelas:f.kelas.value,absen:f.absen.value,nis:f.nis.value,nama:f.nama.value}]});closeModal();toast('Data siswa disimpan.','ok');adminGo('siswa')}catch(err){toast(err.message,'bad')}})};
+}
+function siswaImpor(){
+  modal('<h3>Tempel Daftar Siswa dari Excel</h3><p class="mut" style="margin-bottom:10px">Salin 4 kolom dari Excel/Google Sheet dengan urutan: <b>Kelas</b> · <b>No. Absen</b> · <b>NIS</b> · <b>Nama Siswa</b>, lalu tempel di bawah. Baris judul boleh ikut, nanti dilewati otomatis. NIS boleh kosong.</p>'+
+    '<textarea id="si-txt" rows="9" style="width:100%;font-family:monospace;font-size:13px;padding:10px;border:1px solid var(--line);border-radius:10px" placeholder="5A&#9;1&#9;12345&#9;Ani Lestari&#10;5A&#9;2&#9;&#9;Budi Santoso"></textarea>'+
+    '<p class="mut" id="si-info" style="margin:8px 0;font-size:13px">Belum ada data.</p>'+
+    '<div class="m-actions"><button type="button" class="btn outline" id="si-x">Batal</button><button class="btn primary" id="si-go" disabled>'+ic('check')+' Simpan</button></div>','wide');
+  let rows=[];
+  const baca=()=>{const t=$('#si-txt').value;rows=[];t.split(/\r?\n/).forEach((ln,i)=>{if(!ln.trim())return;let c=ln.split('\t');if(c.length<3)c=ln.split(/[;,]/);c=c.map(x=>x.trim());
+      if(c.length===3)c=[c[0],c[1],'',c[2]];
+      if(!/^\d+$/.test(c[1]||''))return;   // baris judul / tidak valid dilewati
+      rows.push({baris:i+1,kelas:c[0],absen:c[1],nis:c[2]||'',nama:c[3]||''})});
+    const kelas=[...new Set(rows.map(r=>r.kelas.toUpperCase()))];
+    $('#si-info').innerHTML=rows.length?'<b>'+rows.length+'</b> siswa terbaca'+(kelas.length?' · kelas '+esc(kelas.join(', ')):'')+'. Siswa dengan kelas & no. absen yang sama akan diperbarui.':'Belum ada baris yang terbaca. Pastikan kolom kedua berisi nomor absen.';
+    $('#si-go').disabled=!rows.length};
+  $('#si-txt').oninput=baca;$('#si-x').onclick=closeModal;
+  $('#si-go').onclick=e=>withBtn(e.currentTarget,async()=>{try{const r=await A('adminSaveSiswa',{rows});closeModal();toast(r.baru+' siswa baru, '+r.ubah+' diperbarui.','ok');adminGo('siswa')}catch(err){toast(err.message,'bad')}});
 }
 
 /* ---------- Hasil ---------- */
@@ -1475,7 +1572,7 @@ async function admHasil(){
   $('#h-csv').onclick=()=>S.hasilTab==='analisis'?exportAnalisisCSV():exportCSV();
   $('#h-regrade').onclick=async e=>{
     const b=e.currentTarget;
-    if(!(await confirmBox('Hitung ulang nilai?','Semua nilai di sesi ini dihitung ulang memakai <b>kunci jawaban terbaru</b> di Google Sheet. Koreksi manual tetap dipertahankan.','Hitung ulang')))return;
+    if(!(await confirmBox('Hitung ulang nilai?','Semua nilai di sesi ini dihitung ulang memakai <b>kunci jawaban terbaru</b> di bank soal. Koreksi manual tetap dipertahankan.','Hitung ulang')))return;
     withBtn(b,async()=>{try{const r=await A('adminRegradeSession',{sesiId:S.hasilSesi});toast(r.dihitung+' pengerjaan dihitung ulang, '+r.berubah+' nilai berubah.','ok');loadHasil(true)}catch(err){toast(err.message,'bad')}});
   };
   tabs();setAuto(true);
@@ -1520,7 +1617,7 @@ async function loadNilai(silent){
           '<td class="num">'+(r.pindahTab?'<span class="badge bad">'+r.pindahTab+'×</span>':'0')+'</td>'+
           '<td style="white-space:nowrap">'+(fin?(d.akses.nilai?'<button class="btn primary sm" data-rev="'+esc(r.id)+'">'+ic('edit')+' Periksa</button> ':'<button class="btn soft sm" data-rev="'+esc(r.id)+'">Lihat</button> '):'')+(d.akses.nilai?'<button class="btn outline sm" data-reset="'+esc(r.id)+'" title="Hapus pengerjaan agar peserta dapat mengulang (remedial)">Reset</button>':'')+'</td></tr>';
       }).join('')+'</tbody></table></div>':emptyBox('Belum ada yang mengerjakan','Data muncul begitu peserta menekan "Mulai".','users'))+
-      (belum.length?'<div class="panel" style="margin-top:18px"><div class="panel-h"><h3>Belum mengerjakan ('+belum.length+')</h3><span class="mut" style="font-size:13px">Berdasarkan sheet Siswa</span></div><div class="tags">'+belum.map(b=>'<span class="tag">'+esc(b.kelas)+' · '+b.absen+'. '+esc(b.nama)+'</span>').join('')+'</div></div>':'');
+      (belum.length?'<div class="panel" style="margin-top:18px"><div class="panel-h"><h3>Belum mengerjakan ('+belum.length+')</h3><span class="mut" style="font-size:13px">Berdasarkan Data Siswa</span></div><div class="tags">'+belum.map(b=>'<span class="tag">'+esc(b.kelas)+' · '+b.absen+'. '+esc(b.nama)+'</span>').join('')+'</div></div>':'');
     const rg=$('#h-regrade');if(rg)rg.classList.toggle('hidden',!d.akses.nilai);
     const hk=$('#h-kelas');if(hk)hk.onchange=e=>{S.hasilKelas=e.target.value;loadNilai(true)};
     $('#h-sort').onchange=e=>{S.hasilSort=e.target.value;loadNilai(true)};
@@ -1595,9 +1692,10 @@ async function admPapan(){
     '<p class="mut" style="font-size:13px;margin-top:12px">Tekan <b>Esc</b> lalu tombol <b>Tutup</b> untuk kembali ke panel admin.</p></div>':emptyBox('Belum ada sesi','Buat sesi terlebih dahulu.','tv'));
   const g=$('#pb-go');if(g)g.onclick=()=>openBoard($('#pb-sesi').value,$('#pb-hide').checked);
 }
-function openBoard(id,hide){
+function openBoard(id,hide,mode){
   S.board={id:id,hide:hide};
   show('v-board');
+  if(mode!=='diam')setRute('layar/'+encodeURIComponent(id)+(hide?'/sembunyi':''),mode==='ganti');
   const el=document.documentElement;
   if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});
   $('#bd-list').innerHTML='<div class="bd-empty"><span class="spin"></span></div>';
@@ -1606,11 +1704,12 @@ function openBoard(id,hide){
   S.timers.board=setInterval(refreshBoard,10000);
   S.timers.clock=setInterval(()=>{const d=new Date();$('#bd-clock').textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())},1000);
 }
-function closeBoard(){
+function tutupLayar_(){
   clearInterval(S.timers.board);clearInterval(S.timers.clock);S.board=null;
   if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
-  show('v-admin');adminGo('papan');
+  show('v-admin');
 }
+function closeBoard(){tutupLayar_();adminGo('papan')}
 async function refreshBoard(){
   if(!S.board)return;
   try{
@@ -1647,8 +1746,8 @@ async function admBank(){
   const c=$('#adm-content');
   const bisaBuat=isRole('ADMIN','GURU');
   const admin=isRole('ADMIN');
-  c.innerHTML=head(admin?'Bank Soal':'Soal Saya',admin?'Semua soal dari semua guru. Kelola di sini atau langsung di Google Sheet.':'Hanya soal buatan Anda. Soal ini yang dipakai saat Anda menyusun sesi.',
-      '<button class="btn soft" id="b-rumus">Σ Alat Rumus</button><button class="btn outline" id="b-impor">'+ic('upload')+' Impor Excel</button><button class="btn outline" id="b-ref">'+ic('refresh')+' Muat ulang</button>'+(d.sheetUrl?'<a class="btn outline" href="'+esc(d.sheetUrl)+'" target="_blank" rel="noopener">'+ic('file')+' Google Sheet</a>':'')+(bisaBuat?'<button class="btn primary" id="b-new">'+ic('plus')+' Tambah Soal</button>':''))+
+  c.innerHTML=head(admin?'Bank Soal':'Soal Saya',admin?'Semua soal dari semua guru di sekolah ini.':'Hanya soal buatan Anda. Soal ini yang dipakai saat Anda menyusun sesi.',
+      '<button class="btn gold" id="b-auto">'+ic('star')+' Buat Soal Otomatis</button><button class="btn soft" id="b-rumus">Σ Alat Rumus</button><button class="btn outline" id="b-impor">'+ic('upload')+' Impor Excel</button><button class="btn outline" id="b-ref">'+ic('refresh')+' Muat ulang</button>'+(d.sheetUrl?'<a class="btn outline" href="'+esc(d.sheetUrl)+'" target="_blank" rel="noopener">'+ic('file')+' Google Sheet</a>':'')+(bisaBuat?'<button class="btn primary" id="b-new">'+ic('plus')+' Tambah Soal</button>':''))+
     (!d.soal.length&&!admin?'<div class="alert info">'+ic('info')+'<div>Belum ada soal. Buat satu per satu dengan <b>Tambah Soal</b>, atau sekaligus banyak dengan <b>Impor Excel</b> (unduh templatenya di jendela impor).</div></div>':'')+
     (d.masalah.length?'<div class="alert warn">'+ic('alert')+'<div><b>'+d.masalah.length+' masalah ditemukan:</b><ul>'+d.masalah.map(m=>'<li>'+esc(m)+'</li>').join('')+'</ul></div></div>':(d.soal.length?'<div class="alert info">'+ic('check')+'<div>Semua soal memiliki kunci dan opsi yang sesuai.</div></div>':''))+
     '<div class="toolbar"><select class="inp" id="b-mapel"><option value="">Semua mapel</option>'+mapel.map(m=>'<option>'+esc(m)+'</option>').join('')+'</select>'+
@@ -1678,7 +1777,8 @@ async function admBank(){
   ['b-mapel','b-jenis','b-paket','b-tp'].forEach(id=>$('#'+id).onchange=render);
   $('#b-q').oninput=render;
   if($('#b-oleh'))$('#b-oleh').onchange=render;
-  $('#b-impor').onclick=imporSoal;
+  $('#b-impor').onclick=()=>imporSoal();
+  $('#b-auto').onclick=()=>soalOtomatis(d);
   if($('#b-new'))$('#b-new').onclick=()=>soalForm(null);
   $('#b-ref').onclick=()=>adminGo('bank');
   $('#b-rumus').onclick=alatRumus;
@@ -1687,10 +1787,10 @@ async function admBank(){
 function tpDesc(k){const t=((S.bank&&S.bank.tp)||[]).find(x=>x.kode.toLowerCase()===String(k).toLowerCase());return t?t.deskripsi:'Kode TP belum terdaftar di menu Tujuan Pembelajaran'}
 /* Alat bantu menulis rumus untuk soal di Google Sheet */
 function alatRumus(){
-  modal('<h3>Σ Alat Rumus</h3><p>Ketik rumus dengan notasi sederhana, lihat pratinjaunya, lalu salin teksnya ke kolom Pertanyaan, Opsi, atau Kunci di Google Sheet.</p>'+
+  modal('<h3>Σ Alat Rumus</h3><p>Ketik rumus dengan notasi sederhana, lihat pratinjaunya, lalu salin teksnya ke kolom Pertanyaan, Opsi, atau Kunci di editor soal atau file Excel impor.</p>'+
     '<div style="margin-top:14px">'+mathBar(false)+'<input class="inp" id="ar-in" placeholder="cth. 2 1/3 + 3/4" style="font-size:18px;font-weight:600"></div>'+
     '<div class="preview" id="ar-prev" style="min-height:70px;font-size:22px"></div>'+
-    '<label class="f" style="margin-top:12px">Tempel ke soal/opsi (di Google Sheet)<div class="copyrow"><input class="inp" id="ar-out" readonly><button class="btn primary" id="ar-copy">'+ic('copy')+' Salin</button></div><span class="h">Untuk <b>kunci isian</b>, tulis tanpa {{ }} (cth. 7/4). Awali dengan ! bila bentuknya harus persis.</span></label>'+
+    '<label class="f" style="margin-top:12px">Tempel ke soal/opsi<div class="copyrow"><input class="inp" id="ar-out" readonly><button class="btn primary" id="ar-copy">'+ic('copy')+' Salin</button></div><span class="h">Untuk <b>kunci isian</b>, tulis tanpa {{ }} (cth. 7/4). Awali dengan ! bila bentuknya harus persis.</span></label>'+
     '<div class="tbl-wrap" style="margin-top:8px"><table class="tbl"><thead><tr><th>Ketik</th><th>Hasil</th><th>Keterangan</th></tr></thead><tbody>'+
     [['3/4','Pecahan biasa'],['2 1/3','Pecahan campuran (angka, spasi, pecahan)'],['3 * 4','Perkalian'],['12 : 4','Pembagian'],['x^2','Pangkat'],['sqrt(16)','Akar'],['(2+3)/5','Pecahan dengan kurung'],['3,5','Desimal']].map(r=>'<tr><td><code>'+esc(r[0])+'</code></td><td>'+tex2html(plainToLatex(r[0]),false,r[0])+'</td><td class="mut">'+r[1]+'</td></tr>').join('')+
     '</tbody></table></div><div class="m-actions"><button class="btn outline" id="ar-x">Tutup</button></div>','wide');
@@ -1794,7 +1894,7 @@ function paketRingkas(x){return (x.hari?x.hari+' hari':'Tanpa batas waktu')+' ·
 function paketCoba(){const l=S.paketList||[];return l.find(x=>x.paket==='Coba')||l.find(x=>!x.harga)||null}
 function formDaftar(){
   const c=paketCoba();
-  if(!S.daftarBuka||!c){modal('<h3>Pendaftaran belum dibuka</h3><p class="mut" style="margin:8px 0 16px">Pendaftaran uji coba belum dapat dipakai saat ini. Silakan hubungi pengelola SAKTI.</p><div class="m-actions"><button class="btn primary" id="fd-ok">Tutup</button></div>');$('#fd-ok').onclick=closeModal;return}
+  if(!S.daftarBuka||!c){const kd=!S.paketList?'P1':!S.daftarBuka?'P2':'P3';modal('<h3>Pendaftaran belum dibuka</h3><p class="mut" style="margin:8px 0 16px">Pendaftaran uji coba belum dapat dipakai saat ini. Silakan hubungi pengelola SAKTI.<br><small>Kode: '+kd+'</small></p><div class="m-actions"><button class="btn primary" id="fd-ok">Tutup</button></div>');$('#fd-ok').onclick=closeModal;return}
   modal('<h3>Coba SAKTI Gratis</h3><p class="mut" style="margin-bottom:12px">Daftarkan sekolah Anda. Setelah disetujui, akun admin dikirim ke email & WhatsApp Anda.</p>'+
     (c?'<div class="alert warn">'+ic('star')+'<div><b>Uji coba '+(c.hari?c.hari+' hari':'')+' — gratis</b><br><small>'+esc(paketRingkas(c))+'. Setelah itu pilih paket berlangganan dari dalam akun Anda.</small></div></div>':'')+
     '<form id="fd" autocomplete="on">'+
@@ -1907,11 +2007,22 @@ async function ownSet(){
     '<label class="f">Cara pembayaran (tampil saat sekolah memilih paket)<textarea name="info_bayar" rows="5" maxlength="1000">'+esc(d.setelan.info_bayar||'')+'</textarea></label>'+
     '<label class="f">No. WhatsApp pengelola<input name="wa_admin" maxlength="20" inputmode="tel" placeholder="08xxxxxxxxxx" value="'+esc(d.setelan.wa_admin||'')+'"></label>'+
     '<p class="mut" style="font-size:13px;margin:-4px 0 12px">Harga & isi paket diatur di sheet <b>Paket</b> pada <a href="'+esc(d.pusatUrl)+'" target="_blank" rel="noopener">Sheet Pusat</a>. Paket bernama <b>'+esc(d.paketCoba)+'</b> dipakai untuk uji coba.</p>'+
-    '<button class="btn primary" type="submit">'+ic('check')+' Simpan</button></form></div><div class="panel"><div class="panel-h"><h3>Akun Pemilik</h3><span class="role r-pemilik">Pemilik</span></div><form id="op">'+
+    '<button class="btn primary" type="submit">'+ic('check')+' Simpan</button></form></div>'+
+    '<div class="panel"><div class="panel-h"><h3>'+ic('star')+' Soal AI (Gemini)</h3>'+(d.ai.ada?'<span class="badge live">Aktif</span>':'<span class="badge draft">Belum aktif</span>')+'</div><form id="oai" autocomplete="off">'+
+    '<p class="mut" style="font-size:13px;margin-bottom:10px">'+(d.ai.ada?'Kunci tersimpan di server (berakhiran <code>…'+esc(d.ai.akhir)+'</code>). Kunci tidak pernah dikirim ke halaman web.':'Tempel kunci API dari Google AI Studio. Kunci disimpan di server dan tidak akan tampil lagi.')+' Terpakai hari ini: <b>'+d.ai.hariIni+'</b> soal.</p>'+
+    '<label class="f">'+(d.ai.ada?'Ganti kunci API (kosongkan bila tidak diganti)':'Kunci API Gemini')+'<input name="gemini_key" type="password" autocomplete="new-password" spellcheck="false" placeholder="'+(d.ai.ada?'•••••••• (tersimpan)':'Tempel kunci di sini')+'"></label>'+
+    '<div class="g2"><label class="f">Model<input name="ai_model" maxlength="60" value="'+esc(d.setelan.ai_model||'')+'"></label><label class="f">Batas soal AI per hari (semua sekolah)<input name="ai_maks_total" type="number" min="0" value="'+esc(d.setelan.ai_maks_total||'')+'"></label></div>'+
+    '<p class="mut" style="font-size:12.5px;margin:-4px 0 12px">Jatah per sekolah diatur di kolom <b>Soal AI per Hari</b> pada sheet Paket.</p>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="submit">'+ic('check')+' Simpan</button>'+(d.ai.ada?'<button class="btn outline" type="button" id="oai-test">'+ic('refresh')+' Tes koneksi</button><button class="btn outline" type="button" id="oai-del">'+ic('trash')+' Hapus kunci</button>':'')+'</div></form></div>'+
+    '<div class="panel"><div class="panel-h"><h3>Akun Pemilik</h3><span class="role r-pemilik">Pemilik</span></div><form id="op">'+
     '<label class="f">Username<input value="'+esc(S.admin.username)+'" disabled></label><label class="f">Password lama<input name="oldPassword" type="password" required></label>'+
     '<label class="f">Password baru (min. 8 karakter)<input name="newPassword" type="password" required minlength="8"></label><label class="f">Ulangi password baru<input name="newPassword2" type="password" required minlength="8"></label>'+
     '<button class="btn primary" type="submit">'+ic('shield')+' Ganti Password</button></form></div></div>';
   $('#opb').onsubmit=e=>{e.preventDefault();const f=e.target;withBtn(f.querySelector('[type=submit]'),async()=>{try{await O('ownerSaveSetting',{setelan:{info_bayar:f.info_bayar.value,wa_admin:f.wa_admin.value}});toast('Pengaturan disimpan.','ok')}catch(err){toast(err.message,'bad')}})};
+  $('#oai').onsubmit=e=>{e.preventDefault();const f=e.target;const st={ai_model:f.ai_model.value,ai_maks_total:f.ai_maks_total.value};if(f.gemini_key.value.trim())st.gemini_key=f.gemini_key.value.trim();
+    withBtn(f.querySelector('[type=submit]'),async()=>{try{await O('ownerSaveSetting',{setelan:st});f.gemini_key.value='';toast('Pengaturan AI disimpan.','ok');ownSet()}catch(err){toast(err.message,'bad')}})};
+  const tt=$('#oai-test');if(tt)tt.onclick=e=>withBtn(e.currentTarget,async()=>{try{const r=await O('ownerTestAI');toast(r.ok?'Koneksi AI berhasil.':'AI merespons, tetapi jawabannya tidak sesuai.',r.ok?'ok':'warn')}catch(err){toast(err.message,'bad')}});
+  const td=$('#oai-del');if(td)td.onclick=async()=>{if(!await confirmBox('Hapus kunci API?','Fitur soal AI akan nonaktif untuk semua sekolah sampai kunci baru disimpan.','Hapus kunci',true))return;try{await O('ownerSaveSetting',{setelan:{hapus_kunci_ai:true}});toast('Kunci API dihapus.','ok');ownSet()}catch(err){toast(err.message,'bad')}};
   $('#op').onsubmit=e=>{e.preventDefault();const f=e.target;if(f.newPassword.value!==f.newPassword2.value)return toast('Ulangi password tidak sama.','bad');
     withBtn(f.querySelector('[type=submit]'),async()=>{try{await O('ownerChangePassword',{oldPassword:f.oldPassword.value,newPassword:f.newPassword.value});f.reset();toast('Password pemilik diganti.','ok')}catch(err){toast(err.message,'bad')}})};
 }
@@ -1920,7 +2031,7 @@ async function ownSet(){
 async function admSet(){
   const d=await A('adminSettings');S.lisensi=d.lisensi;
   const c=$('#adm-content'),admin=isRole('ADMIN');
-  c.innerHTML=head('Pengaturan',admin?'Tampilan halaman awal, password, dan lisensi.':'Password akun Anda.')+
+  c.innerHTML=head('Pengaturan',admin?'Tampilan halaman awal, password, dan langganan sekolah.':'Password akun Anda.')+
     '<div class="grid2">'+(admin?'<div class="panel"><div class="panel-h"><h3>Identitas Aplikasi</h3></div><form id="st-info">'+
     '<label class="f">Judul<input name="judul" required maxlength="80" value="'+esc(d.judul)+'"></label>'+
     '<label class="f">Subjudul<input name="subjudul" maxlength="140" value="'+esc(d.subjudul)+'"></label>'+
@@ -2046,9 +2157,9 @@ function validasiImpor(o){
   if(/^\d{5}(\.\d+)?$/.test(o.kunci)&&(j==='ISIAN'))return 'Kunci "'+o.kunci+'" terbaca sebagai tanggal/angka Excel — format kolom sebagai Teks';
   return '';
 }
-function imporSoal(){
-  modal('<h3>'+ic('upload')+' Impor Soal dari Excel</h3><p>Soal yang diimpor tercatat sebagai milik Anda'+(isRole('ADMIN')?'':' dan hanya terlihat di akun Anda')+'.</p>'+
-    '<div class="imp-steps"><div class="imp-step"><b>1</b><div><b>Unduh template</b><small>Isi soal mulai baris 9. Baris contoh otomatis diabaikan.</small><button class="btn soft sm" id="im-tpl">'+ic('download')+' Template Excel (.xlsx)</button></div></div>'+
+function imporSoal(pre){
+  modal((pre?'<h3>'+ic('star')+' '+esc(pre.judul)+'</h3><p>'+esc(pre.ket||'Periksa dulu setiap soal dan kuncinya. Soal yang Anda simpan tercatat sebagai milik Anda.')+'</p>':'<h3>'+ic('upload')+' Impor Soal dari Excel</h3><p>Soal yang diimpor tercatat sebagai milik Anda'+(isRole('ADMIN')?'':' dan hanya terlihat di akun Anda')+'.</p>')+
+    '<div class="imp-steps'+(pre?' hidden':'')+'"><div class="imp-step"><b>1</b><div><b>Unduh template</b><small>Isi soal mulai baris 9. Baris contoh otomatis diabaikan.</small><button class="btn soft sm" id="im-tpl">'+ic('download')+' Template Excel (.xlsx)</button></div></div>'+
     '<div class="imp-step"><b>2</b><div><b>Pilih file</b><small>.xlsx atau .csv (dari Excel / Google Sheets: File → Download)</small><label class="btn primary sm">'+ic('file')+' Pilih file<input type="file" id="im-file" accept=".xlsx,.csv,.tsv,.txt" hidden></label></div></div>'+
     '<div class="imp-step"><b>3</b><div><b>atau Tempel</b><small>Blok baris di Excel/Sheets <u>termasuk judul kolom</u>, salin, lalu tempel di sini.</small><textarea id="im-paste" class="inp" rows="2" placeholder="Tempel (Ctrl+V) di sini…"></textarea></div></div></div>'+
     '<div id="im-prev"></div>'+
@@ -2060,13 +2171,16 @@ function imporSoal(){
     const ok=data.filter(r=>!r.error),bad=data.filter(r=>r.error);
     const lewati=$('#im-skip')&&$('#im-skip').checked;
     $('#im-prev').innerHTML=!data.length?'<div class="alert warn">'+ic('alert')+'<div>Tidak ada baris soal yang terbaca.</div></div>':
-      '<div class="imp-sum"><span class="badge live" style="animation:none">'+ok.length+' siap diimpor</span>'+(bad.length?'<span class="badge bad">'+bad.length+' bermasalah</span><label class="switch" style="font-size:13px"><input type="checkbox" id="im-skip"'+(lewati?' checked':'')+'> Impor yang valid saja</label>':'')+'</div>'+
+      '<div class="imp-sum"><span class="badge live" style="animation:none">'+ok.length+(pre?' soal siap disimpan':' siap diimpor')+'</span>'+(bad.length?'<span class="badge bad">'+bad.length+' bermasalah</span><label class="switch" style="font-size:13px"><input type="checkbox" id="im-skip"'+(lewati?' checked':'')+'> Impor yang valid saja</label>':'')+'</div>'+
       '<div class="tbl-wrap" style="max-height:46vh"><table class="tbl"><thead><tr><th class="num">Baris</th><th>Status</th><th>Mapel</th><th>TP</th><th>Jenis</th><th>Pertanyaan</th><th>Kunci</th><th class="num">Poin</th></tr></thead><tbody>'+
-      data.map(r=>'<tr'+(r.error?' class="row-bad"':'')+'><td class="num">'+r.baris+'</td><td>'+(r.error?'<span class="badge bad" style="white-space:normal">'+esc(r.error)+'</span>':'<span class="badge live" style="animation:none">OK</span>')+'</td><td>'+esc(r.mapel)+'</td><td>'+esc(r.tp)+'</td><td>'+(r.kode?jChip(r.kode,true):esc(r.jenis))+'</td>'+
-        '<td class="q">'+renderMath(r.soal.length>140?r.soal.slice(0,140)+'…':r.soal)+(r.gambar?' <span class="chip">🖼 gambar</span>':'')+'</td><td>'+esc(r.kunci.length>40?r.kunci.slice(0,40)+'…':r.kunci)+'</td><td class="num">'+esc(r.poin||'1')+'</td></tr>').join('')+'</tbody></table></div>'+
+      data.map(r=>'<tr'+(r.error?' class="row-bad"':'')+'><td class="num">'+(pre?'<input type="checkbox" class="im-pick" data-b="'+r.baris+'"'+(r.pilih===false?'':' checked')+(r.error?' disabled':'')+'> ':'')+r.baris+'</td><td>'+(r.error?'<span class="badge bad" style="white-space:normal">'+esc(r.error)+'</span>':'<span class="badge live" style="animation:none">OK</span>')+'</td><td>'+esc(r.mapel)+'</td><td>'+esc(r.tp)+'</td><td>'+(r.kode?jChip(r.kode,true):esc(r.jenis))+'</td>'+
+        '<td class="q">'+renderMath(pre?r.soal:(r.soal.length>140?r.soal.slice(0,140)+'…':r.soal))+(r.gambar?' <span class="chip">🖼 gambar</span>':'')+
+          (pre&&r.opsi&&Object.values(r.opsi).some(Boolean)?'<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px">'+Object.keys(r.opsi).filter(k=>r.opsi[k]).map(k=>{const ok=String(r.kunci).toUpperCase().includes(k);return '<span style="'+(ok?'color:var(--ok);font-weight:700':'color:var(--mut)')+'">'+k+'. '+renderMath(r.opsi[k])+(ok?' ✓':'')+'</span>'}).join('')+'</div>':'')+
+          (pre&&r.pembahasan?'<div class="mut" style="font-size:12.5px;margin-top:4px"><i>Pembahasan:</i> '+renderMath(r.pembahasan)+'</div>':'')+'</td><td>'+esc(r.kunci.length>40?r.kunci.slice(0,40)+'…':r.kunci)+'</td><td class="num">'+esc(r.poin||'1')+'</td></tr>').join('')+'</tbody></table></div>'+
       (bad.length?'<p class="mut" style="font-size:13px;margin-top:8px">Perbaiki baris bermasalah di Excel lalu pilih file lagi, atau centang "Impor yang valid saja".</p>':'');
-    const kirim=bad.length&&!lewati?0:ok.length;
-    $('#im-go').disabled=!kirim;$('#im-go').innerHTML=ic('check')+' Impor '+(kirim||'')+' soal';
+    if(pre)$$('.im-pick').forEach(c=>c.onchange=()=>{const r=data.find(x=>x.baris==c.dataset.b);if(r)r.pilih=c.checked;tampil()});
+    const kirim=pre?ok.filter(r=>r.pilih!==false).length:(bad.length&&!lewati?0:ok.length);
+    $('#im-go').disabled=!kirim;$('#im-go').innerHTML=ic('check')+(pre?' Simpan ':' Impor ')+(kirim||'')+' soal';
     const sk=$('#im-skip');if(sk)sk.onchange=tampil;
   };
   const proses=rows=>{try{data=petakanImpor(rows);if(data.length>300)toast('Maksimal 300 soal sekali impor — hanya 300 baris pertama yang diambil.','warn'),data=data.slice(0,300);tampil()}catch(e){data=[];$('#im-prev').innerHTML=errBox(e.message);$('#im-go').disabled=true}};
@@ -2079,13 +2193,127 @@ function imporSoal(){
   };
   $('#im-paste').oninput=()=>{const t=$('#im-paste').value;if(t.trim())proses(bacaTeksTabel(t))};
   $('#im-go').onclick=e=>withBtn(e.currentTarget,async()=>{
-    const kirim=data.filter(r=>!r.error).map(r=>({baris:r.baris,mapel:r.mapel,paket:r.paket,tp:r.tp,jenis:r.kode,soal:r.soal,opsi:r.opsi,kunci:r.kunci,poin:r.poin,rumus:r.rumus,gambar:r.gambar}));
+    const kirim=data.filter(r=>!r.error&&(!pre||r.pilih!==false)).map(r=>({baris:r.baris,mapel:r.mapel,paket:r.paket,tp:r.tp,jenis:r.kode,soal:r.soal,opsi:r.opsi,kunci:r.kunci,poin:r.poin,rumus:r.rumus,gambar:r.gambar}));
     try{
       const res=await A('adminImportSoal',{rows:kirim});
       if(res.errors&&res.errors.length){res.errors.forEach(er=>{const r=data.find(x=>x.baris===er.baris);if(r)r.error=er.pesan});tampil();return toast('Ada baris yang ditolak server. Periksa daftar.','bad')}
-      closeModal();toast(res.imported+' soal berhasil diimpor ('+res.ids[0]+'–'+res.ids[res.ids.length-1]+').','ok');adminGo('bank');
+      closeModal();toast(res.imported+' soal berhasil '+(pre?'disimpan':'diimpor')+' ('+res.ids[0]+'–'+res.ids[res.ids.length-1]+').','ok');adminGo('bank');
     }catch(err){toast(err.message,'bad')}
   });
+  if(pre){data=pre.rows.map(r=>{const o=Object.assign({},r);o.kode=jenisKode(o.jenis);o.error=validasiImpor(o);return o});tampil()}
+}
+
+/* ---------- Buat soal otomatis: AI & generator matematika ---------- */
+const GEN_TIPE={
+  tambah:'Penjumlahan pecahan',kurang:'Pengurangan pecahan',kali:'Perkalian pecahan',bagi:'Pembagian pecahan',
+  desimal:'Pecahan ke desimal',campuran:'Pecahan biasa ke campuran',kpk:'KPK dua bilangan',fpb:'FPB dua bilangan',
+  luas:'Luas persegi panjang',keliling:'Keliling persegi panjang',kali2:'Perkalian bilangan cacah',bagi2:'Pembagian bilangan cacah'};
+async function soalOtomatis(bankData){
+  let st;
+  try{loading(true,'Memuat…');st=await A('adminAIStatus')}catch(e){loading(false);return toast(e.message,'bad')}finally{loading(false)}
+  const mapelAda=[...new Set((bankData&&bankData.soal||[]).map(q=>q.mapel).filter(Boolean))].sort();
+  const optTp=m=>'<option value="">— tanpa TP —</option>'+st.tp.filter(t=>!m||!t.mapel||t.mapel.toLowerCase()===m.toLowerCase()).map(t=>'<option value="'+esc(t.kode)+'">'+esc(t.kode+' — '+(t.deskripsi.length>60?t.deskripsi.slice(0,60)+'…':t.deskripsi))+'</option>').join('');
+  const jenisOpt=(ai)=>'<option value="PG">Pilihan Ganda</option>'+(ai?'<option value="PGK">PG Kompleks</option>':'')+'<option value="ISIAN">Isian Singkat</option>'+(ai?'<option value="URAIAN">Uraian</option>':'');
+  modal('<h3>'+ic('star')+' Buat Soal Otomatis</h3><p class="mut" style="margin-bottom:12px">Soal dibuat sebagai pratinjau. Periksa dulu, lalu pilih yang ingin disimpan ke bank soal.</p>'+
+    '<div class="seg" style="margin-bottom:14px"><button type="button" data-m="ai" class="on">'+ic('star')+' Dengan AI (semua mapel)</button><button type="button" data-m="gen">Σ Generator Matematika</button></div>'+
+    '<form id="fa-ai">'+
+      (st.aktif?'<div class="alert info" style="margin-bottom:12px">'+ic('info')+'<div>Kuota soal AI hari ini: <b>'+st.sisa+'</b> dari '+st.batas+'. AI bisa keliru, jadi periksa kunci jawabannya sebelum disimpan.</div></div>':'<div class="alert warn">'+ic('alert')+'<div>Fitur AI belum diaktifkan oleh pengelola SAKTI. Gunakan <b>Generator Matematika</b> untuk sementara.</div></div>')+
+      '<div class="g2"><label class="f">Mata Pelajaran<input name="mapel" list="dl-ai-mapel" required maxlength="60" placeholder="cth. IPAS"><datalist id="dl-ai-mapel">'+mapelAda.map(m=>'<option>'+esc(m)+'</option>').join('')+'</datalist></label>'+
+      '<label class="f">Kelas / Fase<input name="kelas" maxlength="30" placeholder="cth. 5 / Fase C"></label></div>'+
+      '<label class="f">Kode TP (opsional)<select name="tp">'+optTp('')+'</select></label>'+
+      '<label class="f">Topik / materi<textarea name="topik" rows="2" maxlength="400" placeholder="cth. Siklus air dan dampaknya bagi kehidupan"></textarea></label>'+
+      '<div class="row3" style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px"><label class="f">Jenis soal<select name="jenis">'+jenisOpt(true)+'</select></label>'+
+      '<label class="f">Jumlah (maks 10)<input name="jumlah" type="number" min="1" max="10" value="5"></label>'+
+      '<label class="f">Tingkat<select name="tingkat"><option value="mudah">Mudah</option><option value="sedang" selected>Sedang</option><option value="sulit">Sulit (HOTS)</option></select></label>'+
+      '<label class="f">Paket (opsional)<input name="paket" maxlength="60" placeholder="cth. STS Ganjil 5"></label></div>'+
+      '<div class="m-actions"><button type="button" class="btn outline fa-x">Batal</button><button class="btn primary" type="submit"'+(st.aktif&&st.sisa?'':' disabled')+'>'+ic('star')+' Buat soal</button></div></form>'+
+    '<form id="fa-gen" class="hidden">'+
+      '<div class="alert info" style="margin-bottom:12px">'+ic('info')+'<div>Angka dibuat acak dan kunci dihitung otomatis, jadi jawabannya pasti benar. Tidak memakai kuota AI.</div></div>'+
+      '<div class="g2"><label class="f">Tipe soal<select name="tipe">'+Object.keys(GEN_TIPE).map(k=>'<option value="'+k+'">'+GEN_TIPE[k]+'</option>').join('')+'</select></label>'+
+      '<label class="f">Kode TP (opsional)<select name="tp">'+optTp('Matematika')+'</select></label></div>'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px"><label class="f">Jenis soal<select name="jenis">'+jenisOpt(false)+'</select></label>'+
+      '<label class="f">Jumlah (maks 30)<input name="jumlah" type="number" min="1" max="30" value="10"></label>'+
+      '<label class="f">Tingkat<select name="tingkat"><option value="mudah">Mudah</option><option value="sedang" selected>Sedang</option><option value="sulit">Sulit</option></select></label>'+
+      '<label class="f">Paket (opsional)<input name="paket" maxlength="60" placeholder="cth. Latihan Pecahan"></label></div>'+
+      '<div class="m-actions"><button type="button" class="btn outline fa-x">Batal</button><button class="btn primary" type="submit">'+ic('check')+' Buat soal</button></div></form>','wide');
+  $$('.fa-x').forEach(b=>b.onclick=closeModal);
+  $$('#modal-card .seg button').forEach(b=>b.onclick=()=>{$$('#modal-card .seg button').forEach(x=>x.classList.toggle('on',x===b));$('#fa-ai').classList.toggle('hidden',b.dataset.m!=='ai');$('#fa-gen').classList.toggle('hidden',b.dataset.m!=='gen')});
+  const fa=$('#fa-ai');
+  fa.mapel.onchange=()=>{fa.tp.innerHTML=optTp(fa.mapel.value)};
+  fa.onsubmit=e=>{e.preventDefault();const f=e.target;
+    withBtn(f.querySelector('[type=submit]'),async()=>{
+      try{loading(true,'AI sedang menyusun soal… (biasanya 5–20 detik)');
+        const r=await A('adminAIGenerate',{mapel:f.mapel.value,kelas:f.kelas.value,tp:f.tp.value,topik:f.topik.value,jenis:f.jenis.value,jumlah:f.jumlah.value,tingkat:f.tingkat.value,paket:f.paket.value});
+        loading(false);imporSoal({judul:'Pratinjau Soal dari AI',ket:'Dibuat AI — periksa pertanyaan dan kunci jawaban. Hapus centang soal yang tidak sesuai. Sisa kuota hari ini: '+r.kuota.sisa+' soal.',rows:r.rows});
+      }catch(err){loading(false);toast(err.message,'bad')}})};
+  $('#fa-gen').onsubmit=e=>{e.preventDefault();const f=e.target;
+    const n=Math.max(1,Math.min(30,parseInt(f.jumlah.value,10)||10));
+    const rows=buatSoalMatematika(f.tipe.value,f.jenis.value,f.tingkat.value,n).map((r,i)=>Object.assign(r,{baris:i+1,mapel:'Matematika',paket:f.paket.value.trim(),tp:f.tp.value,poin:'',gambar:''}));
+    imporSoal({judul:'Pratinjau Soal: '+GEN_TIPE[f.tipe.value],ket:'Dibuat otomatis — kunci dihitung sistem. Hapus centang soal yang tidak diperlukan.',rows});
+  };
+}
+/* Generator soal matematika (tanpa AI) */
+function buatSoalMatematika(tipe,jenis,tingkat,n){
+  const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+  const lcm=(a,b)=>a/gcd(a,b)*b;
+  const simp=(p,q)=>{const g=gcd(p,q);return [p/g,q/g]};
+  const F=(p,q)=>q===1?String(p):p+'/'+q;                 // teks kunci isian
+  const M=(p,q)=>q===1?String(p):'{{'+p+'/'+q+'}}';        // tampilan rumus
+  const MC=(p,q)=>{if(q===1)return String(p);const w=Math.floor(p/q),r=p%q;return w&&r?'{{'+w+' '+r+'/'+q+'}}':w?String(w):'{{'+r+'/'+q+'}}'};
+  const rng={mudah:[2,6],sedang:[2,10],sulit:[3,15]}[tingkat]||[2,10];
+  const D=()=>R(rng[0],rng[1]),num=d=>R(1,d-1);
+  const out=[],seen=new Set();let guard=0;
+  while(out.length<n&&guard++<n*40){
+    let soal,benar,salah=[],kIsian,rumus='Ya';
+    if(tipe==='tambah'||tipe==='kurang'){
+      let b=D(),d=D();if(tingkat!=='mudah')while(d===b)d=D();if(tingkat==='mudah')d=b;
+      let a=num(b),c=num(d);if(tipe==='kurang'&&a/b<c/d){[a,b,c,d]=[c,d,a,b]}
+      const P=tipe==='tambah'?a*d+c*b:a*d-c*b,Q=b*d;if(P<=0)continue;const [p,q]=simp(P,Q);
+      soal='Hasil dari '+M(a,b)+(tipe==='tambah'?' + ':' − ')+M(c,d)+' adalah ...';benar=MC(p,q);kIsian=F(p,q);
+      salah=[M(tipe==='tambah'?a+c:Math.abs(a-c)||1,tipe==='tambah'?b+d:Math.abs(b-d)||b),MC(...simp(P+(tipe==='tambah'?1:-1)*Math.min(a,c)||P+1,Q)),MC(...simp(P+b,Q)),M(P,Q+1)];
+    }else if(tipe==='kali'||tipe==='bagi'){
+      const b=D(),d=D(),a=num(b),c=num(d);const [p,q]=tipe==='kali'?simp(a*c,b*d):simp(a*d,b*c);
+      soal='Hasil dari '+M(a,b)+(tipe==='kali'?' × ':' : ')+M(c,d)+' adalah ...';benar=MC(p,q);kIsian=F(p,q);
+      salah=tipe==='kali'?[M(a+c,b+d),MC(...simp(a*d,b*c)),M(a*c,b+d),MC(...simp(a+c,b*d))]:[MC(...simp(a*c,b*d)),M(a*c,b*d===a*d?b*d+1:b*d),MC(...simp(b*c,a*d)),M(a+c,b+d)];
+    }else if(tipe==='desimal'){
+      const q=[2,4,5,10,20,25,50][R(0,tingkat==='mudah'?3:6)],p=num(q);const v=Math.round(p/q*1000)/1000;const ds=String(v).replace('.',',');
+      soal='Bentuk desimal dari '+M(p,q)+' adalah ...';benar=ds;kIsian=ds+'|'+String(v);rumus='';
+      salah=[String(Math.round((p/q+0.1)*100)/100).replace('.',','),String(p)+','+String(q),String(Math.round(q/p*100)/100).replace('.',','),String(Math.round(p/q*10*100)/100).replace('.',',')];
+    }else if(tipe==='campuran'){
+      const q=D(),w=R(1,tingkat==='sulit'?9:4),r=num(q),p=w*q+r;
+      soal='Bentuk pecahan campuran dari '+M(p,q)+' adalah ...';benar='{{'+w+' '+r+'/'+q+'}}';kIsian='!'+w+' '+r+'/'+q;
+      salah=['{{'+(w+1)+' '+r+'/'+q+'}}','{{'+w+' '+(q-r||1)+'/'+q+'}}','{{'+r+' '+w+'/'+q+'}}','{{'+Math.max(1,w-1)+' '+r+'/'+q+'}}'];
+    }else if(tipe==='kpk'||tipe==='fpb'){
+      const mx={mudah:12,sedang:30,sulit:60}[tingkat]||30;let a=R(4,mx),b=R(4,mx);if(a===b)continue;
+      const v=tipe==='kpk'?lcm(a,b):gcd(a,b);if(tipe==='fpb'&&v===1&&Math.random()<0.7)continue;
+      soal=(tipe==='kpk'?'KPK':'FPB')+' dari '+a+' dan '+b+' adalah ...';benar=String(v);kIsian=String(v);rumus='';
+      salah=tipe==='kpk'?[String(a*b),String(gcd(a,b)),String(v*2),String(v+a)]:[String(lcm(a,b)),String(v*2),String(Math.max(1,v-1)),String(Math.min(a,b))];
+    }else if(tipe==='luas'||tipe==='keliling'){
+      const mx={mudah:12,sedang:25,sulit:60}[tingkat]||25;const p=R(3,mx),l=R(2,p-1>2?p-1:3);
+      const v=tipe==='luas'?p*l:2*(p+l),sat=tipe==='luas'?'cm²':'cm';
+      soal=['Sebuah persegi panjang memiliki panjang '+p+' cm dan lebar '+l+' cm.',(tipe==='luas'?'Luas':'Keliling')+' persegi panjang tersebut adalah ... '+sat].join(' ');
+      benar=v+' '+sat;kIsian=String(v)+'|'+v+' '+sat;rumus='';
+      salah=tipe==='luas'?[(2*(p+l))+' '+sat,(p+l)+' '+sat,(p*l*2)+' '+sat,(p*l+p)+' '+sat]:[(p*l)+' '+sat,(p+l)+' '+sat,(2*p+l)+' '+sat,(4*p)+' '+sat];
+    }else if(tipe==='kali2'){
+      const a=R(tingkat==='mudah'?2:12,tingkat==='sulit'?999:99),b=R(2,tingkat==='mudah'?9:tingkat==='sedang'?25:99);const v=a*b;
+      soal='Hasil dari '+a+' × '+b+' adalah ...';benar=String(v);kIsian=String(v);rumus='';salah=[String(v+b),String(v-a),String(a*(b+1)),String(v+10)];
+    }else{ // bagi2
+      const b=R(2,tingkat==='mudah'?9:25),v=R(tingkat==='mudah'?2:11,tingkat==='sulit'?250:60),a=b*v;
+      soal='Hasil dari '+a+' : '+b+' adalah ...';benar=String(v);kIsian=String(v);rumus='';salah=[String(v+1),String(v-1),String(v*2),String(v+b)];
+    }
+    if(seen.has(soal))continue;seen.add(soal);
+    if(jenis==='ISIAN'){out.push({jenis:'Isian Singkat',soal:soal,opsi:{A:'',B:'',C:'',D:'',E:''},kunci:kIsian,rumus:rumus});continue}
+    const nilai=x=>{const t=String(x).replace(/[{}]/g,'').replace(/\s*(cm²|cm)$/,'').trim().replace(',','.');let m;
+      if((m=/^(\d+)\s+(\d+)\/(\d+)$/.exec(t)))return +m[2]<+m[3]&&+m[2]>0?+m[1]+m[2]/m[3]:NaN;
+      if((m=/^(\d+)\/(\d+)$/.exec(t)))return +m[2]>0?m[1]/m[2]:NaN;return /^\d+(\.\d+)?$/.test(t)?+t:NaN};
+    const vb=nilai(benar),dipakai=[vb];
+    const pil=[];salah.forEach(x=>{const v=nilai(x);if(!x||!(v>0)||pil.length>=3||dipakai.some(u=>Math.abs(u-v)<1e-9))return;dipakai.push(v);pil.push(x)});
+    if(pil.length<3)continue;
+    const ops=[benar,...pil].sort(()=>Math.random()-0.5),L='ABCD';const o={E:''};ops.forEach((x,i)=>o[L[i]]=x);
+    out.push({jenis:'Pilihan Ganda',soal:soal,opsi:o,kunci:L[ops.indexOf(benar)],rumus:''});
+  }
+  return out;
 }
 
 /* ---------- Tujuan Pembelajaran ---------- */
