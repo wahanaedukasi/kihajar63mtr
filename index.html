@@ -503,6 +503,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
   <div class="home-panel">
     <div class="auth-card">
       <div id="srv-warn" class="alert bad hidden"></div>
+      <div id="lis-warn" class="alert warn hidden"></div>
       <div class="seg">
         <button type="button" data-tab="peserta" class="on"><span data-ic="users"></span> Peserta</button>
         <button type="button" data-tab="admin"><span data-ic="shield"></span> Guru / Admin</button>
@@ -824,6 +825,40 @@ function applyInfo(d){
   $('#home-sub').textContent=d.subjudul||'';
   $$('.app-title').forEach(e=>e.textContent=d.judul);
   document.title=d.judul+(d.subjudul?' — '+d.subjudul:'');
+  if(d.lisensi){const w=$('#lis-warn');w.classList.toggle('hidden',!!d.lisensi.ok);if(!d.lisensi.ok)w.innerHTML=ic('alert')+'<div><b>Web belum dapat dipakai untuk ujian.</b><br>'+esc(d.lisensi.pesan||'Lisensi SAKTI tidak aktif.')+'</div>'}
+}
+/* ---------- Lisensi ---------- */
+const tglID=ms=>new Date(ms).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+function sisaHari(ms){return Math.ceil((ms-Date.now())/86400000)}
+function lisensiAlert(L){
+  if(!L||L.mode!=='LISENSI')return '';
+  if(!L.ok)return '<div class="alert bad">'+ic('alert')+'<div><b>Lisensi SAKTI tidak aktif.</b> '+esc(L.pesan)+(isRole('ADMIN')?' <a href="#" class="go-lis">Buka pengaturan lisensi</a>':' Hubungi admin.')+'<br><small>Hasil & nilai tetap bisa dilihat, tetapi sesi baru, soal baru, dan peserta masuk ditahan sampai lisensi aktif.</small></div></div>';
+  if(L.berlaku&&sisaHari(L.berlaku)<=14)return '<div class="alert warn">'+ic('alert')+'<div>Lisensi paket <b>'+esc(L.paket)+'</b> berakhir <b>'+tglID(L.berlaku)+'</b> ('+Math.max(0,sisaHari(L.berlaku))+' hari lagi). Hubungi penjual SAKTI untuk perpanjangan.</div></div>';
+  if(L.offline)return '<div class="alert warn">'+ic('info')+'<div>Server lisensi sedang tidak terjangkau. SAKTI tetap berjalan memakai status lisensi terakhir.</div></div>';
+  return '';
+}
+function lisensiPanel(L){
+  if(!L)return '';
+  if(L.mode!=='LISENSI')return isRole('ADMIN')?'<div class="panel"><div class="panel-h"><h3>Lisensi</h3><span class="badge done">Mode pribadi</span></div><p class="mut" style="margin:0">SAKTI ini berjalan tanpa server lisensi. Versi '+esc(L.versi)+'.</p></div>':'';
+  const batas=(n,pakai)=>n?pakai+' / '+n:pakai+' <span class="mut">(tanpa batas)</span>';
+  const st=L.ok?'<span class="badge live">Aktif</span>':'<span class="badge draft" style="background:var(--bad-l);color:#991B1B">'+esc(L.status==='KEDALUWARSA'?'Kedaluwarsa':L.status==='BELUM'?'Belum aktivasi':L.status==='NONAKTIF'?'Nonaktif':'Tidak aktif')+'</span>';
+  return '<div class="panel" id="lis-panel"><div class="panel-h"><h3>Lisensi SAKTI</h3>'+st+'</div>'+
+    (L.ok?'':'<div class="alert bad">'+ic('alert')+'<div>'+esc(L.pesan)+'</div></div>')+
+    '<table class="tbl" style="margin-bottom:12px"><tbody>'+
+    '<tr><td class="mut">Paket</td><td><b>'+esc(L.paket)+'</b></td></tr>'+
+    (L.pelanggan?'<tr><td class="mut">Atas nama</td><td>'+esc(L.pelanggan)+'</td></tr>':'')+
+    '<tr><td class="mut">Berlaku sampai</td><td>'+(L.berlaku?tglID(L.berlaku)+(L.ok?' <span class="mut">('+Math.max(0,sisaHari(L.berlaku))+' hari lagi)</span>':''):'Tanpa batas waktu')+'</td></tr>'+
+    '<tr><td class="mut">Akun aktif</td><td>'+batas(L.maksAkun,L.akun)+'</td></tr>'+
+    '<tr><td class="mut">Sesi dibuka sekaligus</td><td>'+batas(L.maksSesi,L.sesiAktif)+'</td></tr>'+
+    (L.kode?'<tr><td class="mut">Kode</td><td><code>'+esc(L.kode)+'</code></td></tr>':'')+
+    '<tr><td class="mut">Versi</td><td>'+esc(L.versi)+'</td></tr></tbody></table>'+
+    (isRole('ADMIN')?'<form id="lis-form" autocomplete="off"><label class="f">'+(L.kode?'Ganti / perbarui kode lisensi':'Masukkan kode lisensi')+'<input name="kode" required placeholder="SAKTI-XXXX-XXXX-XXXX" maxlength="30" autocapitalize="characters" spellcheck="false" style="font-family:monospace;text-transform:uppercase"></label>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="submit">'+ic('key')+' Aktifkan</button><button class="btn outline" type="button" id="lis-cek">'+ic('refresh')+' Cek ulang status</button></div></form>':'')+'</div>';
+}
+function bindLisensi(rerender){
+  const f=$('#lis-form');if(!f)return;
+  f.onsubmit=e=>{e.preventDefault();withBtn(f.querySelector('[type=submit]'),async()=>{try{await A('adminSetLisensi',{kode:f.kode.value});toast('Lisensi aktif. Terima kasih!','ok');api('publicInfo').then(applyInfo).catch(()=>{});rerender()}catch(err){toast(err.message,'bad')}})};
+  $('#lis-cek').onclick=e=>withBtn(e.currentTarget,async()=>{try{const L=await A('adminLisensi');toast(L.ok?'Lisensi aktif.':'Status: '+(L.pesan||L.status),L.ok?'ok':'warn');api('publicInfo').then(applyInfo).catch(()=>{});rerender()}catch(err){toast(err.message,'bad')}});
 }
 
 function bindHome(){
@@ -1176,7 +1211,7 @@ async function admDash(){
   const guru=isRole('GURU'),bisaBuat=isRole('ADMIN','GURU');
   $('#adm-content').innerHTML=head('Halo, '+S.admin.nama,guru?'Ringkasan sesi dan soal milik Anda.':isRole('PENGAWAS')?'Pantau sesi, buka/tutup sesi, dan tampilkan papan skor.':'Ringkasan lomba & asesmen.',
       (d.sheetUrl?'<a class="btn outline" href="'+esc(d.sheetUrl)+'" target="_blank" rel="noopener">'+ic('file')+' Buka Google Sheet</a>':'')+(bisaBuat?'<button class="btn soft" id="dash-soal">'+ic('plus')+' Soal Baru</button><button class="btn primary" id="dash-new">'+ic('plus')+' Sesi Baru</button>':''))+
-    (d.masalah?'<div class="alert warn">'+ic('alert')+'<div>Ada <b>'+d.masalah+'</b> masalah di bank soal (kunci/opsi kosong atau tidak cocok). <a href="#" id="dash-bank">Lihat detail</a></div></div>':'')+
+    lisensiAlert(d.lisensi)+(d.masalah?'<div class="alert warn">'+ic('alert')+'<div>Ada <b>'+d.masalah+'</b> masalah di bank soal (kunci/opsi kosong atau tidak cocok). <a href="#" id="dash-bank">Lihat detail</a></div></div>':'')+
     '<div class="stats">'+(isRole('PENGAWAS')?'':stat('book','',d.soalAktif,guru?'Soal saya (aktif)':'Soal aktif (bank soal)'))+stat('layers','s',d.sesiAktif+' / '+d.sesiTotal,guru?'Sesi saya: dibuka / total':'Sesi dibuka / total')+stat('student','g',d.peserta+(d.siswa?' <small style="font-size:13px;color:var(--mut)">· '+d.siswa+' di daftar siswa</small>':''),'Peserta terdaftar')+stat('check','o',d.selesai+(d.berlangsung?' <small style="font-size:13px;color:var(--warn)">+'+d.berlangsung+' berjalan</small>':''),'Pengerjaan selesai')+'</div>'+
     (isRole('PENGAWAS')?'':'<div class="panel"><div class="panel-h"><h3>'+(guru?'Soal Saya per Mata Pelajaran':'Komposisi Bank Soal per Mata Pelajaran')+'</h3><div class="legend" style="margin:0;display:flex;gap:14px"><span><i class="a"></i>PG</span><span><i class="k2"></i>PG Kompleks</span><span><i class="r"></i>Isian</span><span><i class="u2"></i>Uraian</span></div></div>'+
     (d.mapel.length?d.mapel.map(m=>'<div class="bar-row"><b>'+esc(m.mapel)+'</b><div class="bar"><i class="pg" style="width:'+(m.pg/max*100)+'%"></i><i class="pk" style="width:'+((m.pgk||0)/max*100)+'%"></i><i class="is" style="width:'+(m.isian/max*100)+'%"></i><i class="ur" style="width:'+((m.uraian||0)/max*100)+'%"></i></div><span class="mut" style="font-size:12.5px">'+[m.pg+' PG',(m.pgk||0)+' PGK',m.isian+' Is',(m.uraian||0)+' Ur'].join(' · ')+'</span></div>').join(''):(guru?'<p class="mut">Anda belum membuat soal. Klik "Soal Baru" atau impor dari Excel di menu Soal Saya.</p>':'<p class="mut">Bank soal masih kosong.</p>'))+'</div>')+
@@ -1184,6 +1219,7 @@ async function admDash(){
     '<div class="alert info" style="margin:0">'+ic('student')+'<div><b>Alur STS/SAS:</b> isi soal (paket mis. "STS Ganjil 5") & sheet <b>Siswa</b> → buat sesi <b>STS/SAS</b> (perorangan, KKTP) → <b>Buka</b> & bagikan kode → cek <b>Hasil & Analisis</b> → <b>Reset</b> untuk remedial.</div></div></div>';
   if(bisaBuat){$('#dash-new').onclick=()=>sessionForm(null);$('#dash-soal').onclick=()=>soalForm(null)}
   const db=$('#dash-bank');if(db)db.onclick=e=>{e.preventDefault();adminGo('bank')};
+  $$('.go-lis').forEach(a=>a.onclick=e=>{e.preventDefault();adminGo('set')});
 }
 
 /* ---------- Sesi ---------- */
@@ -1722,7 +1758,7 @@ function renderReview(R){
 async function admSet(){
   const d=await A('adminSettings');
   const c=$('#adm-content'),admin=isRole('ADMIN');
-  c.innerHTML=head('Pengaturan',admin?'Tampilan halaman awal dan password Anda.':'Password akun Anda.')+
+  c.innerHTML=head('Pengaturan',admin?'Tampilan halaman awal, password, dan lisensi.':'Password akun Anda.')+
     '<div class="grid2">'+(admin?'<div class="panel"><div class="panel-h"><h3>Identitas Aplikasi</h3></div><form id="st-info">'+
     '<label class="f">Judul<input name="judul" required maxlength="80" value="'+esc(d.judul)+'"></label>'+
     '<label class="f">Subjudul<input name="subjudul" maxlength="140" value="'+esc(d.subjudul)+'"></label>'+
@@ -1732,7 +1768,8 @@ async function admSet(){
     '<label class="f">Password lama<input name="oldPassword" type="password" required autocomplete="current-password"></label>'+
     '<label class="f">Password baru<input name="newPassword" type="password" required minlength="6" autocomplete="new-password"></label>'+
     '<label class="f">Ulangi password baru<input name="newPassword2" type="password" required minlength="6" autocomplete="new-password"></label>'+
-    '<button class="btn primary" type="submit">'+ic('shield')+' Ganti Password</button></form></div></div>';
+    '<button class="btn primary" type="submit">'+ic('shield')+' Ganti Password</button></form></div>'+lisensiPanel(d.lisensi)+'</div>';
+  bindLisensi(()=>adminGo('set'));
   if(admin)$('#st-info').onsubmit=e=>{e.preventDefault();const f=e.target;withBtn(f.querySelector('[type=submit]'),async()=>{try{await A('adminSaveSettings',{judul:f.judul.value,subjudul:f.subjudul.value});applyInfo({judul:f.judul.value,subjudul:f.subjudul.value});toast('Identitas disimpan.','ok')}catch(err){toast(err.message,'bad')}})};
   $('#st-pass').onsubmit=e=>{e.preventDefault();const f=e.target;if(f.newPassword.value!==f.newPassword2.value)return toast('Ulangi password tidak sama.','bad');
     withBtn(f.querySelector('[type=submit]'),async()=>{try{await A('adminChangePassword',{oldPassword:f.oldPassword.value,newPassword:f.newPassword.value});f.reset();toast('Password berhasil diganti.','ok')}catch(err){toast(err.message,'bad')}})};
