@@ -576,7 +576,6 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
    KONFIGURASI — URL Web App Apps Script Anda
    ===================================================================== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbzXlzg9imuBCrQY03Y66xNlzpHgK9jK9Q5Qn-3UxepwLJm7-LGVj8E6fxZOP10Qca_h/exec';
-const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1qm36QnTN-eNedbi7IXELVD0hmUWomZIutAm3H7HAauI/edit';
 
 /* ---------------- Ikon ---------------- */
 const IC = {
@@ -620,6 +619,9 @@ const $$=(s,el)=>Array.from((el||document).querySelectorAll(s));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+/* Token staf disimpan di sessionStorage: otomatis hilang saat tab/browser ditutup (aman di komputer bersama). Password TIDAK pernah disimpan. */
+const SS={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
+LS.del('lcc_a');   // bersihkan token staf versi lama dari localStorage
 const pad=n=>String(n).padStart(2,'0');
 function fmtDur(sec){if(sec==null)return '—';const m=Math.floor(sec/60),s=sec%60;return m+'m '+pad(s)+'d'}
 function fmtTime(ms){if(!ms)return '—';const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
@@ -676,7 +678,7 @@ function mathBar(withBraces){
 }
 function bindMathBar(root,el){$$('.mb',root).forEach(b=>b.onmousedown=e=>{e.preventDefault();insertAtCursor(el,b.dataset.ins,+b.dataset.back||0)})}
 
-const S={peserta:LS.get('lcc_p'),admin:LS.get('lcc_a'),exam:null,bank:null,hasilSesi:null,timers:{}};
+const S={peserta:LS.get('lcc_p'),admin:SS.get('lcc_a'),exam:null,bank:null,hasilSesi:null,timers:{}};
 
 /* ---------------- API ---------------- */
 function api(action,data){
@@ -730,7 +732,8 @@ async function init(){
   bindHome();
   api('publicInfo').then(d=>{applyInfo(d);$('#srv-warn').classList.add('hidden')})
     .catch(e=>{const w=$('#srv-warn');w.innerHTML=ic('alert')+'<div><b>Server belum terhubung.</b><br>'+esc(e.message)+'</div>';w.classList.remove('hidden')});
-  if(S.admin&&S.admin.token&&!S.admin.peran){S.admin=null;LS.del('lcc_a')}   // sesi versi lama
+  if(S.admin&&S.admin.token&&!S.admin.peran){S.admin=null;SS.del('lcc_a')}   // sesi versi lama
+  if(S.peserta&&S.peserta.token&&!LS.get('lcc_cur'))lupakanTokenPeserta();  // tidak sedang ujian → token tidak perlu disimpan
   if(S.admin&&S.admin.token){enterStaff();return}
   if(S.peserta&&!S.peserta.tipe){S.peserta=null;LS.del('lcc_p');LS.del('lcc_cur')} // data versi lama
   const cur=LS.get('lcc_cur');
@@ -779,7 +782,7 @@ function bindHome(){
     withBtn(f.querySelector('[type=submit]'),async()=>{
       try{
         const d=await api('adminLogin',{username:f.username.value,password:f.password.value});
-        S.admin=d;LS.set('lcc_a',d);f.reset();enterStaff();toast('Selamat datang, '+d.nama+' ('+d.peranLabel+').','ok');
+        S.admin={token:d.token,username:d.username,nama:d.nama,peran:d.peran,peranLabel:d.peranLabel};SS.set('lcc_a',S.admin);f.reset();enterStaff();toast('Selamat datang, '+d.nama+' ('+d.peranLabel+').','ok');
       }catch(err){toast(err.message,'bad')}
     });
   };
@@ -801,6 +804,12 @@ function bindHome(){
 function logoutPeserta(msg){
   stopExam();S.peserta=null;LS.del('lcc_p');LS.del('lcc_cur');
   backHome();if(msg)toast(msg,'warn');
+}
+/* Setelah selesai: hapus token peserta, simpan identitas saja (untuk mengisi otomatis form berikutnya) */
+function lupakanTokenPeserta(){
+  if(!S.peserta)return;
+  const p=S.peserta;S.peserta={tipe:p.tipe,nama:p.nama,kelas:p.kelas,absen:p.absen,anggota:p.anggota};
+  LS.set('lcc_p',S.peserta);LS.del('lcc_cur');LS.del('lcc_ready');
 }
 function backHome(){
   show('v-home');$('#p-step2').classList.add('hidden');$('#p-step1').classList.remove('hidden');$('#p-step1').reset();
@@ -1037,6 +1046,7 @@ async function doSubmit(auto){
   }
 }
 function showResult(r){
+  lupakanTokenPeserta();
   show('v-result');
   const c=$('#result-card'),lomba=!r.jenis||r.jenis==='LOMBA',pihak=lomba?'panitia':'guru';
   let h='';
@@ -1060,7 +1070,7 @@ function showResult(r){
 function A(action,data){return api(action,Object.assign({token:S.admin&&S.admin.token},data||{}))}
 function adminLogout(msg){
   if(S.admin)api('adminLogout',{token:S.admin.token}).catch(()=>{});
-  clearInterval(S.timers.hasil);S.admin=null;LS.del('lcc_a');show('v-home');
+  clearInterval(S.timers.hasil);S.admin=null;SS.del('lcc_a');show('v-home');
   $$('.seg button')[1].click();if(msg)toast(msg,'warn');
 }
 /* ---------- Peran ---------- */
@@ -1246,7 +1256,7 @@ async function sessionForm(s){
 async function admSiswa(){
   const d=await A('adminRoster');
   const c=$('#adm-content');
-  c.innerHTML=head('Data Siswa','Daftar siswa untuk sesi perorangan (STS/SAS/Latihan). Dikelola di sheet "Siswa".','<button class="btn outline" id="sw-ref">'+ic('refresh')+' Muat ulang</button><a class="btn primary" href="'+esc(d.sheetUrl||SHEET_URL)+'" target="_blank" rel="noopener">'+ic('edit')+' Edit di Google Sheet</a>')+
+  c.innerHTML=head('Data Siswa','Daftar siswa untuk sesi perorangan (STS/SAS/Latihan). Dikelola di sheet "Siswa".','<button class="btn outline" id="sw-ref">'+ic('refresh')+' Muat ulang</button>'+(d.sheetUrl?'<a class="btn primary" href="'+esc(d.sheetUrl)+'" target="_blank" rel="noopener">'+ic('edit')+' Edit di Google Sheet</a>':''))+
     '<div class="alert info">'+ic('info')+'<div>Isi sheet <b>Siswa</b> dengan kolom <b>Kelas</b> (cth. 5A), <b>No. Absen</b>, <b>NIS</b> (opsional), dan <b>Nama Siswa</b>. Saat ujian, siswa cukup memilih kelas lalu namanya sendiri, jadi tidak ada salah ketik. Kelas yang belum terdaftar tetap bisa ikut ujian dengan mengetik nama dan nomor absen.</div></div>'+
     (d.siswa.length?'<div class="toolbar"><select class="inp" id="sw-kelas"><option value="">Semua kelas ('+d.siswa.length+')</option>'+d.kelas.map(k=>'<option value="'+esc(k.kelas)+'">Kelas '+esc(k.kelas)+' ('+k.jumlah+')</option>').join('')+'</select><input class="inp" id="sw-q" placeholder="Cari nama…" style="flex:1"></div>'+
     '<div class="tbl-wrap" style="max-height:64vh"><table class="tbl"><thead><tr><th>Kelas</th><th class="num">No. Absen</th><th>NIS</th><th>Nama Siswa</th></tr></thead><tbody id="sw-body"></tbody></table></div>'
@@ -1462,7 +1472,7 @@ async function admBank(){
     $('#b-count').textContent=rows.length+' soal';
     $('#b-body').innerHTML=rows.map(q=>{
       const pil=q.jenis==='PG'||q.jenis==='PGK';
-      const kunci=pil?'<b>'+esc(q.kunci)+'</b>':q.jenis==='URAIAN'?'<span class="mut" style="font-size:12.5px">'+(q.kunci?'Pedoman: '+renderMath(q.kunci.length>120?q.kunci.slice(0,120)+'…':q.kunci):'(dinilai guru)')+'</span>':
+      const kunci=q.kunciTersembunyi?'<span class="mut" title="Kunci hanya terlihat oleh Admin dan pembuat soal">🔒 tersembunyi</span>':pil?'<b>'+esc(q.kunci)+'</b>':q.jenis==='URAIAN'?'<span class="mut" style="font-size:12.5px">'+(q.kunci?'Pedoman: '+renderMath(q.kunci.length>120?q.kunci.slice(0,120)+'…':q.kunci):'(dinilai guru)')+'</span>':
         q.kunci.split('|').map(k=>{k=k.trim();const ps=k.charAt(0)==='!';if(ps)k=k.slice(1);return (q.rumus||/[\/^]/.test(k)?renderAnswerMath(k):esc(k))+(ps?' <small class="mut">(persis)</small>':'')}).join(' <span class="mut">atau</span> ');
       const ops=pil?'<div class="mut" style="font-size:12.5px;margin-top:4px">'+Object.keys(q.opsi).map(k=>'<span class="'+(q.kunci.toUpperCase().includes(k)?'okey':'')+'">'+k+'. '+renderMath(q.opsi[k])+'</span>').join(' &nbsp; ')+'</div>':'';
       return '<tr'+(q.aktif?'':' style="opacity:.5"')+'><td><b>'+esc(q.id)+'</b>'+(q.pembuat?'<div class="mut" style="font-size:11.5px">'+esc(q.pembuat)+'</div>':'')+'</td><td>'+esc(q.paket||'—')+'</td><td>'+esc(q.mapel)+'</td><td>'+jChip(q.jenis,true)+(q.rumus?'<div><span class="chip" style="font-size:11px;margin-top:4px" title="Input rumus aktif">Σ rumus</span></div>':'')+'</td><td class="q">'+renderMath(q.soal)+ops+'</td><td>'+kunci+'</td><td class="num">'+q.poin+'</td><td>'+(q.aktif?'Ya':'Tidak')+'</td>'+
@@ -1518,6 +1528,7 @@ function renderReview(R){
   let skor=0;items.forEach(i=>skor+=rvEff(R,i).pts);
   const nilai=d.maks?Math.round(skor/d.maks*10000)/100:0;
   const fmtKey=it=>{
+    if(it.kunciTersembunyi)return '<span class="val empty">🔒 Kunci tidak ditampilkan untuk Pengawas</span>';
     if(it.jenis==='PG'||it.jenis==='PGK')return renderMath(it.kunciTampil||it.kunci).replace(/\n/g,'<br>');
     if(it.jenis==='URAIAN')return it.kunci?'<div class="pv-txt" style="font-weight:500;font-size:14px">'+renderMath(it.kunci)+'</div>':'<span class="val empty">(pedoman belum diisi)</span>';
     return String(it.kunci||'').split('|').filter(x=>x.trim()).map(k=>{k=k.trim();const ps=k.charAt(0)==='!';if(ps)k=k.slice(1);return '<span class="alt">'+(it.rumus||/[\/^]/.test(k)?renderAnswerMath(k):esc(k))+(ps?' <small title="Bentuk jawaban harus sama persis">bentuk persis</small>':'')+'</span>'}).join('')||'<span class="val empty">(kunci kosong)</span>';
