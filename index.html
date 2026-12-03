@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lomba Cerdas Cermat</title>
+<title>SAKTI — Sistem Asesmen & Kompetisi Terpadu Interaktif</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -85,6 +85,21 @@ label.f>span.h{display:block;font-weight:500;color:var(--mut);font-size:12.5px;m
 .mem input{margin:0!important}
 .note{font-size:12.5px;color:var(--mut);background:var(--b50);border:1px dashed var(--b200);padding:10px 12px;border-radius:10px;margin-top:14px}
 
+/* ---------- Kode & identitas ---------- */
+.kode-inp{font-size:26px!important;font-weight:800!important;letter-spacing:.28em;text-transform:uppercase;text-align:center;padding:.55em!important}
+.sesi-chip{background:linear-gradient(135deg,var(--b700),var(--b600));color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.sesi-chip small{color:#C9D7F5;display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.sesi-chip b{font-size:17px;display:block;margin:2px 0 6px}
+.sesi-chip span{display:inline-block;font-size:12.5px;background:rgba(255,255,255,.14);border-radius:7px;padding:2px 8px;margin:2px 4px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ready-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);overflow:hidden}
+.ready-top{background:radial-gradient(600px 240px at 0 0,#2563EB,transparent 70%),linear-gradient(135deg,var(--b800),var(--b900));color:#fff;padding:26px 28px}
+.ready-top h2{font-size:26px;margin:8px 0 4px}
+.ready-top p{color:#C9D7F5}
+.ready-body{padding:22px 28px 26px}
+.idbox{display:flex;gap:14px;align-items:center;background:var(--b50);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:6px}
+.idbox .av{width:46px;height:46px;border-radius:12px;background:var(--b600);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
+.idbox small{color:var(--mut);display:block}
 /* ---------- Top bar ---------- */
 .topbar{background:linear-gradient(90deg,var(--b900),var(--b800));color:#fff;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:20}
 .who{display:flex;align-items:center;gap:14px;text-align:right}
@@ -94,6 +109,8 @@ label.f>span.h{display:block;font-weight:500;color:var(--mut);font-size:12.5px;m
 .page-head h2{font-size:26px;font-weight:800}
 
 /* ---------- Session cards ---------- */
+
+.s-meta.four{grid-template-columns:repeat(4,1fr)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
 .s-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
 .s-card:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--b600),var(--b500),var(--gold))}
@@ -255,6 +272,49 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
 .row3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
 .lbl{font-weight:700;font-size:13.5px;color:var(--b900)}
 
+/* ---------- Sesi: kode & jenis ---------- */
+.modecards.four{grid-template-columns:repeat(4,1fr)}
+.badge.jen{background:var(--b800);color:#fff}.badge.jen.s{background:#0369A1;color:#fff}.badge.jen.draft{background:#64748B;color:#fff}
+.act-col{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.kode-pill{display:flex;align-items:center;gap:6px;background:var(--b50);border:1.5px dashed var(--b300);border-radius:12px;padding:4px 6px 4px 12px}
+.kode-pill small{font-size:10.5px;font-weight:800;color:var(--mut);letter-spacing:.08em}
+.kode-pill b{font-size:19px;letter-spacing:.16em;color:var(--b800);font-variant-numeric:tabular-nums}
+.x.sm{width:28px;height:28px;font-size:14px;display:grid;place-items:center;background:#fff;border:1px solid var(--line)}
+.kode-big{font-size:54px;font-weight:800;letter-spacing:.2em;text-align:center;color:var(--b700);background:var(--b50);border:2px dashed var(--b300);border-radius:16px;padding:14px;margin:14px 0 8px}
+.kchip{display:inline-block;background:var(--b100);color:var(--b700);border-radius:7px;padding:1px 8px;margin:2px 2px 0 0;font-weight:700;text-decoration:none}
+.dist{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.dist span{display:inline-flex;align-items:center;gap:5px;font-size:12px;border:1px solid var(--line);border-radius:7px;padding:2px 7px;min-width:70px;background:#fff}
+.dist span i{display:inline-block;height:6px;border-radius:3px;background:#B6BCC8;max-width:40px}
+.dist span.key{border-color:#7CD3AE;background:var(--ok-l)}.dist span.key i{background:var(--ok)}
+
+/* ---------- Papan skor ---------- */
+.board.on{display:flex;flex-direction:column;min-height:100vh;color:#fff;background:radial-gradient(1000px 520px at 10% -10%,#1D4ED8 0%,transparent 60%),radial-gradient(900px 600px at 110% 120%,#0E7490 0%,transparent 55%),linear-gradient(160deg,var(--b900),var(--b950))}
+.bd-head{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 40px;border-bottom:1px solid rgba(255,255,255,.1)}
+.bd-head .brand small{display:block;color:var(--gold);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+.bd-head .brand b{font-size:clamp(22px,2.6vw,36px);font-weight:800}
+.bd-head .logo{width:56px;height:56px;border-radius:16px}.bd-head .logo svg{width:30px;height:30px}
+.bd-right{display:flex;align-items:center;gap:14px}
+.bd-stat{display:flex;gap:10px}.bd-stat span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px 14px;color:#C9D7F5}.bd-stat b{color:#fff;font-size:20px}
+.bd-clock{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;min-width:150px;text-align:right}
+.bd-list{flex:1;padding:24px 40px;display:grid;gap:12px;align-content:start}
+.bd-list.two{grid-template-columns:1fr 1fr;column-gap:22px}
+.bd-row{display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:14px 22px;animation:bdin .45s ease-out both}
+@keyframes bdin{from{opacity:0;transform:translateY(10px)}}
+.bd-rank{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:800;background:rgba(255,255,255,.1)}
+.bd-name b{font-size:clamp(18px,1.9vw,28px);display:block;line-height:1.2}
+.bd-name small{color:#A9BDE6;font-size:clamp(12px,1vw,15px)}
+.bd-prog{height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:8px 0 2px;max-width:420px}
+.bd-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--b500),var(--gold));border-radius:99px;transition:width .6s}
+.bd-score{font-size:clamp(30px,3.4vw,52px);font-weight:800;font-variant-numeric:tabular-nums}
+.bd-run{font-size:16px;font-weight:700;color:var(--gold);background:rgba(245,178,26,.12);border:1px solid rgba(245,178,26,.4);padding:6px 12px;border-radius:99px}
+.bd-ok{font-size:16px;font-weight:700;color:#6EE7B7;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.4);padding:6px 12px;border-radius:99px}
+.bd-row.top{border-width:2px}
+.bd-row.t1{background:linear-gradient(90deg,rgba(245,178,26,.28),rgba(245,178,26,.06));border-color:var(--gold)}.bd-row.t1 .bd-rank{background:linear-gradient(135deg,#FFD36B,var(--gold));color:#5C3D00}
+.bd-row.t2{background:linear-gradient(90deg,rgba(203,213,225,.22),rgba(203,213,225,.05));border-color:#CBD5E1}.bd-row.t2 .bd-rank{background:linear-gradient(135deg,#F1F5F9,#B6BCC8);color:#334155}
+.bd-row.t3{background:linear-gradient(90deg,rgba(208,139,78,.25),rgba(208,139,78,.05));border-color:#D08B4E}.bd-row.t3 .bd-rank{background:linear-gradient(135deg,#F3C9A0,#D08B4E);color:#5B2C06}
+.bd-empty{display:grid;place-items:center;min-height:40vh;font-size:22px;color:#A9BDE6}
+.bd-foot{padding:12px 40px;color:#8EA6D8;font-size:13px;border-top:1px solid rgba(255,255,255,.08)}
+
 /* ---------- Modal / toast / loader ---------- */
 .modal{position:fixed;inset:0;background:rgba(7,19,52,.55);backdrop-filter:blur(3px);z-index:100;display:grid;place-items:center;padding:18px;overflow:auto}
 .modal-card{background:#fff;border-radius:20px;width:100%;max-width:460px;padding:26px;box-shadow:0 30px 60px -20px rgba(7,19,52,.5);animation:pop .18s ease-out;max-height:calc(100vh - 36px);overflow:auto}
@@ -329,7 +389,10 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
   .adm-side nav a svg{display:none}
   .adm-side>.btn{width:auto}
   .adm-main{padding:20px 14px 50px}
-  .grid2,.row3,.modecards{grid-template-columns:1fr}
+  .grid2,.row3,.modecards,.two{grid-template-columns:1fr!important}
+  .modecards.four{grid-template-columns:1fr 1fr!important}
+  .act-col{align-items:flex-start}
+  .bd-head,.bd-list{padding-left:16px;padding-right:16px}.bd-list.two{grid-template-columns:1fr}.bd-stat,.bd-clock{display:none}
   .s-row{grid-template-columns:1fr}
   .s-row .act{justify-content:flex-start}
   .topbar{padding:10px 14px}
@@ -342,15 +405,15 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
 <!-- ============================ HALAMAN AWAL ============================ -->
 <section id="v-home" class="view home">
   <div class="home-hero">
-    <div class="brand"><div class="logo" data-ic="trophy"></div><span class="app-title">Lomba Cerdas Cermat</span></div>
+    <div class="brand"><div class="logo" data-ic="trophy"></div><span class="app-title">SAKTI</span></div>
     <div class="hero-body">
-      <span class="eyebrow">★ Kompetisi Akademik</span>
-      <h1 id="home-title"><em>Lomba Cerdas Cermat</em></h1>
-      <p id="home-sub">Kompetisi akademik antarkelompok</p>
+      <span class="eyebrow">★ Sumatif · Latihan · Lomba Kelompok</span>
+      <h1 id="home-title"><em>SAKTI</em></h1>
+      <p id="home-sub">Sistem Asesmen & Kompetisi Terpadu Interaktif</p>
       <ul class="feats">
-        <li><span class="ic" data-ic="shuffle"></span><div><b>Paket soal acak</b><small>Tiap kelompok mendapat soal berbeda atau urutan berbeda.</small></div></li>
-        <li><span class="ic" data-ic="clock"></span><div><b>Waktu terukur</b><small>15–30 soal dalam 15–120 menit, terkirim otomatis saat waktu habis.</small></div></li>
-        <li><span class="ic" data-ic="chart"></span><div><b>Penilaian otomatis</b><small>Nilai & peringkat langsung tersedia untuk panitia.</small></div></li>
+        <li><span class="ic" data-ic="key"></span><div><b>Masuk dengan kode sesi</b><small>Lomba kelompok, STS, SAS, atau latihan — cukup masukkan kode dari guru/panitia.</small></div></li>
+        <li><span class="ic" data-ic="shuffle"></span><div><b>Soal acak & waktu terukur</b><small>Soal/urutan berbeda tiap peserta, terkirim otomatis saat waktu habis.</small></div></li>
+        <li><span class="ic" data-ic="chart"></span><div><b>Nilai otomatis</b><small>Peringkat, ketuntasan (KKTP), dan analisis butir soal untuk guru.</small></div></li>
       </ul>
     </div>
     <div class="hero-foot">Jawaban tersimpan otomatis selama pengerjaan.</div>
@@ -364,19 +427,23 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
         <button type="button" data-tab="admin"><span data-ic="shield"></span> Admin</button>
       </div>
 
-      <form id="f-peserta" autocomplete="off">
-        <h2>Masuk sebagai Kelompok</h2>
-        <p class="mut lead">Isi nama kelompok dan ketiga nama anggota.</p>
-        <label class="f">Nama Kelompok
-          <input name="kelompok" required maxlength="60" placeholder="cth. Garuda Muda">
-        </label>
-        <div class="lbl">Anggota Kelompok</div>
-        <div class="mem"><span class="n">1</span><input class="inp" name="a1" required maxlength="60" placeholder="Nama anggota 1 (ketua)"></div>
-        <div class="mem"><span class="n">2</span><input class="inp" name="a2" required maxlength="60" placeholder="Nama anggota 2"></div>
-        <div class="mem"><span class="n">3</span><input class="inp" name="a3" required maxlength="60" placeholder="Nama anggota 3"></div>
-        <button type="submit" class="btn primary block lg" style="margin-top:20px">Masuk & Pilih Sesi <span data-ic="arrow"></span></button>
-        <div class="note">Sudah pernah masuk? Gunakan nama kelompok dan nama anggota yang sama untuk melanjutkan.</div>
-      </form>
+      <div id="f-peserta">
+        <form id="p-step1" autocomplete="off">
+          <h2>Masuk Sesi</h2>
+          <p class="mut lead">Masukkan kode sesi yang diberikan guru atau panitia.</p>
+          <label class="f">Kode Sesi
+            <input name="kode" class="kode-inp" required maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="cth. K7M2QX">
+          </label>
+          <button type="submit" class="btn primary block lg">Lanjut <span data-ic="arrow"></span></button>
+          <div class="note">Kode hanya berlaku saat sesi sedang dibuka. Huruf besar/kecil tidak berpengaruh.</div>
+        </form>
+        <form id="p-step2" class="hidden" autocomplete="off">
+          <div class="sesi-chip" id="p-sesi"></div>
+          <div id="p-fields"></div>
+          <button type="submit" class="btn primary block lg" style="margin-top:18px">Masuk <span data-ic="arrow"></span></button>
+          <button type="button" class="btn outline block" id="p-back" style="margin-top:8px">← Ganti kode sesi</button>
+        </form>
+      </div>
 
       <form id="f-admin" class="hidden">
         <h2>Masuk Admin</h2>
@@ -389,21 +456,14 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
   </div>
 </section>
 
-<!-- ============================ PILIH SESI ============================ -->
-<section id="v-sesi" class="view">
+<!-- ============================ SIAP MULAI ============================ -->
+<section id="v-ready" class="view">
   <header class="topbar">
-    <div class="brand"><div class="logo sm" data-ic="trophy"></div><span class="app-title">Lomba Cerdas Cermat</span></div>
-    <div class="who">
-      <div><b id="sesi-kel"></b><small id="sesi-ang"></small></div>
-      <button class="btn ghost-l sm" id="btn-logout-p">Keluar</button>
-    </div>
+    <div class="brand"><div class="logo sm" data-ic="trophy"></div><span class="app-title">SAKTI</span></div>
+    <div class="who"><div><b id="rd-who"></b><small id="rd-who2"></small></div><button class="btn ghost-l sm" id="btn-logout-p">Keluar</button></div>
   </header>
-  <main class="wrap">
-    <div class="page-head">
-      <div><h2>Pilih Sesi Lomba</h2><p class="mut">Hanya sesi yang sedang dibuka panitia yang tampil di sini.</p></div>
-      <button class="btn outline" id="btn-ref-sesi"><span data-ic="refresh"></span> Muat ulang</button>
-    </div>
-    <div id="sesi-list" class="cards"></div>
+  <main class="wrap" style="max-width:720px">
+    <div class="ready-card" id="rd-card"></div>
   </main>
 </section>
 
@@ -433,17 +493,31 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
 <!-- ============================ ADMIN ============================ -->
 <section id="v-admin" class="view admin">
   <aside class="adm-side">
-    <div class="brand"><div class="logo sm" data-ic="trophy"></div><div><span>Panel Admin</span><small class="app-title">Lomba Cerdas Cermat</small></div></div>
+    <div class="brand"><div class="logo sm" data-ic="trophy"></div><div><span>Panel Admin</span><small class="app-title">SAKTI</small></div></div>
     <nav id="adm-nav">
       <a data-p="dash"><span data-ic="home"></span>Dashboard</a>
-      <a data-p="sesi"><span data-ic="layers"></span>Sesi Lomba</a>
+      <a data-p="sesi"><span data-ic="layers"></span>Sesi</a>
       <a data-p="bank"><span data-ic="book"></span>Bank Soal</a>
-      <a data-p="hasil"><span data-ic="chart"></span>Hasil & Peringkat</a>
+      <a data-p="siswa"><span data-ic="student"></span>Data Siswa</a>
+      <a data-p="hasil"><span data-ic="chart"></span>Hasil & Analisis</a>
+      <a data-p="papan"><span data-ic="tv"></span>Papan Skor</a>
       <a data-p="set"><span data-ic="gear"></span>Pengaturan</a>
     </nav>
     <button class="btn ghost-l block" id="btn-logout-a">Keluar</button>
   </aside>
   <main class="adm-main"><div id="adm-content"></div></main>
+</section>
+
+<!-- ============================ PAPAN SKOR ============================ -->
+<section id="v-board" class="view board">
+  <div class="bd-head">
+    <div class="brand"><div class="logo" data-ic="trophy"></div><div><small id="bd-jenis">Papan Skor</small><b id="bd-sesi"></b></div></div>
+    <div class="bd-right"><div id="bd-stat" class="bd-stat"></div><div class="bd-clock" id="bd-clock"></div>
+      <button class="btn ghost-l sm" id="bd-fs" title="Layar penuh"><span data-ic="max"></span></button>
+      <button class="btn ghost-l sm" id="bd-close">Tutup</button></div>
+  </div>
+  <div id="bd-list" class="bd-list"></div>
+  <div class="bd-foot"><span class="app-title">SAKTI</span> · <span id="bd-upd"></span></div>
 </section>
 
 <div id="modal" class="modal hidden"><div class="modal-card" id="modal-card"></div></div>
@@ -474,6 +548,11 @@ const IC = {
   book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',
   check:'<path d="M20 6 9 17l-5-5"/>',
+  key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/>',
+  tv:'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  student:'<path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+  copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
+  max:'<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>',
   info:'<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
   alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9v4M12 17h.01"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
@@ -554,10 +633,11 @@ async function init(){
   api('publicInfo').then(d=>{applyInfo(d);$('#srv-warn').classList.add('hidden')})
     .catch(e=>{const w=$('#srv-warn');w.innerHTML=ic('alert')+'<div><b>Server belum terhubung.</b><br>'+esc(e.message)+'</div>';w.classList.remove('hidden')});
   if(S.admin&&S.admin.token){show('v-admin');adminGo('dash');return}
-  if(S.peserta&&S.peserta.token){
-    const cur=LS.get('lcc_cur');
-    if(cur&&cur.sesiId){try{await openAttempt(cur.sesiId);return}catch(e){LS.del('lcc_cur');if(e.auth)return logoutPeserta(e.message)}}
-    goSesi();return;
+  if(S.peserta&&!S.peserta.tipe){S.peserta=null;LS.del('lcc_p');LS.del('lcc_cur')} // data versi lama
+  const cur=LS.get('lcc_cur');
+  if(S.peserta&&S.peserta.token&&cur&&cur.sesiId){
+    S.sesi=cur.sesi||null;
+    try{await openAttempt(cur.sesiId);return}catch(e){LS.del('lcc_cur');if(e.auth)return logoutPeserta(e.message);toast(e.message,'bad')}
   }
   show('v-home');
 }
@@ -566,7 +646,7 @@ function applyInfo(d){
   $('#home-title').innerHTML='<em>'+esc(d.judul)+'</em>';
   $('#home-sub').textContent=d.subjudul||'';
   $$('.app-title').forEach(e=>e.textContent=d.judul);
-  document.title=d.judul;
+  document.title=d.judul+(d.subjudul?' — '+d.subjudul:'');
 }
 
 function bindHome(){
@@ -575,12 +655,23 @@ function bindHome(){
     $('#f-peserta').classList.toggle('hidden',b.dataset.tab!=='peserta');
     $('#f-admin').classList.toggle('hidden',b.dataset.tab!=='admin');
   });
-  $('#f-peserta').onsubmit=e=>{
+  $('#p-step1').onsubmit=e=>{
     e.preventDefault();const f=e.target;
     withBtn(f.querySelector('[type=submit]'),async()=>{
+      try{const info=await api('cekKode',{kode:f.kode.value});S.kode=f.kode.value.replace(/\s/g,'').toUpperCase();renderIdentity(info)}
+      catch(err){toast(err.message,'bad')}
+    });
+  };
+  $('#p-back').onclick=()=>{$('#p-step2').classList.add('hidden');$('#p-step1').classList.remove('hidden');$('#p-step1').kode.focus()};
+  $('#p-step2').onsubmit=e=>{
+    e.preventDefault();
+    withBtn(e.target.querySelector('[type=submit]'),async()=>{
       try{
-        const d=await api('loginPeserta',{kelompok:f.kelompok.value,anggota:[f.a1.value,f.a2.value,f.a3.value]});
-        S.peserta=d;LS.set('lcc_p',d);toast('Selamat datang, '+d.kelompok+'!','ok');goSesi();
+        const d=await api('masuk',Object.assign({kode:S.kode},collectIdentity()));
+        S.peserta=Object.assign({token:d.token},d.peserta);LS.set('lcc_p',S.peserta);
+        S.sesi=d.sesi;
+        if(d.attempt==='selesai'){await openAttempt(d.sesi.id);return}
+        showReady(d.attempt);
       }catch(err){toast(err.message,'bad')}
     });
   };
@@ -594,9 +685,10 @@ function bindHome(){
     });
   };
   $('#btn-logout-p').onclick=()=>logoutPeserta();
-  $('#btn-ref-sesi').onclick=loadSesi;
   $('#btn-logout-a').onclick=()=>adminLogout();
   $$('#adm-nav a').forEach(a=>a.onclick=()=>adminGo(a.dataset.p));
+  $('#bd-close').onclick=closeBoard;
+  $('#bd-fs').onclick=()=>{const el=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen().catch(()=>{})};
   $('#btn-submit').onclick=openSubmit;
   $('#btn-side-open').onclick=()=>$('#ex-side').classList.add('open');
   $('#btn-side-close').onclick=()=>$('#ex-side').classList.remove('open');
@@ -609,51 +701,89 @@ function bindHome(){
 /* ======================= PESERTA ======================= */
 function logoutPeserta(msg){
   stopExam();S.peserta=null;LS.del('lcc_p');LS.del('lcc_cur');
-  show('v-home');if(msg)toast(msg,'warn');
+  backHome();if(msg)toast(msg,'warn');
 }
-function goSesi(){
-  show('v-sesi');
-  $('#sesi-kel').textContent=S.peserta.kelompok;
-  $('#sesi-ang').textContent=(S.peserta.anggota||[]).join(' · ');
-  loadSesi();
+function backHome(){
+  show('v-home');$('#p-step2').classList.add('hidden');$('#p-step1').classList.remove('hidden');$('#p-step1').reset();
 }
-async function loadSesi(){
-  const box=$('#sesi-list');
-  box.innerHTML='<div class="skel"></div><div class="skel"></div>';
-  try{
-    const list=await api('pesertaSessions',{token:S.peserta.token});
-    if(!list.length){box.innerHTML=emptyBox('Belum ada sesi yang dibuka','Tunggu aba-aba panitia, lalu tekan "Muat ulang".','clock');return}
-    box.innerHTML=list.map(s=>{
-      let btn,badge='<span class="badge live">Dibuka</span>';
-      if(s.status==='selesai'){badge='<span class="badge done">'+ic('check')+' Sudah dikerjakan</span>';btn='<button class="btn outline block" disabled>'+(s.nilai!=null?'Nilai Anda: '+fmtNilai(s.nilai):'Jawaban sudah dikumpulkan')+'</button>'}
-      else if(s.status==='berlangsung')btn='<button class="btn gold block lg" data-go="'+esc(s.id)+'">'+ic('play')+' Lanjutkan Mengerjakan</button>';
-      else btn='<button class="btn primary block lg" data-start="'+esc(s.id)+'">Mulai Mengerjakan '+ic('arrow')+'</button>';
-      return '<div class="s-card"><div class="s-top">'+badge+'<span class="tag">'+(s.mode==='SAMA'?'Soal sama · urutan acak':'Soal acak per kelompok')+'</span></div>'+
-        '<h3>'+esc(s.nama)+'</h3>'+
-        '<div class="s-meta"><div><b>'+s.jumlah+'</b><small>Soal</small></div><div><b>'+s.durasi+'</b><small>Menit</small></div><div><b>'+s.mapel.length+'</b><small>Mapel</small></div></div>'+
-        '<div class="tags">'+s.mapel.map(m=>'<span class="tag">'+esc(m)+'</span>').join('')+'</div>'+btn+'</div>';
-    }).join('');
-    $$('[data-start]',box).forEach(b=>b.onclick=()=>confirmStart(list.find(s=>s.id===b.dataset.start),b));
-    $$('[data-go]',box).forEach(b=>b.onclick=()=>withBtn(b,()=>openAttempt(b.dataset.go).catch(handlePErr)));
-  }catch(e){if(e.auth)return logoutPeserta(e.message);box.innerHTML=errBox(e.message)}
+function whoLine(p){
+  p=p||S.peserta||{};
+  if(p.tipe==='INDIVIDU')return ['Kelas '+(p.kelas||'-'),'No. absen '+(p.absen||'-')].join(' · ');
+  return (p.anggota||[]).join(' · ');
 }
-function handlePErr(e){if(e.auth)return logoutPeserta(e.message);toast(e.message,'bad')}
-async function confirmStart(s,btn){
-  const ok=await confirmBox('Mulai '+s.nama+'?',
-    'Kelompok <b>'+esc(S.peserta.kelompok)+'</b> akan mengerjakan <b>'+s.jumlah+' soal</b> dalam <b>'+s.durasi+' menit</b>.'+
+/* Form identitas menyesuaikan jenis sesi */
+function renderIdentity(info){
+  S.cek=info;
+  const prev=S.peserta||{};
+  $('#p-sesi').innerHTML='<small>'+esc(info.jenisLabel)+'</small><b>'+esc(info.nama)+'</b>'+
+    '<span>'+info.jumlah+' soal</span><span>'+info.durasi+' menit</span>'+(info.kktp!=null?'<span>KKTP '+info.kktp+'</span>':'')+
+    (info.kelas.length?'<span>Kelas '+esc(info.kelas.join(', '))+'</span>':'');
+  const box=$('#p-fields');
+  if(info.peserta==='KELOMPOK'){
+    const same=prev.tipe==='KELOMPOK';
+    let h='<label class="f">Nama Kelompok<input name="nama" required maxlength="60" placeholder="cth. Garuda Muda" value="'+(same?esc(prev.nama):'')+'"></label>'+
+      '<div class="lbl">Anggota Kelompok ('+info.anggota+' orang)</div>';
+    for(let i=0;i<info.anggota;i++)h+='<div class="mem"><span class="n">'+(i+1)+'</span><input class="inp" name="ang" required maxlength="60" placeholder="Nama anggota '+(i+1)+(i===0&&info.anggota>1?' (ketua)':'')+'" value="'+(same&&prev.anggota&&prev.anggota[i]?esc(prev.anggota[i]):'')+'"></div>';
+    box.innerHTML=h+'<div class="note">Sudah pernah masuk? Gunakan nama kelompok & anggota yang sama.</div>';
+  }else{
+    const ros=info.roster||[];
+    const kelasList=[...new Set(info.kelas.concat(ros.map(r=>r.kelas)))].sort();
+    const pk=prev.tipe==='INDIVIDU'?prev.kelas:'';
+    box.innerHTML=(kelasList.length?
+      '<label class="f">Kelas<select name="kelas" required><option value="">— pilih kelas —</option>'+kelasList.map(k=>'<option'+(k===pk?' selected':'')+'>'+esc(k)+'</option>').join('')+'</select></label>':
+      '<label class="f">Kelas<input name="kelas" required maxlength="10" placeholder="cth. 5A" value="'+esc(pk)+'"></label>')+
+      '<div id="p-who"></div>';
+    const draw=()=>{
+      const k=box.querySelector('[name=kelas]').value;
+      const list=ros.filter(r=>r.kelas===k);
+      const w=$('#p-who');
+      if(list.length){
+        w.innerHTML='<label class="f">Nama Siswa<select name="absen" required><option value="">— pilih nama —</option>'+
+          list.map(r=>'<option value="'+r.absen+'"'+(prev.tipe==='INDIVIDU'&&prev.kelas===k&&+prev.absen===r.absen?' selected':'')+'>'+r.absen+'. '+esc(r.nama)+'</option>').join('')+'</select><span class="h">Pilih namamu sendiri. Nomor di depan adalah nomor absen.</span></label>';
+      }else{
+        const same=prev.tipe==='INDIVIDU'&&prev.kelas===k;
+        w.innerHTML='<div class="two"><label class="f">No. Absen<input name="absen" type="number" min="1" max="999" required value="'+(same?prev.absen:'')+'"></label>'+
+          '<label class="f">Nama Lengkap<input name="nama" required maxlength="60" value="'+(same?esc(prev.nama):'')+'"></label></div>';
+      }
+    };
+    box.querySelector('[name=kelas]').addEventListener(kelasList.length?'change':'input',draw);
+    draw();
+  }
+  $('#p-step1').classList.add('hidden');$('#p-step2').classList.remove('hidden');
+  hydrateIcons($('#f-peserta'));
+}
+function collectIdentity(){
+  const f=$('#p-step2'),v=n=>{const el=f.querySelector('[name='+n+']');return el?el.value:''};
+  if(S.cek.peserta==='KELOMPOK')return {nama:v('nama'),anggota:$$('[name=ang]',f).map(i=>i.value)};
+  return {kelas:v('kelas'),absen:v('absen'),nama:v('nama')};
+}
+function showReady(status){
+  const i=S.sesi,p=S.peserta;
+  LS.set('lcc_ready',{sesi:i});
+  $('#rd-who').textContent=p.nama;$('#rd-who2').textContent=whoLine(p);
+  const lanjut=status==='berlangsung';
+  $('#rd-card').innerHTML='<div class="ready-top"><span class="eyebrow">'+esc(i.jenisLabel)+'</span><h2>'+esc(i.nama)+'</h2><p>'+esc(i.mapel.join(' · '))+'</p></div>'+
+    '<div class="ready-body">'+
+    '<div class="idbox"><div class="av">'+esc((p.nama||'?').charAt(0).toUpperCase())+'</div><div><b>'+esc(p.nama)+'</b><small>'+esc(p.tipe==='INDIVIDU'?whoLine(p):'Kelompok · '+whoLine(p))+'</small></div></div>'+
+    '<div class="s-meta four" style="margin:16px 0"><div><b>'+i.jumlah+'</b><small>Soal</small></div><div><b>'+i.durasi+'</b><small>Menit</small></div><div><b>'+i.mapel.length+'</b><small>Mapel</small></div><div><b>'+(i.kktp!=null?i.kktp:'—')+'</b><small>KKTP</small></div></div>'+
     '<ul class="rules">'+
     '<li>'+ic('clock')+'<span>Waktu berjalan sejak tombol mulai ditekan dan tidak dapat dijeda.</span></li>'+
-    '<li>'+ic('check')+'<span>Jawaban tersimpan otomatis. Jika halaman tertutup, masuk lagi untuk melanjutkan.</span></li>'+
-    '<li>'+ic('alert')+'<span>Berpindah tab/aplikasi akan tercatat oleh panitia.</span></li>'+
-    '<li>'+ic('send')+'<span>Saat waktu habis, jawaban dikumpulkan otomatis.</span></li></ul>','Mulai sekarang');
-  if(ok)withBtn(btn,()=>openAttempt(s.id).catch(handlePErr));
+    '<li>'+ic('check')+'<span>Jawaban tersimpan otomatis. Jika halaman tertutup, masuk lagi dengan kode yang sama untuk melanjutkan.</span></li>'+
+    '<li>'+ic('alert')+'<span>Berpindah tab/aplikasi akan tercatat oleh '+(i.jenis==='LOMBA'?'panitia':'guru')+'.</span></li>'+
+    '<li>'+ic('send')+'<span>Saat waktu habis, jawaban dikumpulkan otomatis.</span></li></ul>'+
+    '<button class="btn '+(lanjut?'gold':'primary')+' block lg" id="rd-go" style="margin-top:20px">'+(lanjut?ic('play')+' Lanjutkan Mengerjakan':'Mulai Mengerjakan '+ic('arrow'))+'</button>'+
+    '<button class="btn outline block" id="rd-not" style="margin-top:8px">Bukan saya — kembali</button></div>';
+  show('v-ready');
+  $('#rd-go').onclick=e=>withBtn(e.currentTarget,()=>openAttempt(i.id).catch(handlePErr));
+  $('#rd-not').onclick=()=>{show('v-home');renderIdentity(S.cek||i)};
 }
+function handlePErr(e){if(e.auth)return logoutPeserta(e.message);toast(e.message,'bad')}
 async function openAttempt(sesiId){
-  loading(true,'Menyiapkan paket soal…');
+  loading(true,'Menyiapkan soal…');
   try{
     const d=await api('startAttempt',{token:S.peserta.token,sesiId:sesiId});
     if(d.done){LS.del('lcc_cur');showResult(d.result);return}
-    LS.set('lcc_cur',{sesiId:sesiId,attemptId:d.attemptId});
+    LS.set('lcc_cur',{sesiId:sesiId,attemptId:d.attemptId,sesi:S.sesi});
     startExam(d);
   }finally{loading(false)}
 }
@@ -671,7 +801,7 @@ function startExam(d){
     dirty:!!local.jawaban,lastSave:0,saving:false,submitting:false,failed:false
   };
   $('#ex-sesi').textContent=d.sesi.nama;
-  $('#ex-kel').textContent=S.peserta.kelompok;
+  $('#ex-kel').textContent=S.peserta.nama+(S.peserta.tipe==='INDIVIDU'?' · '+whoLine():'');
   show('v-exam');renderQ();renderNav();tick();setSave('');
   S.timers.tick=setInterval(tick,1000);
   S.timers.save=setInterval(()=>autoSave(false),4000);
@@ -777,20 +907,21 @@ async function doSubmit(auto){
 }
 function showResult(r){
   show('v-result');
-  const c=$('#result-card');
+  const c=$('#result-card'),lomba=!r.jenis||r.jenis==='LOMBA',pihak=lomba?'panitia':'guru';
   let h='';
   if(r.tampilNilai){
-    h='<span class="eyebrow" style="background:var(--b50);border-color:var(--b200);color:var(--b700)">Hasil '+esc(r.sesi||'')+'</span>'+
-      '<h2 style="margin:14px 0 4px;font-size:24px">Kerja bagus, '+esc(r.kelompok)+'!</h2><p class="mut">Jawaban berhasil dikumpulkan.</p>'+
+    h='<span class="eyebrow" style="background:var(--b50);border-color:var(--b200);color:var(--b700)">'+esc(r.jenisLabel||'Hasil')+' · '+esc(r.sesi||'')+'</span>'+
+      '<h2 style="margin:14px 0 4px;font-size:24px">'+(lomba?'Kerja bagus':'Terima kasih')+', '+esc(r.kelompok)+'!</h2><p class="mut">Jawaban berhasil dikumpulkan.</p>'+
       '<div class="ring" style="--p:'+Math.max(0,Math.min(100,r.nilai))+'"><div><b>'+fmtNilai(r.nilai)+'</b><small>Nilai</small></div></div>'+
+      (r.kktp!=null?'<div style="margin:-4px 0 8px"><span class="badge '+(r.tuntas?'live':'bad')+'" style="font-size:14px;padding:6px 14px;animation:none">'+(r.tuntas?'Tuntas':'Belum tuntas')+' · KKTP '+r.kktp+'</span></div>':'')+
       '<div class="r-stats"><div class="g"><b>'+r.benar+'</b><small>Benar</small></div><div class="r"><b>'+r.salah+'</b><small>Salah</small></div><div class="n"><b>'+r.kosong+'</b><small>Kosong</small></div></div>';
   }else{
     h='<div class="okmark">'+ic('check')+'</div><h2 style="font-size:24px;margin-bottom:6px">Jawaban terkirim!</h2>'+
-      '<p class="mut" style="margin-bottom:24px">Terima kasih, <b>'+esc(r.kelompok)+'</b>. Nilai akan diumumkan oleh panitia.</p>';
+      '<p class="mut" style="margin-bottom:24px">Terima kasih, <b>'+esc(r.kelompok)+'</b>. Nilai akan diumumkan oleh '+pihak+'.</p>';
   }
-  h+='<button class="btn primary block lg" id="btn-back-sesi">Kembali ke Daftar Sesi</button>';
+  h+='<button class="btn primary block lg" id="btn-back-sesi">Selesai</button>';
   c.innerHTML=h;
-  $('#btn-back-sesi').onclick=()=>S.peserta?goSesi():show('v-home');
+  $('#btn-back-sesi').onclick=backHome;
 }
 
 /* ======================= ADMIN ======================= */
@@ -805,7 +936,7 @@ function adminGo(page){
   $$('#adm-nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===page));
   const c=$('#adm-content');
   c.innerHTML='<div class="stats"><div class="skel" style="height:84px"></div><div class="skel" style="height:84px"></div><div class="skel" style="height:84px"></div></div><div class="skel" style="height:260px"></div>';
-  ({dash:admDash,sesi:admSesi,bank:admBank,hasil:admHasil,set:admSet})[page]().then(()=>hydrateIcons(c)).catch(e=>{if(e.auth)return adminLogout(e.message);c.innerHTML=errBox(e.message)});
+  ({dash:admDash,sesi:admSesi,bank:admBank,siswa:admSiswa,hasil:admHasil,papan:admPapan,set:admSet})[page]().then(()=>hydrateIcons(c)).catch(e=>{if(e.auth)return adminLogout(e.message);c.innerHTML=errBox(e.message)});
 }
 function head(title,sub,right){return '<div class="page-head"><div><h2>'+esc(title)+'</h2><p class="mut">'+esc(sub)+'</p></div><div style="display:flex;gap:8px;flex-wrap:wrap">'+(right||'')+'</div></div>'}
 function stat(icon,cls,val,label){return '<div class="stat"><div class="ic '+cls+'">'+ic(icon)+'</div><div><b>'+val+'</b><small>'+esc(label)+'</small></div></div>'}
@@ -813,39 +944,61 @@ function stat(icon,cls,val,label){return '<div class="stat"><div class="ic '+cls
 async function admDash(){
   const d=await A('adminDashboard');
   const max=Math.max(1,...d.mapel.map(m=>m.pg+m.isian));
-  $('#adm-content').innerHTML=head('Dashboard','Ringkasan lomba saat ini.','<a class="btn outline" href="'+esc(d.sheetUrl||SHEET_URL)+'" target="_blank" rel="noopener">'+ic('file')+' Buka Google Sheet</a><button class="btn primary" id="dash-new">'+ic('plus')+' Sesi Baru</button>')+
+  $('#adm-content').innerHTML=head('Dashboard','Ringkasan lomba & asesmen.','<a class="btn outline" href="'+esc(d.sheetUrl||SHEET_URL)+'" target="_blank" rel="noopener">'+ic('file')+' Buka Google Sheet</a><button class="btn primary" id="dash-new">'+ic('plus')+' Sesi Baru</button>')+
     (d.masalah?'<div class="alert warn">'+ic('alert')+'<div>Ada <b>'+d.masalah+'</b> masalah di bank soal (kunci/opsi kosong atau tidak cocok). <a href="#" id="dash-bank">Lihat detail</a></div></div>':'')+
-    '<div class="stats">'+stat('book','',d.soalAktif,'Soal aktif')+stat('layers','s',d.sesiAktif+' / '+d.sesiTotal,'Sesi dibuka / total')+stat('users','g',d.peserta,'Kelompok terdaftar')+stat('check','o',d.selesai+(d.berlangsung?' <small style="font-size:13px;color:var(--warn)">+'+d.berlangsung+' berjalan</small>':''),'Pengerjaan selesai')+'</div>'+
+    '<div class="stats">'+stat('book','',d.soalAktif,'Soal aktif')+stat('layers','s',d.sesiAktif+' / '+d.sesiTotal,'Sesi dibuka / total')+stat('student','g',d.peserta+(d.siswa?' <small style="font-size:13px;color:var(--mut)">· '+d.siswa+' di daftar siswa</small>':''),'Peserta terdaftar')+stat('check','o',d.selesai+(d.berlangsung?' <small style="font-size:13px;color:var(--warn)">+'+d.berlangsung+' berjalan</small>':''),'Pengerjaan selesai')+'</div>'+
     '<div class="panel"><div class="panel-h"><h3>Komposisi Bank Soal per Mata Pelajaran</h3><div class="legend" style="margin:0;display:flex;gap:14px"><span><i class="a"></i>Pilihan ganda</span><span><i class="r"></i>Isian singkat</span></div></div>'+
     (d.mapel.length?d.mapel.map(m=>'<div class="bar-row"><b>'+esc(m.mapel)+'</b><div class="bar"><i class="pg" style="width:'+(m.pg/max*100)+'%"></i><i class="is" style="width:'+(m.isian/max*100)+'%"></i></div><span class="mut">'+m.pg+' PG · '+m.isian+' Is</span></div>').join(''):'<p class="mut">Bank soal masih kosong. Isi sheet "Soal" terlebih dahulu.</p>')+'</div>'+
-    '<div class="alert info">'+ic('info')+'<div><b>Alur singkat:</b> isi soal di Google Sheet → buat sesi & atur komposisi mapel → klik <b>Buka</b> agar peserta bisa mengerjakan → pantau di <b>Hasil & Peringkat</b> → klik <b>Tutup</b> saat selesai.</div></div>';
+    '<div class="grid2"><div class="alert info" style="margin:0">'+ic('trophy')+'<div><b>Alur lomba:</b> isi soal → buat sesi <b>Lomba</b> (kelompok) → <b>Buka</b> & bagikan kode → tampilkan <b>Papan Skor</b> di proyektor → <b>Tutup</b> saat selesai.</div></div>'+
+    '<div class="alert info" style="margin:0">'+ic('student')+'<div><b>Alur STS/SAS:</b> isi soal (paket mis. "STS Ganjil 5") & sheet <b>Siswa</b> → buat sesi <b>STS/SAS</b> (perorangan, KKTP) → <b>Buka</b> & bagikan kode → cek <b>Hasil & Analisis</b> → <b>Reset</b> untuk remedial.</div></div></div>';
   $('#dash-new').onclick=()=>sessionForm(null);
   const db=$('#dash-bank');if(db)db.onclick=e=>{e.preventDefault();adminGo('bank')};
 }
 
 /* ---------- Sesi ---------- */
+const JENIS_LBL={LOMBA:'Lomba',STS:'Sumatif Tengah Semester',SAS:'Sumatif Akhir Semester',LATIHAN:'Latihan / Formatif'};
+const JENIS_PENDEK={LOMBA:'Lomba',STS:'STS',SAS:'SAS',LATIHAN:'Latihan'};
+const LIMIT={LOMBA:[15,30],STS:[5,60],SAS:[5,60],LATIHAN:[5,60]};
+function jenisBadge(j){const c={LOMBA:'',STS:'s',SAS:'s',LATIHAN:'draft'}[j]||'';return '<span class="badge jen '+c+'">'+esc(JENIS_PENDEK[j]||j)+'</span>'}
+function copyText(t){
+  const done=()=>toast('Kode '+t+' disalin.','ok');
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fallback());}else fallback();
+  function fallback(){const i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');done()}catch(e){toast('Salin manual: '+t,'warn')}i.remove()}
+}
 async function admSesi(){
   const list=await A('adminSessions');
   const c=$('#adm-content');
-  c.innerHTML=head('Sesi Lomba','Buat sesi, tentukan paket soal, lalu buka sesi untuk peserta.','<button class="btn primary" id="s-new">'+ic('plus')+' Sesi Baru</button>')+
+  c.innerHTML=head('Sesi','Lomba, sumatif (STS/SAS), dan latihan. Bagikan kode akses kepada peserta saat sesi dibuka.','<button class="btn primary" id="s-new">'+ic('plus')+' Sesi Baru</button>')+
     (list.length?list.map(s=>{
       const badge=s.status==='Aktif'?'<span class="badge live">Dibuka</span>':s.status==='Selesai'?'<span class="badge done">Ditutup</span>':'<span class="badge draft">Draft</span>';
       const komp=Object.keys(s.komposisi).map(m=>m+' '+s.komposisi[m]).join(' · ');
-      return '<div class="s-row"><div><h4>'+esc(s.nama)+' '+badge+'</h4><div class="meta"><span><b>'+s.jumlah+'</b> soal</span><span><b>'+s.durasi+'</b> menit</span><span>'+(s.mode==='SAMA'?'Soal sama, urutan acak':'Soal acak per kelompok')+'</span><span>Paket: <b>'+esc(s.paket||'Semua')+'</b></span><span>Selesai: <b>'+s.selesai+'</b>'+(s.berlangsung?' · Berjalan: <b>'+s.berlangsung+'</b>':'')+'</span></div>'+
-        '<div class="meta" style="margin-top:6px">'+esc(komp)+'</div></div><div class="act">'+
+      const siapa=s.peserta==='INDIVIDU'?'Perorangan'+(s.kelas.length?' · kelas '+s.kelas.join(', '):''):'Kelompok '+s.anggota+' orang';
+      return '<div class="s-row"><div><h4>'+jenisBadge(s.jenis)+' '+esc(s.nama)+' '+badge+'</h4><div class="meta"><span><b>'+s.jumlah+'</b> soal</span><span><b>'+s.durasi+'</b> menit</span><span>'+esc(siapa)+'</span>'+(s.kktp!=null?'<span>KKTP <b>'+s.kktp+'</b></span>':'')+'<span>'+(s.mode==='SAMA'?'Soal sama, urutan acak':'Soal acak')+'</span><span>Paket: <b>'+esc(s.paket||'Semua')+'</b></span><span>Selesai: <b>'+s.selesai+'</b>'+(s.berlangsung?' · Berjalan: <b>'+s.berlangsung+'</b>':'')+'</span></div>'+
+        '<div class="meta" style="margin-top:6px">'+esc(komp)+'</div></div>'+
+        '<div class="act-col"><div class="kode-pill" title="Kode akses peserta"><small>KODE</small><b>'+esc(s.kode)+'</b><button class="x sm" data-copy="'+esc(s.kode)+'" title="Salin">'+ic('copy')+'</button><button class="x sm" data-regen="'+s.id+'" title="Buat kode baru">'+ic('refresh')+'</button></div><div class="act">'+
         (s.status!=='Aktif'?'<button class="btn primary sm" data-st="Aktif" data-id="'+s.id+'">'+ic('play')+' Buka</button>':'<button class="btn danger sm" data-st="Selesai" data-id="'+s.id+'">'+ic('stop')+' Tutup</button>')+
         '<button class="btn soft sm" data-hasil="'+s.id+'">'+ic('chart')+' Hasil</button>'+
+        '<button class="btn soft sm" data-board="'+s.id+'" title="Papan skor layar penuh">'+ic('tv')+'</button>'+
         '<button class="btn outline sm" data-edit="'+s.id+'">'+ic('edit')+' Edit</button>'+
-        '<button class="btn outline sm" data-del="'+s.id+'" title="Hapus">'+ic('trash')+'</button></div></div>';
-    }).join(''):emptyBox('Belum ada sesi','Klik "Sesi Baru" untuk membuat sesi lomba pertama.','layers'));
+        '<button class="btn outline sm" data-del="'+s.id+'" title="Hapus">'+ic('trash')+'</button></div></div></div>';
+    }).join(''):emptyBox('Belum ada sesi','Klik "Sesi Baru" untuk membuat sesi lomba atau ujian pertama.','layers'));
   $('#s-new').onclick=()=>sessionForm(null);
+  $$('[data-copy]',c).forEach(b=>b.onclick=()=>copyText(b.dataset.copy));
+  $$('[data-regen]',c).forEach(b=>b.onclick=async()=>{
+    if(!(await confirmBox('Buat kode baru?','Kode lama tidak bisa dipakai lagi untuk masuk. Peserta yang sudah mengerjakan tidak terpengaruh.','Buat kode baru')))return;
+    try{const r=await A('adminRegenKode',{id:b.dataset.regen});toast('Kode baru: '+r.kode,'ok');adminGo('sesi')}catch(e){toast(e.message,'bad')}
+  });
   $$('[data-st]',c).forEach(b=>b.onclick=async()=>{
     const s=list.find(x=>x.id===b.dataset.id);
-    if(b.dataset.st==='Selesai'&&!(await confirmBox('Tutup sesi?','Peserta tidak bisa memulai sesi <b>'+esc(s.nama)+'</b> lagi. Kelompok yang sedang mengerjakan tetap bisa menyelesaikan hingga waktunya habis.','Tutup sesi',true)))return;
-    withBtn(b,async()=>{try{await A('adminSetStatus',{id:s.id,status:b.dataset.st});toast(b.dataset.st==='Aktif'?'Sesi dibuka untuk peserta.':'Sesi ditutup.','ok');adminGo('sesi')}catch(e){toast(e.message,'bad')}});
+    if(b.dataset.st==='Selesai'&&!(await confirmBox('Tutup sesi?','Peserta tidak bisa masuk ke <b>'+esc(s.nama)+'</b> lagi. Yang sedang mengerjakan tetap bisa menyelesaikan hingga waktunya habis.','Tutup sesi',true)))return;
+    withBtn(b,async()=>{try{await A('adminSetStatus',{id:s.id,status:b.dataset.st});
+      if(b.dataset.st==='Aktif')modal('<h3>Sesi dibuka</h3><p>Bagikan kode ini kepada peserta:</p><div class="kode-big">'+esc(s.kode)+'</div><p style="text-align:center">'+esc(s.nama)+'</p><div class="m-actions"><button class="btn outline" id="kb-copy">'+ic('copy')+' Salin</button><button class="btn primary" id="kb-ok">Oke</button></div>');
+      if(b.dataset.st==='Aktif'){$('#kb-copy').onclick=()=>copyText(s.kode);$('#kb-ok').onclick=closeModal}else toast('Sesi ditutup.','ok');
+      adminGo('sesi')}catch(e){toast(e.message,'bad')}});
   });
   $$('[data-edit]',c).forEach(b=>b.onclick=()=>sessionForm(list.find(x=>x.id===b.dataset.edit)));
   $$('[data-hasil]',c).forEach(b=>b.onclick=()=>{S.hasilSesi=b.dataset.hasil;adminGo('hasil')});
+  $$('[data-board]',c).forEach(b=>b.onclick=()=>openBoard(b.dataset.board,false));
   $$('[data-del]',c).forEach(b=>b.onclick=async()=>{
     const s=list.find(x=>x.id===b.dataset.del);
     if(!(await confirmBox('Hapus sesi?','Sesi <b>'+esc(s.nama)+'</b> beserta <b>'+(s.selesai+s.berlangsung)+'</b> data pengerjaan & nilainya akan dihapus permanen.','Hapus permanen',true)))return;
@@ -863,27 +1016,55 @@ function availBy(paket){
   });
   return out;
 }
+const PRESET={
+  LOMBA:{peserta:'KELOMPOK',jumlah:20,durasi:20,kktp:'',tampilNilai:true},
+  STS:{peserta:'INDIVIDU',jumlah:25,durasi:60,kktp:75,tampilNilai:false},
+  SAS:{peserta:'INDIVIDU',jumlah:30,durasi:90,kktp:75,tampilNilai:false},
+  LATIHAN:{peserta:'INDIVIDU',jumlah:10,durasi:30,kktp:75,tampilNilai:true}
+};
 async function sessionForm(s){
   loading(true,'Memuat bank soal…');
-  try{S.bank=await A('adminBank')}catch(e){loading(false);if(e.auth)return adminLogout(e.message);return toast(e.message,'bad')}
+  let ros;
+  try{[S.bank,ros]=await Promise.all([A('adminBank'),A('adminRoster')])}catch(e){loading(false);if(e.auth)return adminLogout(e.message);return toast(e.message,'bad')}
   loading(false);
-  const v=s||{nama:'',jumlah:20,durasi:20,mode:'ACAK',paket:'',komposisi:{},acakOpsi:true,tampilNilai:true};
+  const v=s?Object.assign({},s):Object.assign({nama:'',jenis:'LOMBA',mode:'ACAK',paket:'',komposisi:{},acakOpsi:true,anggota:3,kelas:[],kode:''},PRESET.LOMBA);
   const draft=Object.assign({},v.komposisi);
-  modal('<h3>'+(s?'Edit Sesi':'Buat Sesi Baru')+'</h3><p style="margin-bottom:18px">Tentukan paket soal: jumlah, waktu, mode pembagian, dan komposisi mata pelajaran.</p>'+
+  const radio=(name,val,cur,title,sub)=>'<label><input type="radio" name="'+name+'" value="'+val+'"'+(val===cur?' checked':'')+'><div><b>'+title+'</b><small>'+sub+'</small></div></label>';
+  modal('<h3>'+(s?'Edit Sesi':'Buat Sesi Baru')+'</h3><p style="margin-bottom:16px">Pilih jenis sesi, peserta, lalu tentukan paket soal.</p>'+
     '<form id="sf">'+
-    '<div class="row3"><label class="f">Nama Sesi<input name="nama" required maxlength="80" value="'+esc(v.nama)+'" placeholder="cth. Babak Penyisihan – Sesi 1"></label>'+
-    '<label class="f">Jumlah Soal<input name="jumlah" type="number" min="15" max="30" required value="'+v.jumlah+'"><span class="h">15–30 soal</span></label>'+
+    '<div class="lbl">Jenis Sesi</div><div class="modecards four">'+
+      radio('jenis','LOMBA',v.jenis,'Lomba','Peringkat & papan skor')+radio('jenis','STS',v.jenis,'STS','Sumatif tengah semester')+
+      radio('jenis','SAS',v.jenis,'SAS','Sumatif akhir semester')+radio('jenis','LATIHAN',v.jenis,'Latihan','Formatif / uji coba')+'</div>'+
+    '<div class="row3"><label class="f">Nama Sesi<input name="nama" required maxlength="80" value="'+esc(v.nama)+'" placeholder="cth. STS Matematika Kelas 5"></label>'+
+    '<label class="f">Jumlah Soal<input name="jumlah" type="number" required value="'+v.jumlah+'"><span class="h" id="sf-jhint"></span></label>'+
     '<label class="f">Durasi (menit)<input name="durasi" type="number" min="15" max="120" required value="'+v.durasi+'"><span class="h">15–120 menit</span></label></div>'+
-    '<label class="f">Paket Soal<select name="paket"><option value="">Semua soal di bank</option>'+S.bank.paket.map(p=>'<option'+(p===v.paket?' selected':'')+'>'+esc(p)+'</option>').join('')+'</select><span class="h">Diambil dari kolom "Paket" di sheet. Soal dengan paket kosong ikut di semua paket.</span></label>'+
-    '<div class="lbl">Mode Pembagian Soal</div><div class="modecards">'+
-    '<label><input type="radio" name="mode" value="ACAK"'+(v.mode!=='SAMA'?' checked':'')+'><div><b>Soal berbeda tiap kelompok</b><small>Setiap kelompok mendapat soal acak dari bank sesuai komposisi mapel.</small></div></label>'+
-    '<label><input type="radio" name="mode" value="SAMA"'+(v.mode==='SAMA'?' checked':'')+'><div><b>Soal sama, urutan berbeda</b><small>Semua kelompok mendapat set soal yang sama dengan urutan diacak.</small></div></label></div>'+
+    '<div class="lbl">Peserta</div><div class="modecards">'+
+      radio('peserta','KELOMPOK',v.peserta,'Kelompok','Nama kelompok + nama anggota')+radio('peserta','INDIVIDU',v.peserta,'Perorangan','Siswa memilih kelas & nama (dari sheet Siswa)')+'</div>'+
+    '<div id="sf-kel" class="row3" style="grid-template-columns:1fr 2fr"><label class="f">Jumlah anggota<select name="anggota">'+[1,2,3,4,5].map(n=>'<option'+(n==v.anggota?' selected':'')+'>'+n+'</option>').join('')+'</select></label><div></div></div>'+
+    '<div id="sf-ind"><label class="f">Kelas peserta<input name="kelas" value="'+esc((v.kelas||[]).join(', '))+'" placeholder="cth. 5A, 5B  (kosongkan = semua kelas)"><span class="h">Klik untuk menambah: '+(ros.kelas.length?ros.kelas.map(k=>'<a href="#" class="kchip" data-k="'+esc(k.kelas)+'">'+esc(k.kelas)+' ('+k.jumlah+')</a>').join(' '):'<i>sheet Siswa masih kosong — siswa akan mengetik nama & no. absen sendiri</i>')+'</span></label></div>'+
+    '<div class="row3" style="grid-template-columns:1fr 1fr 1fr"><label class="f">KKTP<input name="kktp" type="number" min="0" max="100" step="any" value="'+(v.kktp==null?'':v.kktp)+'" placeholder="kosong = tanpa KKTP"><span class="h">Batas tuntas (0–100)</span></label>'+
+    '<label class="f">Kode Akses<input name="kode" maxlength="10" value="'+esc(v.kode||'')+'" placeholder="otomatis" style="text-transform:uppercase;letter-spacing:.12em;font-weight:800"><span class="h">Kosong = dibuat otomatis</span></label>'+
+    '<label class="f">Paket Soal<select name="paket"><option value="">Semua soal di bank</option>'+S.bank.paket.map(p=>'<option'+(p===v.paket?' selected':'')+'>'+esc(p)+'</option>').join('')+'</select><span class="h">Kolom "Paket" di sheet Soal</span></label></div>'+
+    '<div class="lbl">Pembagian Soal</div><div class="modecards">'+
+      radio('mode','ACAK',v.mode==='SAMA'?'':'ACAK','Soal berbeda tiap peserta','Diambil acak dari bank sesuai komposisi mapel.')+radio('mode','SAMA',v.mode,'Soal sama, urutan berbeda','Semua peserta mendapat set soal yang sama, urutan diacak.')+'</div>'+
     '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px;flex-wrap:wrap"><span class="lbl">Komposisi Mata Pelajaran</span><div style="display:flex;gap:8px;align-items:center"><button type="button" class="btn soft sm" id="sf-rata">Bagi rata</button><span class="total-pill" id="sf-total"></span></div></div>'+
     '<div class="tbl-wrap"><table class="tbl komp"><thead><tr><th>Mata Pelajaran</th><th class="num">Tersedia</th><th class="num">Jumlah diambil</th></tr></thead><tbody id="sf-komp"></tbody></table></div>'+
-    '<div style="display:flex;gap:22px;flex-wrap:wrap;margin-top:16px"><label class="switch"><input type="checkbox" name="acakOpsi"'+(v.acakOpsi?' checked':'')+'> Acak urutan opsi pilihan ganda</label><label class="switch"><input type="checkbox" name="tampilNilai"'+(v.tampilNilai?' checked':'')+'> Tampilkan nilai ke peserta</label></div>'+
-    (s?'<div class="alert info" style="margin-top:16px">'+ic('info')+'<div>Perubahan hanya berlaku untuk kelompok yang <b>belum mulai</b>. Pada mode "soal sama", set soal dipilih ulang saat disimpan.</div></div>':'')+
+    '<div style="display:flex;gap:22px;flex-wrap:wrap;margin-top:16px"><label class="switch"><input type="checkbox" name="acakOpsi"'+(v.acakOpsi?' checked':'')+'> Acak urutan opsi pilihan ganda</label><label class="switch"><input type="checkbox" name="tampilNilai"'+(v.tampilNilai?' checked':'')+'> Tampilkan nilai ke peserta setelah selesai</label></div>'+
+    (s?'<div class="alert info" style="margin-top:16px">'+ic('info')+'<div>Perubahan hanya berlaku untuk peserta yang <b>belum mulai</b>. Pada mode "soal sama", set soal dipilih ulang saat disimpan.</div></div>':'')+
     '<div class="m-actions"><button type="button" class="btn outline" id="sf-cancel">Batal</button><button type="submit" class="btn primary">'+ic('check')+' Simpan Sesi</button></div></form>',true);
   const f=$('#sf');
+  const jenis=()=>f.querySelector('[name=jenis]:checked').value;
+  const peserta=()=>f.querySelector('[name=peserta]:checked').value;
+  const syncPes=()=>{$('#sf-kel').classList.toggle('hidden',peserta()!=='KELOMPOK');$('#sf-ind').classList.toggle('hidden',peserta()!=='INDIVIDU')};
+  const syncJenis=apply=>{
+    const j=jenis(),L=LIMIT[j];
+    f.jumlah.min=L[0];f.jumlah.max=L[1];$('#sf-jhint').textContent=L[0]+'–'+L[1]+' soal';
+    if(apply){const P=PRESET[j];f.jumlah.value=P.jumlah;f.durasi.value=P.durasi;f.kktp.value=P.kktp;f.tampilNilai.checked=P.tampilNilai;
+      f.querySelector('[name=peserta][value='+P.peserta+']').checked=true;syncPes();upd()}
+  };
+  $$('[name=jenis]',f).forEach(r=>r.onchange=()=>syncJenis(!s));
+  $$('[name=peserta]',f).forEach(r=>r.onchange=syncPes);
+  $$('.kchip',f).forEach(a=>a.onclick=e=>{e.preventDefault();const cur=f.kelas.value.split(',').map(x=>x.trim()).filter(Boolean);if(!cur.includes(a.dataset.k))cur.push(a.dataset.k);f.kelas.value=cur.join(', ')});
   const renderKomp=()=>{
     const av=availBy(f.paket.value),keys=Object.keys(av);
     $('#sf-komp').innerHTML=keys.length?keys.map(m=>'<tr><td><b>'+esc(m)+'</b></td><td class="num mut">'+av[m].total+' <small>('+av[m].pg+' PG, '+av[m].isian+' Is)</small></td><td class="num"><input type="number" min="0" max="'+av[m].total+'" data-m="'+esc(m)+'" value="'+(Math.min(draft[m]||0,av[m].total))+'"></td></tr>').join(''):'<tr><td colspan="3" class="mut">Tidak ada soal aktif untuk paket ini.</td></tr>';
@@ -891,8 +1072,8 @@ async function sessionForm(s){
     upd();
   };
   const upd=()=>{
-    const tot=$$('#sf-komp input').reduce((a,i)=>a+(parseInt(i.value,10)||0),0),j=parseInt(f.jumlah.value,10)||0;
-    const p=$('#sf-total');p.textContent='Total '+tot+' / '+j;p.classList.toggle('ok',tot===j&&j>=15&&j<=30);
+    const tot=$$('#sf-komp input').reduce((a,i)=>a+(parseInt(i.value,10)||0),0),j=parseInt(f.jumlah.value,10)||0,L=LIMIT[jenis()];
+    const p=$('#sf-total');p.textContent='Total '+tot+' / '+j;p.classList.toggle('ok',tot===j&&j>=L[0]&&j<=L[1]);
   };
   f.paket.onchange=renderKomp;f.jumlah.oninput=upd;
   $('#sf-rata').onclick=()=>{
@@ -903,16 +1084,214 @@ async function sessionForm(s){
     if(sum<j)toast('Soal yang tersedia hanya '+sum+'.','warn');
   };
   $('#sf-cancel').onclick=closeModal;
-  renderKomp();
+  syncJenis(false);syncPes();renderKomp();
   f.onsubmit=e=>{
     e.preventDefault();
     const komp={};$$('#sf-komp input').forEach(i=>{const n=parseInt(i.value,10)||0;if(n>0)komp[i.dataset.m]=n});
-    const data={id:s?s.id:'',nama:f.nama.value,jumlah:f.jumlah.value,durasi:f.durasi.value,paket:f.paket.value,mode:f.mode.value,komposisi:komp,acakOpsi:f.acakOpsi.checked,tampilNilai:f.tampilNilai.checked};
+    const data={id:s?s.id:'',nama:f.nama.value,jenis:jenis(),jumlah:f.jumlah.value,durasi:f.durasi.value,peserta:peserta(),anggota:f.anggota.value,
+      kelas:peserta()==='INDIVIDU'?f.kelas.value:'',kktp:f.kktp.value,kode:f.kode.value,paket:f.paket.value,mode:f.mode.value,komposisi:komp,acakOpsi:f.acakOpsi.checked,tampilNilai:f.tampilNilai.checked};
     withBtn(f.querySelector('[type=submit]'),async()=>{
-      try{await A('adminSaveSession',{sesi:data});closeModal();toast(s?'Sesi diperbarui.':'Sesi dibuat (status Draft). Klik "Buka" untuk memulai.','ok');adminGo('sesi')}
+      try{const r=await A('adminSaveSession',{sesi:data});closeModal();toast(s?'Sesi diperbarui.':'Sesi dibuat (Draft) dengan kode '+r.kode+'. Klik "Buka" saat siap.','ok');adminGo('sesi')}
       catch(err){toast(err.message,'bad')}
     });
   };
+}
+
+/* ---------- Data siswa ---------- */
+async function admSiswa(){
+  const d=await A('adminRoster');
+  const c=$('#adm-content');
+  c.innerHTML=head('Data Siswa','Daftar siswa untuk sesi perorangan (STS/SAS/Latihan). Dikelola di sheet "Siswa".','<button class="btn outline" id="sw-ref">'+ic('refresh')+' Muat ulang</button><a class="btn primary" href="'+esc(d.sheetUrl||SHEET_URL)+'" target="_blank" rel="noopener">'+ic('edit')+' Edit di Google Sheet</a>')+
+    '<div class="alert info">'+ic('info')+'<div>Isi sheet <b>Siswa</b> dengan kolom <b>Kelas</b> (cth. 5A), <b>No. Absen</b>, <b>NIS</b> (opsional), dan <b>Nama Siswa</b>. Saat ujian, siswa cukup memilih kelas lalu namanya sendiri, jadi tidak ada salah ketik. Kelas yang belum terdaftar tetap bisa ikut ujian dengan mengetik nama dan nomor absen.</div></div>'+
+    (d.siswa.length?'<div class="toolbar"><select class="inp" id="sw-kelas"><option value="">Semua kelas ('+d.siswa.length+')</option>'+d.kelas.map(k=>'<option value="'+esc(k.kelas)+'">Kelas '+esc(k.kelas)+' ('+k.jumlah+')</option>').join('')+'</select><input class="inp" id="sw-q" placeholder="Cari nama…" style="flex:1"></div>'+
+    '<div class="tbl-wrap" style="max-height:64vh"><table class="tbl"><thead><tr><th>Kelas</th><th class="num">No. Absen</th><th>NIS</th><th>Nama Siswa</th></tr></thead><tbody id="sw-body"></tbody></table></div>'
+    :emptyBox('Sheet Siswa masih kosong','Isi daftar siswa di Google Sheet, lalu klik "Muat ulang".','student'));
+  $('#sw-ref').onclick=()=>adminGo('siswa');
+  if(!d.siswa.length)return;
+  const render=()=>{const k=$('#sw-kelas').value,q=$('#sw-q').value.toLowerCase();
+    $('#sw-body').innerHTML=d.siswa.filter(r=>(!k||r.kelas===k)&&(!q||r.nama.toLowerCase().includes(q))).map(r=>'<tr><td><b>'+esc(r.kelas)+'</b></td><td class="num">'+r.absen+'</td><td>'+esc(r.nis||'—')+'</td><td>'+esc(r.nama)+'</td></tr>').join('')};
+  $('#sw-kelas').onchange=render;$('#sw-q').oninput=render;render();
+}
+
+/* ---------- Hasil ---------- */
+async function admHasil(){
+  const list=await A('adminSessions');
+  S.sesiList=list;
+  const c=$('#adm-content');
+  if(!list.length){c.innerHTML=head('Hasil & Analisis','Nilai tiap peserta per sesi.')+emptyBox('Belum ada sesi','Buat sesi terlebih dahulu.','chart');return}
+  if(!S.hasilSesi||!list.some(s=>s.id===S.hasilSesi))S.hasilSesi=(list.find(s=>s.status==='Aktif')||list[0]).id;
+  S.hasilTab=S.hasilTab||'nilai';
+  c.innerHTML=head('Hasil & Analisis','Nilai, ketuntasan, dan analisis butir soal.','<button class="btn outline" id="h-csv">'+ic('download')+' Unduh CSV</button>')+
+    '<div class="toolbar"><select class="inp" id="h-sesi" style="min-width:280px">'+list.map(s=>'<option value="'+esc(s.id)+'"'+(s.id===S.hasilSesi?' selected':'')+'>['+esc(JENIS_PENDEK[s.jenis])+'] '+esc(s.nama)+' ('+s.status+')</option>').join('')+'</select>'+
+    '<button class="btn soft" id="h-ref">'+ic('refresh')+' Muat ulang</button><button class="btn outline" id="h-regrade" title="Pakai kunci jawaban terbaru dari sheet">'+ic('check')+' Hitung ulang nilai</button>'+
+    '<label class="switch"><input type="checkbox" id="h-auto" checked> Perbarui otomatis</label></div>'+
+    '<div class="rv-tabs" style="margin:0 0 16px" id="h-tabs"><button data-t="nilai">Nilai & Peringkat</button><button data-t="analisis">Analisis Butir Soal</button></div><div id="h-box"></div>';
+  const tabs=()=>$$('#h-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.hasilTab));
+  $$('#h-tabs button').forEach(b=>b.onclick=()=>{S.hasilTab=b.dataset.t;tabs();loadHasil()});
+  $('#h-sesi').onchange=e=>{S.hasilSesi=e.target.value;S.hasilKelas='';loadHasil()};
+  $('#h-ref').onclick=()=>loadHasil();
+  $('#h-auto').onchange=e=>setAuto(e.target.checked);
+  $('#h-csv').onclick=()=>S.hasilTab==='analisis'?exportAnalisisCSV():exportCSV();
+  $('#h-regrade').onclick=async e=>{
+    const b=e.currentTarget;
+    if(!(await confirmBox('Hitung ulang nilai?','Semua nilai di sesi ini dihitung ulang memakai <b>kunci jawaban terbaru</b> di Google Sheet. Koreksi manual tetap dipertahankan.','Hitung ulang')))return;
+    withBtn(b,async()=>{try{const r=await A('adminRegradeSession',{sesiId:S.hasilSesi});toast(r.dihitung+' pengerjaan dihitung ulang, '+r.berubah+' nilai berubah.','ok');loadHasil(true)}catch(err){toast(err.message,'bad')}});
+  };
+  tabs();setAuto(true);
+  await loadHasil();
+}
+function setAuto(on){clearInterval(S.timers.hasil);if(on)S.timers.hasil=setInterval(()=>{if($('#h-box')&&S.hasilTab==='nilai')loadHasil(true);else if(!$('#h-box'))clearInterval(S.timers.hasil)},20000)}
+function loadHasil(silent){return S.hasilTab==='analisis'?loadAnalisis(silent):loadNilai(silent)}
+function pesertaCell(r){
+  return '<b>'+esc(r.kelompok)+'</b><div class="mut" style="font-size:12.5px">'+esc(r.tipe==='INDIVIDU'?'Kelas '+(r.kelas||'-')+' · No. '+(r.absen||'-'):r.anggota.join(', '))+'</div>';
+}
+async function loadNilai(silent){
+  const box=$('#h-box');if(!box)return;
+  if(!silent)box.innerHTML='<div class="skel" style="height:240px"></div>';
+  try{
+    const d=S.hasil=await A('adminResults',{sesiId:S.hasilSesi});
+    const si=d.sesi,indiv=si.peserta==='INDIVIDU',lomba=si.jenis==='LOMBA';
+    const kelasAda=[...new Set(d.rows.map(r=>r.kelas).concat(d.belum.map(b=>b.kelas)).filter(Boolean))].sort();
+    const fk=S.hasilKelas||'';
+    let rows=d.rows.filter(r=>!fk||r.kelas===fk);
+    const belum=d.belum.filter(b=>!fk||b.kelas===fk);
+    const sortMode=S.hasilSort||(lomba?'rank':'absen');
+    if(sortMode==='absen')rows=rows.slice().sort((a,b)=>(a.kelas||'').localeCompare(b.kelas||'')||(a.absen||0)-(b.absen||0)||a.kelompok.localeCompare(b.kelompok));
+    const done=rows.filter(r=>r.status==='Selesai'),run=rows.filter(r=>r.status!=='Selesai');
+    const avg=done.length?done.reduce((a,r)=>a+r.nilai,0)/done.length:null,top=done.length?Math.max(...done.map(r=>r.nilai)):null;
+    const tuntas=done.filter(r=>r.tuntas).length;
+    const rankOf={};let rk=0;d.rows.filter(r=>r.status==='Selesai').forEach(r=>{rankOf[r.id]=++rk});
+    box.innerHTML='<div class="toolbar">'+(indiv&&kelasAda.length>1?'<select class="inp" id="h-kelas"><option value="">Semua kelas</option>'+kelasAda.map(k=>'<option'+(k===fk?' selected':'')+'>'+esc(k)+'</option>').join('')+'</select>':'')+
+      '<select class="inp" id="h-sort"><option value="rank"'+(sortMode==='rank'?' selected':'')+'>Urut: peringkat nilai</option><option value="absen"'+(sortMode==='absen'?' selected':'')+'>Urut: '+(indiv?'kelas & no. absen':'nama')+'</option></select></div>'+
+      '<div class="stats">'+stat('check','o',done.length+(indiv&&belum.length?' <small style="font-size:13px;color:var(--mut)">/ '+(done.length+run.length+belum.length)+'</small>':''),'Selesai')+stat('clock','g',run.length,'Sedang mengerjakan')+stat('chart','',fmtNilai(avg),'Rata-rata nilai')+
+      (si.kktp!=null?stat('trophy','s',tuntas+' <small style="font-size:13px;color:var(--mut)">('+(done.length?Math.round(tuntas/done.length*100):0)+'%)</small>','Tuntas (KKTP '+si.kktp+')'):stat('trophy','s',fmtNilai(top),'Nilai tertinggi'))+'</div>'+
+      (rows.length?'<div class="tbl-wrap"><table class="tbl"><thead><tr><th class="num">'+(sortMode==='rank'?'#':'No')+'</th><th>'+(indiv?'Siswa':'Kelompok')+'</th><th>Status</th><th class="num">Benar</th><th class="num">Salah</th><th class="num">Kosong</th><th class="num">Nilai</th>'+(si.kktp!=null?'<th>Ketuntasan</th>':'')+'<th class="num">Waktu</th><th class="num">Pindah tab</th><th></th></tr></thead><tbody>'+
+      rows.map((r,i)=>{
+        const fin=r.status==='Selesai',rank=rankOf[r.id];
+        const left=Math.max(0,Math.round((r.batas-d.serverNow)/1000));
+        const no=sortMode==='rank'?(fin?'<span class="medal'+(lomba&&rank<=3?' m'+rank:'')+'">'+rank+'</span>':'—'):(i+1);
+        return '<tr><td class="num">'+no+'</td><td style="min-width:190px">'+pesertaCell(r)+'</td>'+
+          '<td>'+(fin?'<span class="badge done">Selesai</span>':'<span class="badge live">Mengerjakan</span><div class="mut" style="font-size:12px;margin-top:4px">'+r.terjawab+'/'+r.total+' terjawab · sisa '+fmtDur(left)+'</div>')+'</td>'+
+          '<td class="num" style="color:var(--ok);font-weight:700">'+(fin?r.benar:'—')+'</td><td class="num" style="color:var(--bad)">'+(fin?r.salah:'—')+'</td><td class="num mut">'+(fin?r.kosong:'—')+'</td>'+
+          '<td class="num"><span class="nilai">'+fmtNilai(r.nilai)+'</span>'+(r.dikoreksi?'<div><span class="badge done" style="font-size:11px;margin-top:4px">'+r.dikoreksi+' dikoreksi</span></div>':'')+'</td>'+
+          (si.kktp!=null?'<td>'+(r.tuntas===null?'—':r.tuntas?'<span class="badge live" style="animation:none">Tuntas</span>':'<span class="badge bad">Belum tuntas</span>')+'</td>':'')+
+          '<td class="num" style="white-space:nowrap">'+fmtDur(r.durasiDetik)+'</td>'+
+          '<td class="num">'+(r.pindahTab?'<span class="badge bad">'+r.pindahTab+'×</span>':'0')+'</td>'+
+          '<td style="white-space:nowrap">'+(fin?'<button class="btn primary sm" data-rev="'+esc(r.id)+'">'+ic('edit')+' Periksa</button> ':'')+'<button class="btn outline sm" data-reset="'+esc(r.id)+'" title="Hapus pengerjaan agar peserta dapat mengulang (remedial)">Reset</button></td></tr>';
+      }).join('')+'</tbody></table></div>':emptyBox('Belum ada yang mengerjakan','Data muncul begitu peserta menekan "Mulai".','users'))+
+      (belum.length?'<div class="panel" style="margin-top:18px"><div class="panel-h"><h3>Belum mengerjakan ('+belum.length+')</h3><span class="mut" style="font-size:13px">Berdasarkan sheet Siswa</span></div><div class="tags">'+belum.map(b=>'<span class="tag">'+esc(b.kelas)+' · '+b.absen+'. '+esc(b.nama)+'</span>').join('')+'</div></div>':'');
+    const hk=$('#h-kelas');if(hk)hk.onchange=e=>{S.hasilKelas=e.target.value;loadNilai(true)};
+    $('#h-sort').onchange=e=>{S.hasilSort=e.target.value;loadNilai(true)};
+    $$('[data-rev]',box).forEach(b=>b.onclick=()=>withBtn(b,()=>openReview(b.dataset.rev)));
+    $$('[data-reset]',box).forEach(b=>b.onclick=async()=>{
+      const r=d.rows.find(x=>x.id===b.dataset.reset);
+      if(!(await confirmBox('Reset pengerjaan?','Jawaban & nilai <b>'+esc(r.kelompok)+'</b> di sesi ini akan dihapus, dan peserta bisa mengerjakan ulang dengan paket soal baru (mis. untuk remedial).','Reset',true)))return;
+      withBtn(b,async()=>{try{await A('adminResetAttempt',{id:r.id});toast('Pengerjaan direset.','ok');loadNilai()}catch(e){toast(e.message,'bad')}});
+    });
+  }catch(e){if(e.auth)return adminLogout(e.message);if(!silent)box.innerHTML=errBox(e.message)}
+}
+function csvDownload(name,rows){
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name.replace(/[\\/:*?"<>|]/g,'')+'.csv';
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+function exportCSV(){
+  const d=S.hasil;if(!d||!d.rows.length)return toast('Belum ada data untuk diunduh.','warn');
+  const si=d.sesi;let rank=0;
+  const out=[['Peringkat','Nama','Kelas','No. Absen','Anggota','Status','Benar','Salah','Kosong','Skor','Nilai','KKTP','Ketuntasan','Durasi (detik)','Pindah Tab','Mulai','Selesai']];
+  d.rows.forEach(r=>{const fin=r.status==='Selesai';if(fin)rank++;out.push([fin?rank:'',r.kelompok,r.kelas||'',r.absen||'',r.anggota.join('; '),r.status,r.benar,r.salah,r.kosong,r.skor,r.nilai,si.kktp==null?'':si.kktp,r.tuntas===null?'':r.tuntas?'Tuntas':'Belum tuntas',r.durasiDetik,r.pindahTab,fmtTime(r.mulai),fmtTime(r.selesaiAt)])});
+  d.belum.forEach(b=>out.push(['',b.nama,b.kelas,b.absen,'','Belum mengerjakan','','','','','','','','','','','']));
+  csvDownload('Nilai - '+si.nama,out);
+}
+
+/* ---------- Analisis butir soal ---------- */
+async function loadAnalisis(silent){
+  const box=$('#h-box');if(!box)return;
+  if(!silent)box.innerHTML='<div class="skel" style="height:240px"></div>';
+  try{
+    const d=S.analisis=await A('adminItemAnalysis',{sesiId:S.hasilSesi});
+    if(!d.items.length){box.innerHTML=emptyBox('Belum ada data','Analisis muncul setelah ada peserta yang selesai mengerjakan.','chart');return}
+    const kCls={Mudah:'live',Sedang:'done',Sukar:'bad'},dCls={'Sangat baik':'live','Baik':'live','Cukup':'done','Perlu revisi':'bad'};
+    const cnt=k=>d.items.filter(i=>i.kesukaran===k).length;
+    const revisi=d.items.filter(i=>i.dayaBeda==='Perlu revisi'||i.p<0.3);
+    box.innerHTML='<div class="stats">'+stat('users','',d.peserta,'Peserta dianalisis')+stat('check','o',cnt('Mudah'),'Soal mudah (p > 0,70)')+stat('chart','g',cnt('Sedang'),'Soal sedang')+stat('alert','s',cnt('Sukar'),'Soal sukar (p < 0,30)')+'</div>'+
+      '<div class="grid2"><div class="panel"><div class="panel-h"><h3>Daya serap per mata pelajaran</h3></div>'+d.mapel.map(m=>'<div class="bar-row"><b>'+esc(m.mapel)+'</b><div class="bar"><i class="pg" style="width:'+m.rata+'%"></i></div><span class="mut">'+m.rata+'%</span></div>').join('')+'</div>'+
+      '<div class="panel"><div class="panel-h"><h3>Cara membaca</h3></div><p class="mut" style="font-size:13.5px"><b>p (tingkat kesukaran)</b> = proporsi peserta yang menjawab benar. Di atas 0,70 mudah, 0,30–0,70 sedang, di bawah 0,30 sukar.<br><br><b>D (daya pembeda)</b> = selisih p antara 27% peserta nilai tertinggi dan 27% terendah'+(d.kelompokAtasBawah?' ('+d.kelompokAtasBawah+' orang per kelompok)':'')+'. Nilai 0,40 ke atas sangat baik, di bawah 0,20 perlu direvisi. D baru dihitung bila peserta ≥ 6.<br><br><b>Sebaran jawaban</b> (PG): opsi yang jarang dipilih berarti pengecohnya kurang berfungsi.</p></div></div>'+
+      (revisi.length?'<div class="alert warn">'+ic('alert')+'<div><b>'+revisi.length+' soal perlu ditinjau</b> (sukar atau daya beda rendah): '+revisi.map(i=>esc(i.id)).join(', ')+'</div></div>':'')+
+      '<div class="tbl-wrap" style="max-height:70vh"><table class="tbl"><thead><tr><th>ID</th><th>Mapel</th><th>Soal & sebaran jawaban</th><th class="num">Dijawab</th><th class="num">Benar</th><th>Kesukaran (p)</th><th>Daya beda (D)</th></tr></thead><tbody>'+
+      d.items.map(i=>{
+        let dist='';
+        if(i.jenis==='PG'){const keys=Object.keys(i.opsi||{});dist='<div class="dist">'+keys.map(k=>{const n=i.dist[k]||0,pc=i.n?Math.round(n/i.n*100):0;return '<span class="'+(k===i.kunci?'key':'')+'" title="'+esc(i.opsi[k])+'"><b>'+k+'</b><i style="width:'+Math.max(2,pc)+'%"></i>'+n+'</span>'}).join('')+(i.kosong?'<span class="mut">kosong '+i.kosong+'</span>':'')+'</div>'}
+        else dist='<div class="mut" style="font-size:12.5px;margin-top:4px">Kunci: '+esc(String(i.kunci).split('|').join(' / '))+(i.kosong?' · kosong '+i.kosong:'')+'</div>';
+        return '<tr><td><b>'+esc(i.id)+'</b><div><span class="chip'+(i.jenis==='PG'?'':' g')+'" style="font-size:11px">'+(i.jenis==='PG'?'PG':'Isian')+'</span></div></td><td>'+esc(i.mapel)+'</td><td class="q">'+esc(i.soal)+dist+'</td>'+
+          '<td class="num">'+i.n+'</td><td class="num">'+i.benar+'</td>'+
+          '<td><b>'+String(i.p).replace('.',',')+'</b> <span class="badge '+kCls[i.kesukaran]+'" style="animation:none">'+i.kesukaran+'</span></td>'+
+          '<td>'+(i.d===null?'<span class="mut">—</span>':'<b>'+String(i.d).replace('.',',')+'</b> <span class="badge '+dCls[i.dayaBeda]+'" style="animation:none">'+i.dayaBeda+'</span>')+'</td></tr>';
+      }).join('')+'</tbody></table></div>';
+  }catch(e){if(e.auth)return adminLogout(e.message);if(!silent)box.innerHTML=errBox(e.message)}
+}
+function exportAnalisisCSV(){
+  const d=S.analisis;if(!d||!d.items.length)return toast('Belum ada data analisis.','warn');
+  const out=[['ID','Mapel','Jenis','Soal','Kunci','Dijawab','Benar','Kosong','p','Kesukaran','D','Daya Beda','Sebaran A','B','C','D','E']];
+  d.items.forEach(i=>out.push([i.id,i.mapel,i.jenis,i.soal,i.kunci,i.n,i.benar,i.kosong,i.p,i.kesukaran,i.d==null?'':i.d,i.dayaBeda||'',...['A','B','C','D','E'].map(k=>i.jenis==='PG'?(i.dist[k]||0):'')]));
+  csvDownload('Analisis Butir - '+d.sesi.nama,out);
+}
+
+/* ---------- Papan skor ---------- */
+async function admPapan(){
+  const list=await A('adminSessions');
+  const c=$('#adm-content');
+  c.innerHTML=head('Papan Skor Live','Tampilkan peringkat di proyektor/TV. Diperbarui otomatis setiap 10 detik.')+
+    (list.length?'<div class="panel" style="max-width:640px"><label class="f">Sesi<select id="pb-sesi">'+list.map(s=>'<option value="'+esc(s.id)+'"'+(s.status==='Aktif'?' selected':'')+'>['+esc(JENIS_PENDEK[s.jenis])+'] '+esc(s.nama)+' ('+s.status+')</option>').join('')+'</select></label>'+
+    '<label class="switch" style="margin:6px 0 18px"><input type="checkbox" id="pb-hide"> Sembunyikan nilai (tampilkan progres saja, cocok saat lomba masih berjalan)</label>'+
+    '<button class="btn primary lg block" id="pb-go">'+ic('max')+' Tampilkan Papan Skor (layar penuh)</button>'+
+    '<p class="mut" style="font-size:13px;margin-top:12px">Tekan <b>Esc</b> lalu tombol <b>Tutup</b> untuk kembali ke panel admin.</p></div>':emptyBox('Belum ada sesi','Buat sesi terlebih dahulu.','tv'));
+  const g=$('#pb-go');if(g)g.onclick=()=>openBoard($('#pb-sesi').value,$('#pb-hide').checked);
+}
+function openBoard(id,hide){
+  S.board={id:id,hide:hide};
+  show('v-board');
+  const el=document.documentElement;
+  if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});
+  $('#bd-list').innerHTML='<div class="bd-empty"><span class="spin"></span></div>';
+  refreshBoard();
+  clearInterval(S.timers.board);clearInterval(S.timers.clock);
+  S.timers.board=setInterval(refreshBoard,10000);
+  S.timers.clock=setInterval(()=>{const d=new Date();$('#bd-clock').textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())},1000);
+}
+function closeBoard(){
+  clearInterval(S.timers.board);clearInterval(S.timers.clock);S.board=null;
+  if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+  show('v-admin');adminGo('papan');
+}
+async function refreshBoard(){
+  if(!S.board)return;
+  try{
+    const d=await A('adminResults',{sesiId:S.board.id});
+    if(!S.board)return;
+    const si=d.sesi,hide=S.board.hide,indiv=si.peserta==='INDIVIDU';
+    $('#bd-sesi').textContent=si.nama;$('#bd-jenis').textContent=si.jenisLabel;
+    const done=d.rows.filter(r=>r.status==='Selesai'),run=d.rows.filter(r=>r.status!=='Selesai');
+    $('#bd-stat').innerHTML='<span><b>'+done.length+'</b> selesai</span><span><b>'+run.length+'</b> mengerjakan</span>';
+    let rows=d.rows.slice();
+    if(hide)rows.sort((a,b)=>(b.status==='Selesai')-(a.status==='Selesai')||(b.terjawab/b.total||0)-(a.terjawab/a.total||0));
+    let rk=0;
+    const list=$('#bd-list');
+    list.classList.toggle('two',rows.length>8);
+    list.innerHTML=rows.length?rows.map((r,i)=>{
+      const fin=r.status==='Selesai';if(fin)rk++;
+      const rank=!hide&&fin?rk:null;
+      const pct=r.total?Math.round(r.terjawab/r.total*100):0;
+      const sub=indiv?'Kelas '+(r.kelas||'-')+' · No. '+(r.absen||'-'):r.anggota.join(' · ');
+      return '<div class="bd-row'+(rank&&rank<=3?' top t'+rank:'')+'" style="animation-delay:'+(i*40)+'ms">'+
+        '<div class="bd-rank">'+(rank?rank:fin?'✓':'…')+'</div>'+
+        '<div class="bd-name"><b>'+esc(r.kelompok)+'</b><small>'+esc(sub)+'</small>'+
+        (fin?'':'<div class="bd-prog"><i style="width:'+pct+'%"></i></div><small>'+r.terjawab+'/'+r.total+' terjawab</small>')+'</div>'+
+        '<div class="bd-score">'+(fin?(hide?'<span class="bd-ok">Selesai</span>':fmtNilai(r.nilai)):'<span class="bd-run">Mengerjakan</span>')+'</div></div>';
+    }).join(''):'<div class="bd-empty">Menunggu peserta…</div>';
+    $('#bd-upd').textContent='Diperbarui '+fmtTime(Date.now());
+  }catch(e){if(e.auth){closeBoard();return adminLogout(e.message)}$('#bd-upd').textContent='Gagal memperbarui: '+e.message}
 }
 
 /* ---------- Bank soal ---------- */
@@ -941,68 +1320,6 @@ async function admBank(){
   $('#b-q').oninput=render;
   $('#b-ref').onclick=()=>adminGo('bank');
   render();
-}
-
-/* ---------- Hasil ---------- */
-async function admHasil(){
-  const list=await A('adminSessions');
-  const c=$('#adm-content');
-  if(!list.length){c.innerHTML=head('Hasil & Peringkat','Nilai tiap kelompok per sesi.')+emptyBox('Belum ada sesi','Buat sesi terlebih dahulu.','chart');return}
-  if(!S.hasilSesi||!list.some(s=>s.id===S.hasilSesi))S.hasilSesi=(list.find(s=>s.status==='Aktif')||list[0]).id;
-  c.innerHTML=head('Hasil & Peringkat','Peringkat berdasarkan nilai, lalu waktu pengerjaan tercepat.','<button class="btn outline" id="h-csv">'+ic('download')+' Unduh CSV</button>')+
-    '<div class="toolbar"><select class="inp" id="h-sesi" style="min-width:260px">'+list.map(s=>'<option value="'+esc(s.id)+'"'+(s.id===S.hasilSesi?' selected':'')+'>'+esc(s.nama)+' ('+s.status+')</option>').join('')+'</select>'+
-    '<button class="btn soft" id="h-ref">'+ic('refresh')+' Muat ulang</button><button class="btn outline" id="h-regrade" title="Pakai kunci jawaban terbaru dari sheet">'+ic('check')+' Hitung ulang nilai</button><label class="switch"><input type="checkbox" id="h-auto" checked> Perbarui otomatis (20 dtk)</label></div><div id="h-box"></div>';
-  $('#h-sesi').onchange=e=>{S.hasilSesi=e.target.value;loadHasil()};
-  $('#h-ref').onclick=()=>loadHasil();
-  $('#h-auto').onchange=e=>setAuto(e.target.checked);
-  $('#h-csv').onclick=exportCSV;
-  $('#h-regrade').onclick=async e=>{
-    const b=e.currentTarget;
-    if(!(await confirmBox('Hitung ulang nilai?','Semua nilai di sesi ini dihitung ulang memakai <b>kunci jawaban terbaru</b> di Google Sheet. Koreksi manual yang sudah Anda berikan tetap dipertahankan.','Hitung ulang')))return;
-    withBtn(b,async()=>{try{const r=await A('adminRegradeSession',{sesiId:S.hasilSesi});toast(r.dihitung+' pengerjaan dihitung ulang, '+r.berubah+' nilai berubah.','ok');loadHasil(true)}catch(err){toast(err.message,'bad')}});
-  };
-  setAuto(true);
-  await loadHasil();
-}
-function setAuto(on){clearInterval(S.timers.hasil);if(on)S.timers.hasil=setInterval(()=>{if($('#h-box'))loadHasil(true);else clearInterval(S.timers.hasil)},20000)}
-async function loadHasil(silent){
-  const box=$('#h-box');if(!box)return;
-  if(!silent)box.innerHTML='<div class="skel" style="height:240px"></div>';
-  try{
-    const d=S.hasil=await A('adminResults',{sesiId:S.hasilSesi});
-    const done=d.rows.filter(r=>r.status==='Selesai'),run=d.rows.filter(r=>r.status!=='Selesai');
-    const avg=done.length?done.reduce((a,r)=>a+r.nilai,0)/done.length:null,top=done.length?done[0].nilai:null;
-    let rank=0;
-    box.innerHTML='<div class="stats">'+stat('check','o',done.length,'Kelompok selesai')+stat('clock','g',run.length,'Sedang mengerjakan')+stat('chart','',fmtNilai(avg),'Rata-rata nilai')+stat('trophy','s',fmtNilai(top),'Nilai tertinggi')+'</div>'+
-      (d.rows.length?'<div class="tbl-wrap"><table class="tbl"><thead><tr><th class="num">#</th><th>Kelompok</th><th>Status</th><th class="num">Benar</th><th class="num">Salah</th><th class="num">Kosong</th><th class="num">Nilai</th><th class="num">Waktu</th><th class="num">Pindah tab</th><th></th></tr></thead><tbody>'+
-      d.rows.map(r=>{
-        const fin=r.status==='Selesai';if(fin)rank++;
-        const left=Math.max(0,Math.round((r.batas-d.serverNow)/1000));
-        return '<tr><td class="num">'+(fin?'<span class="medal'+(rank<=3?' m'+rank:'')+'">'+rank+'</span>':'—')+'</td>'+
-          '<td><b>'+esc(r.kelompok)+'</b><div class="mut" style="font-size:12.5px">'+esc(r.anggota.join(', '))+'</div></td>'+
-          '<td>'+(fin?'<span class="badge done">Selesai</span>':'<span class="badge live">Mengerjakan</span><div class="mut" style="font-size:12px;margin-top:4px">'+r.terjawab+'/'+r.total+' terjawab · sisa '+fmtDur(left)+'</div>')+'</td>'+
-          '<td class="num" style="color:var(--ok);font-weight:700">'+(fin?r.benar:'—')+'</td><td class="num" style="color:var(--bad)">'+(fin?r.salah:'—')+'</td><td class="num mut">'+(fin?r.kosong:'—')+'</td>'+
-          '<td class="num"><span class="nilai">'+fmtNilai(r.nilai)+'</span>'+(r.dikoreksi?'<div><span class="badge done" style="font-size:11px;margin-top:4px">'+r.dikoreksi+' dikoreksi</span></div>':'')+'</td><td class="num">'+fmtDur(r.durasiDetik)+'</td>'+
-          '<td class="num">'+(r.pindahTab?'<span class="badge bad">'+r.pindahTab+'×</span>':'0')+'</td>'+
-          '<td style="white-space:nowrap">'+(fin?'<button class="btn primary sm" data-rev="'+esc(r.id)+'">'+ic('edit')+' Periksa</button> ':'')+'<button class="btn outline sm" data-reset="'+esc(r.id)+'" title="Hapus pengerjaan agar kelompok dapat mengulang">Reset</button></td></tr>';
-      }).join('')+'</tbody></table></div>':emptyBox('Belum ada kelompok yang mengerjakan','Data akan muncul begitu kelompok menekan "Mulai".','users'));
-    $$('[data-rev]',box).forEach(b=>b.onclick=()=>withBtn(b,()=>openReview(b.dataset.rev)));
-    $$('[data-reset]',box).forEach(b=>b.onclick=async()=>{
-      const r=d.rows.find(x=>x.id===b.dataset.reset);
-      if(!(await confirmBox('Reset pengerjaan?','Jawaban & nilai kelompok <b>'+esc(r.kelompok)+'</b> di sesi ini akan dihapus, dan mereka bisa mengerjakan ulang dengan paket soal baru.','Reset',true)))return;
-      withBtn(b,async()=>{try{await A('adminResetAttempt',{id:r.id});toast('Pengerjaan direset.','ok');loadHasil()}catch(e){toast(e.message,'bad')}});
-    });
-  }catch(e){if(e.auth)return adminLogout(e.message);if(!silent)box.innerHTML=errBox(e.message)}
-}
-function exportCSV(){
-  const d=S.hasil;if(!d||!d.rows.length)return toast('Belum ada data untuk diunduh.','warn');
-  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
-  let rank=0;
-  const lines=[['Peringkat','Kelompok','Anggota','Status','Benar','Salah','Kosong','Skor','Nilai','Durasi (detik)','Pindah Tab','Mulai','Selesai'].map(q).join(',')];
-  d.rows.forEach(r=>{const fin=r.status==='Selesai';if(fin)rank++;lines.push([fin?rank:'',r.kelompok,r.anggota.join('; '),r.status,r.benar,r.salah,r.kosong,r.skor,r.nilai,r.durasiDetik,r.pindahTab,fmtTime(r.mulai),fmtTime(r.selesaiAt)].map(q).join(','))});
-  const blob=new Blob(['﻿'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Hasil - '+d.sesi.nama.replace(/[\\/:*?"<>|]/g,'')+'.csv';
-  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
 }
 
 /* ---------- Periksa & koreksi jawaban ---------- */
@@ -1046,7 +1363,7 @@ function renderReview(R){
       (e.manual?'<button class="btn soft sm" data-act="auto" title="Kembalikan ke penilaian otomatis">'+ic('refresh')+' Otomatis</button>':'')+
       '<span class="pts">'+(Math.round(e.pts*100)/100)+' / '+it.poin+' poin</span></div></div>';
   };
-  modal('<div class="rv-head"><div class="rv-top"><div><h3 style="margin:0">Periksa Jawaban — '+esc(d.kelompok)+'</h3><p class="mut" style="font-size:13.5px">'+esc(d.anggota.join(', '))+' · '+esc(d.sesi)+'</p></div><button class="x" id="rv-x">×</button></div>'+
+  modal('<div class="rv-head"><div class="rv-top"><div><h3 style="margin:0">Periksa Jawaban: '+esc(d.kelompok)+'</h3><p class="mut" style="font-size:13.5px">'+esc(d.tipe==='INDIVIDU'?'Kelas '+(d.kelas||'-')+' · No. '+(d.absen||'-'):d.anggota.join(', '))+' · '+esc(d.sesi)+'</p></div><button class="x" id="rv-x">×</button></div>'+
     '<div class="rv-sum"><span class="big">Nilai <b>'+fmtNilai(nilai)+'</b></span><span>Skor <b>'+(Math.round(skor*100)/100)+' / '+d.maks+'</b></span><span>Isian <b>'+items.filter(i=>i.jenis==='ISIAN').length+'</b></span><span>Dikoreksi <b>'+tabs[3][2].length+'</b></span></div>'+
     '<div class="rv-tabs">'+tabs.map(t=>'<button data-tab="'+t[0]+'" class="'+(t[0]===R.tab?'on':'')+'">'+t[1]+' ('+t[2].length+')</button>').join('')+'</div></div>'+
     '<div class="rv-body">'+(cur.length?cur.map(card).join(''):'<div class="empty" style="padding:30px">Tidak ada soal di kategori ini.</div>')+'</div>'+
