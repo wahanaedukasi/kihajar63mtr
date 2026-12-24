@@ -196,7 +196,26 @@ label.f>span.h{display:block;font-weight:500;color:var(--mut);font-size:12.5px;m
 .x{border:0;background:var(--b50);width:32px;height:32px;border-radius:9px;font-size:20px;cursor:pointer;color:var(--b800)}
 
 /* ---------- Jenis soal & rumus ---------- */
-.chip.j-pg{background:var(--b100);color:var(--b700)}.chip.j-pgk{background:#E0E7FF;color:#4338CA}.chip.j-isian{background:var(--gold-l);color:var(--gold-d)}.chip.j-uraian{background:#DCFCE7;color:#15803D}
+.chip.j-pg{background:var(--b100);color:var(--b700)}.chip.j-pgk{background:#E0E7FF;color:#4338CA}.chip.j-pgkk{background:#F3E8FF;color:#7E22CE}.chip.tka{background:#FEF3C7;color:#92400E}
+/* Stimulus bersama & PG kompleks kategori */
+.stim{background:#F8FAFF;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 18px}
+.stim h4{margin:0 0 8px;font-size:15px;color:var(--b700)}
+.stim .stim-t{white-space:pre-wrap;line-height:1.7;font-size:16px;color:var(--b950)}
+.stim .stim-src{font-size:12px;color:var(--mut);margin-top:10px}
+.stim .qimg{margin:10px 0 0}
+.stim-tag{font-size:12.5px;color:var(--mut);margin:0 0 10px}
+@media(min-width:1100px){.q-split.has-stim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+  .q-split.has-stim .stim{position:sticky;top:12px;max-height:calc(100vh - 150px);overflow:auto;margin:0}}
+.kat{width:100%;border-collapse:separate;border-spacing:0;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;font-size:16px}
+.kat th{background:#F1F5FF;font-size:14px;padding:10px 12px;text-align:center}
+.kat th:first-child{text-align:left}
+.kat td{border-top:1px solid var(--line);padding:10px 12px;vertical-align:middle}
+.kat td.c{text-align:center;width:96px}
+.kat button.kb{width:34px;height:34px;border-radius:50%;border:2px solid #94A3B8;background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:16px}
+.kat button.kb.on{background:var(--b700);border-color:var(--b700)}
+@media(max-width:560px){.kat td.c{width:62px}.kat{font-size:15px}}
+.tka-card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.tka-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.chip.j-isian{background:var(--gold-l);color:var(--gold-d)}.chip.j-uraian{background:#DCFCE7;color:#15803D}
 .q-hint{display:flex;gap:8px;align-items:center;background:#EEF2FF;color:#3730A3;border:1px solid #C7D2FE;border-radius:10px;padding:8px 12px;font-size:14px;margin:-8px 0 14px}
 .opts.multi .opt .k{border-radius:6px;background:#fff;border:2px solid #A5B4FC;color:#fff;font-size:18px}
 #qf-opsi.pgk .okey-sel span{display:none}
@@ -612,6 +631,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
       <a data-p="dash"><span data-ic="home"></span>Dashboard</a>
       <a data-p="sesi"><span data-ic="layers"></span>Sesi</a>
       <a data-p="bank" data-roles="ADMIN,GURU"><span data-ic="book"></span><span class="nav-bank">Bank Soal</span></a>
+      <a data-p="tka" data-roles="ADMIN,GURU"><span data-ic="star"></span>Soal TKA</a>
+      <a data-p="ownTKA" data-roles="PEMILIK"><span data-ic="book"></span>Bank Soal TKA</a>
       <a data-p="tp"><span data-ic="target"></span>Tujuan Pembelajaran</a>
       <a data-p="siswa" data-roles="ADMIN,GURU"><span data-ic="student"></span>Data Siswa</a>
       <a data-p="hasil"><span data-ic="chart"></span>Hasil & Analisis</a>
@@ -710,8 +731,8 @@ function fmtTime(ms){if(!ms)return '—';const d=new Date(ms);return pad(d.getHo
 function fmtNilai(n){return n==null?'—':(Math.round(n*100)/100).toString().replace('.',',')}
 
 /* ---------------- Jenis soal & rumus ---------------- */
-const JSOAL={PG:'Pilihan Ganda',PGK:'PG Kompleks',ISIAN:'Isian Singkat',URAIAN:'Uraian'};
-const JSOAL_PENDEK={PG:'PG',PGK:'PGK',ISIAN:'Isian',URAIAN:'Uraian'};
+const JSOAL={PG:'Pilihan Ganda',PGK:'PG Kompleks',PGKK:'PG Kompleks Kategori',ISIAN:'Isian Singkat',URAIAN:'Uraian'};
+const JSOAL_PENDEK={PG:'PG',PGK:'PGK',PGKK:'PGK-Kat',ISIAN:'Isian',URAIAN:'Uraian'};
 function jChip(j,pendek){return '<span class="chip j-'+String(j).toLowerCase()+'">'+((pendek?JSOAL_PENDEK[j]:JSOAL[j])||j)+'</span>'}
 /* Notasi sederhana → LaTeX: 3/4, 2 1/3, x^2, sqrt(16), 12 : 4, 3 * 4, pi */
 function plainToLatex(src){
@@ -834,7 +855,7 @@ function show(id){$$('.view').forEach(v=>v.classList.toggle('on',v.id===id));win
 
 /* ---------------- Rute: setiap menu punya alamat sendiri (#/panel/bank-soal, dst.) ----------------
    Refresh / buka ulang alamat → kembali ke halaman yang sama. Tombol Back/Forward browser ikut berfungsi. */
-const RUTE_PANEL={dash:'dashboard',sesi:'sesi',bank:'bank-soal',tp:'tujuan-pembelajaran',siswa:'data-siswa',hasil:'hasil',papan:'papan-skor',akun:'akun',set:'pengaturan',ownDaftar:'pendaftar',ownSekolah:'sekolah'};
+const RUTE_PANEL={dash:'dashboard',sesi:'sesi',bank:'bank-soal',tka:'soal-tka',ownTKA:'bank-tka',tp:'tujuan-pembelajaran',siswa:'data-siswa',hasil:'hasil',papan:'papan-skor',akun:'akun',set:'pengaturan',ownDaftar:'pendaftar',ownSekolah:'sekolah'};
 const PANEL_DARI={};Object.keys(RUTE_PANEL).forEach(k=>PANEL_DARI[RUTE_PANEL[k]]=k);
 const DI_GAS=typeof google!=='undefined'&&!!(google.script&&google.script.history);
 const normRute=h=>String(h||'').replace(/^#/,'').replace(/^\/+/,'').replace(/\/+$/,'');
@@ -1134,7 +1155,7 @@ function startExam(d){
   stopExam();
   const local=LS.get('lcc_ans_'+d.attemptId)||{};
   const E=S.exam={
-    id:d.attemptId,sesi:d.sesi,soal:d.soal,
+    id:d.attemptId,sesi:d.sesi,soal:d.soal,stimulus:d.stimulus||{},
     jawaban:Object.assign({},d.jawaban||{},local.jawaban||{}),
     ragu:local.ragu||{},idx:Math.min(local.idx||0,d.soal.length-1),
     batas:d.batas,offset:d.serverNow-Date.now(),
@@ -1186,6 +1207,11 @@ function renderQ(){
     const sel=String(a||'').split(',').filter(Boolean);
     hint='<div class="q-hint">'+ic('check')+' Pilih <b>semua</b> jawaban yang benar (boleh lebih dari satu).</div>';
     body='<div class="opts multi">'+q.opsi.map((o,i)=>'<button class="opt'+(sel.includes(o.k)?' sel':'')+'" data-k="'+esc(o.k)+'" role="checkbox" aria-checked="'+sel.includes(o.k)+'"><span class="k">'+(sel.includes(o.k)?'✓':'')+'</span><span class="t">'+renderMath(o.t)+'</span></button>').join('')+'</div>';
+  }else if(q.jenis==='PGKK'){
+    const lab=q.kategori||['Benar','Salah'],J=katJawab(a);
+    hint='<div class="q-hint">'+ic('check')+' Tentukan <b>'+esc(lab[0])+'</b> atau <b>'+esc(lab[1])+'</b> untuk setiap pernyataan.</div>';
+    body='<table class="kat"><thead><tr><th>Pernyataan</th><th>'+esc(lab[0])+'</th><th>'+esc(lab[1])+'</th></tr></thead><tbody>'+
+      q.opsi.map(o=>'<tr><td>'+renderMath(o.t)+'</td>'+['1','2'].map(c=>'<td class="c"><button type="button" class="kb'+(J[o.k]===c?' on':'')+'" data-k="'+esc(o.k)+'" data-c="'+c+'" role="radio" aria-checked="'+(J[o.k]===c)+'" aria-label="'+esc(lab[+c-1])+'">'+(J[o.k]===c?'✓':'')+'</button></td>').join('')+'</tr>').join('')+'</tbody></table>';
   }else if(q.jenis==='URAIAN'){
     body='<div class="isian"><label for="uraian">Jawaban uraian</label>'+(q.rumus?mathBar(true):'')+
       '<textarea id="uraian" maxlength="1500" rows="8" placeholder="Tulis jawaban dan langkah pengerjaanmu di sini…">'+esc(a||'')+'</textarea>'+
@@ -1198,15 +1224,21 @@ function renderQ(){
   }else{
     body='<div class="isian"><label for="isian">Jawaban singkat</label><input id="isian" maxlength="200" autocomplete="off" spellcheck="false" placeholder="Ketik jawaban di sini…" value="'+esc(a||'')+'"><small>Jawaban tersimpan otomatis saat Anda mengetik. Ejaan harus tepat.</small></div>';
   }
+  const st=q.stim&&E.stimulus[q.stim];
+  let stimInfo='';
+  if(st){const no=E.soal.map((x,i)=>x.stim===q.stim?i+1:0).filter(Boolean);if(no.length>1)stimInfo='<div class="stim-tag">Bacaan/gambar ini dipakai untuk soal nomor '+(no.length>2?no[0]+'–'+no[no.length-1]:no.join(' dan '))+'.</div>'}
   $('#ex-main').innerHTML=
     '<div class="q-head"><span class="q-no">Soal '+(E.idx+1)+' / '+E.soal.length+'</span><span class="chip">'+esc(q.mapel)+'</span>'+jChip(q.jenis)+(q.poin>1?'<span class="chip">'+q.poin+' poin</span>':'')+'<span class="sp"></span>'+
-    ((q.jenis==='PG'||q.jenis==='PGK')&&answered(a)?'<button class="linkbtn" id="q-clear">Hapus pilihan</button>':'')+'</div>'+
-    '<div class="q-text">'+renderMath(q.soal)+'</div>'+imgHtml(q.gambar)+hint+body+
+    ((q.jenis==='PG'||q.jenis==='PGK'||q.jenis==='PGKK')&&answered(a)?'<button class="linkbtn" id="q-clear">Hapus pilihan</button>':'')+'</div>'+
+    '<div class="q-split'+(st?' has-stim':'')+'">'+(st?stimHtml(st):'')+'<div>'+stimInfo+
+    '<div class="q-text">'+renderMath(q.soal)+'</div>'+imgHtml(q.gambar)+hint+body+'</div></div>'+
     '<div class="q-foot"><button class="btn outline" id="q-prev"'+(E.idx===0?' disabled':'')+'>← Sebelumnya</button>'+
     '<label class="ragu"><input type="checkbox" id="q-ragu"'+(E.ragu[q.id]?' checked':'')+'> Ragu-ragu</label>'+
     '<button class="btn '+(last?'gold':'primary')+'" id="q-next">'+(last?ic('send')+' Kumpulkan':'Berikutnya →')+'</button></div>';
   if(q.jenis==='PG')$$('.opt').forEach(b=>b.onclick=()=>{setAns(q.id,b.dataset.k);renderQ()});
   if(q.jenis==='PGK')$$('.opt').forEach(b=>b.onclick=()=>{togglePGK(q,b.dataset.k)});
+  if(q.jenis==='PGKK')$$('.kat .kb').forEach(b=>b.onclick=()=>{const J=katJawab(E.jawaban[q.id]);J[b.dataset.k]=J[b.dataset.k]===b.dataset.c?'':b.dataset.c;
+    setAns(q.id,Object.keys(J).filter(k=>J[k]).sort().map(k=>k+J[k]).join(','));renderQ()});
   const inp=$('#isian');
   if(inp){
     const pv=$('#i-prev'),upd=()=>{if(pv){const h=renderAnswerMath(inp.value);pv.innerHTML=h?'<small>Pratinjau</small>'+h:'<small>Pratinjau jawaban muncul di sini</small>'}};
@@ -1225,6 +1257,12 @@ function renderQ(){
   $('#q-prev').onclick=()=>go(E.idx-1);
   $('#q-next').onclick=()=>last?openSubmit():go(E.idx+1);
   $('#q-ragu').onchange=e=>{E.ragu[q.id]=e.target.checked;persistLocal();renderNav()};
+}
+/* Jawaban PG kompleks kategori "A1,B2" → {A:'1',B:'2'} */
+function katJawab(v){const o={};String(v||'').toUpperCase().split(/[,;\s]+/).forEach(x=>{const m=x.match(/^([A-E])([12])$/);if(m)o[m[1]]=m[2]});return o}
+function stimHtml(st){
+  return '<div class="stim">'+(st.judul?'<h4>'+esc(st.judul)+'</h4>':'')+(st.teks?'<div class="stim-t">'+renderMath(st.teks)+'</div>':'')+imgHtml(st.gambar)+
+    (st.sumber?'<div class="stim-src">'+esc(st.sumber)+'</div>':'')+'</div>';
 }
 function togglePGK(q,k){
   const E=S.exam;let sel=String(E.jawaban[q.id]||'').split(',').filter(Boolean);
@@ -1332,7 +1370,7 @@ function adminGo(page,mode){   // mode: undefined = catat di riwayat, 'ganti' = 
   if(mode!=='diam')setRute('panel/'+RUTE_PANEL[page],mode==='ganti');
   const c=$('#adm-content');
   c.innerHTML='<div class="stats"><div class="skel" style="height:84px"></div><div class="skel" style="height:84px"></div><div class="skel" style="height:84px"></div></div><div class="skel" style="height:260px"></div>';
-  ({dash:admDash,sesi:admSesi,bank:admBank,tp:admTP,siswa:admSiswa,hasil:admHasil,papan:admPapan,akun:admAkun,set:isRole('PEMILIK')?ownSet:admSet,ownDaftar:ownDaftar,ownSekolah:ownSekolah})[page]().then(()=>hydrateIcons(c)).catch(e=>{if(e.auth)return adminLogout(e.message);c.innerHTML=errBox(e.message)});
+  ({dash:admDash,sesi:admSesi,bank:admBank,tka:admTKA,ownTKA:ownTKA,tp:admTP,siswa:admSiswa,hasil:admHasil,papan:admPapan,akun:admAkun,set:isRole('PEMILIK')?ownSet:admSet,ownDaftar:ownDaftar,ownSekolah:ownSekolah})[page]().then(()=>hydrateIcons(c)).catch(e=>{if(e.auth)return adminLogout(e.message);c.innerHTML=errBox(e.message)});
 }
 function head(title,sub,right){return '<div class="page-head"><div><h2>'+esc(title)+'</h2><p class="mut">'+esc(sub)+'</p></div><div style="display:flex;gap:8px;flex-wrap:wrap">'+(right||'')+'</div></div>'}
 function stat(icon,cls,val,label){return '<div class="stat"><div class="ic '+cls+'">'+ic(icon)+'</div><div><b>'+val+'</b><small>'+esc(label)+'</small></div></div>'}
@@ -1826,10 +1864,13 @@ async function admBank(){
     $('#b-count').textContent=rows.length+' soal';
     $('#b-body').innerHTML=rows.map(q=>{
       const pil=q.jenis==='PG'||q.jenis==='PGK';
-      const kunci=q.kunciTersembunyi?'<span class="mut" title="Kunci hanya terlihat oleh Admin dan pembuat soal">🔒 tersembunyi</span>':pil?(q.jenis==='PGK'?'<b>'+q.kunci.split(',').filter(Boolean).length+' benar</b>':'<b>'+esc(q.kunci)+'</b>'):q.jenis==='URAIAN'?'<span class="mut" style="font-size:12.5px">'+(q.kunci?'Pedoman: '+renderMath(q.kunci.length>120?q.kunci.slice(0,120)+'…':q.kunci):'(dinilai guru)')+'</span>':
+      const kk=q.jenis==='PGKK'?katKunci(q):null;
+    const kunci=q.kunciTersembunyi?'<span class="mut" title="Kunci hanya terlihat oleh Admin dan pembuat soal">🔒 tersembunyi</span>':kk?'<b>'+kk.map(x=>esc(x.charAt(0))).join(', ')+'</b>':pil?(q.jenis==='PGK'?'<b>'+q.kunci.split(',').filter(Boolean).length+' benar</b>':'<b>'+esc(q.kunci)+'</b>'):q.jenis==='URAIAN'?'<span class="mut" style="font-size:12.5px">'+(q.kunci?'Pedoman: '+renderMath(q.kunci.length>120?q.kunci.slice(0,120)+'…':q.kunci):'(dinilai guru)')+'</span>':
         q.kunci.split('|').map(k=>{k=k.trim();const ps=k.charAt(0)==='!';if(ps)k=k.slice(1);return (q.rumus||/[\/^]/.test(k)?renderAnswerMath(k):esc(k))+(ps?' <small class="mut">(persis)</small>':'')}).join(' <span class="mut">atau</span> ');
-      const ops=pil?'<div class="mut" style="font-size:12.5px;margin-top:4px">'+Object.keys(q.opsi).map(k=>{const ok=q.kunci.toUpperCase().includes(k);return '<span class="'+(ok?'okey':'')+'">'+(q.jenis==='PGK'?cbx(ok):k+'. ')+renderMath(q.opsi[k])+'</span>'}).join(' &nbsp; ')+'</div>':'';
-      return '<tr'+(q.aktif?'':' style="opacity:.5"')+'><td><b>'+esc(q.id)+'</b>'+(q.pembuat?'<div class="mut" style="font-size:11.5px">'+esc(q.pembuat)+'</div>':'')+'</td><td>'+esc(q.paket||'—')+'</td><td>'+esc(q.mapel)+(q.tp?'<div><span class="chip tpc" title="'+esc(tpDesc(q.tp))+'">'+esc(q.tp)+'</span></div>':'')+'</td><td>'+jChip(q.jenis,true)+(q.rumus?'<div><span class="chip" style="font-size:11px;margin-top:4px" title="Input rumus aktif">Σ rumus</span></div>':'')+'</td><td class="q">'+renderMath(q.soal)+(q.gambar?'<div><img class="thumb" src="'+esc(q.gambar)+'" alt="" data-zoom="1" loading="lazy"></div>':'')+ops+'</td><td>'+kunci+'</td><td class="num">'+q.poin+'</td><td>'+(q.aktif?'Ya':'Tidak')+'</td>'+
+      const ops=kk||q.jenis==='PGKK'?'<div class="mut" style="font-size:12.5px;margin-top:4px">'+Object.keys(q.opsi).map((k,i)=>'<div>'+(i+1)+'. '+renderMath(q.opsi[k])+(kk?' → <b>'+esc(kk[i]||'?')+'</b>':'')+'</div>').join('')+'</div>':
+        pil?'<div class="mut" style="font-size:12.5px;margin-top:4px">'+Object.keys(q.opsi).map(k=>{const ok=q.kunci.toUpperCase().includes(k);return '<span class="'+(ok?'okey':'')+'">'+(q.jenis==='PGK'?cbx(ok):k+'. ')+renderMath(q.opsi[k])+'</span>'}).join(' &nbsp; ')+'</div>':'';
+      const stimB=q.stimulus?'<div class="mut" style="font-size:12px;margin-bottom:4px" title="'+esc((q.stimulus.teks||'').slice(0,300))+'">📄 Stimulus: '+esc(q.stimulus.judul||q.stimulus.id)+'</div>':'';
+      return '<tr'+(q.aktif?'':' style="opacity:.5"')+'><td><b>'+esc(q.id)+'</b>'+(q.tka?'<div><span class="chip tka" style="font-size:11px">TKA</span></div>':q.pembuat?'<div class="mut" style="font-size:11.5px">'+esc(q.pembuat)+'</div>':'')+'</td><td>'+esc(q.paket||'—')+'</td><td>'+esc(q.mapel)+(q.tp?'<div><span class="chip tpc" title="'+esc(tpDesc(q.tp))+'">'+esc(q.tp)+'</span></div>':'')+'</td><td>'+jChip(q.jenis,true)+(q.rumus?'<div><span class="chip" style="font-size:11px;margin-top:4px" title="Input rumus aktif">Σ rumus</span></div>':'')+'</td><td class="q">'+stimB+renderMath(q.soal)+(q.gambar?'<div><img class="thumb" src="'+esc(q.gambar)+'" alt="" data-zoom="1" loading="lazy"></div>':'')+ops+'</td><td>'+kunci+'</td><td class="num">'+q.poin+'</td><td>'+(q.aktif?'Ya':'Tidak')+'</td>'+
         '<td style="white-space:nowrap">'+(q.bisaEdit?'<button class="btn outline sm" data-qe="'+esc(q.id)+'">'+ic('edit')+'</button> ':'')+(isRole('ADMIN')?'<button class="btn outline sm" data-qd="'+esc(q.id)+'" title="Hapus">'+ic('trash')+'</button>':'')+'</td></tr>';
     }).join('')||'<tr><td colspan="9" class="mut" style="text-align:center;padding:30px">Tidak ada soal yang cocok.</td></tr>';
     $$('[data-qe]').forEach(b=>b.onclick=()=>soalForm(d.soal.find(q=>q.id===b.dataset.qe)));
@@ -1845,6 +1886,8 @@ async function admBank(){
   $('#b-rumus').onclick=alatRumus;
   render();
 }
+/* Kunci PG kompleks kategori → label per pernyataan, mis. ['Benar','Salah','Benar'] */
+function katKunci(q){if(!q.kunci)return null;const lab=q.kategori||['Benar','Salah'];return String(q.kunci).split(/[,;\s]+/).filter(Boolean).map(x=>x==='1'?lab[0]:x==='2'?lab[1]:'?')}
 function tpDesc(k){const t=((S.bank&&S.bank.tp)||[]).find(x=>x.kode.toLowerCase()===String(k).toLowerCase());return t?t.deskripsi:'Kode TP belum terdaftar di menu Tujuan Pembelajaran'}
 /* Alat bantu menulis rumus untuk soal di Google Sheet */
 function alatRumus(){
@@ -1886,12 +1929,12 @@ function renderReview(R){
   const nilai=d.maks?Math.round(skor/d.maks*10000)/100:0;
   const fmtKey=it=>{
     if(it.kunciTersembunyi)return '<span class="val empty">🔒 Kunci tidak ditampilkan untuk Pengawas</span>';
-    if(it.jenis==='PG'||it.jenis==='PGK')return renderMath(it.kunciTampil||it.kunci).replace(/\n/g,'<br>');
+    if(it.jenis==='PG'||it.jenis==='PGK'||it.jenis==='PGKK')return renderMath(it.kunciTampil||it.kunci).replace(/\n/g,'<br>');
     if(it.jenis==='URAIAN')return it.kunci?'<div class="pv-txt" style="font-weight:500;font-size:14px">'+renderMath(it.kunci)+'</div>':'<span class="val empty">(pedoman belum diisi)</span>';
     return String(it.kunci||'').split('|').filter(x=>x.trim()).map(k=>{k=k.trim();const ps=k.charAt(0)==='!';if(ps)k=k.slice(1);return '<span class="alt">'+(it.rumus||/[\/^]/.test(k)?renderAnswerMath(k):esc(k))+(ps?' <small title="Bentuk jawaban harus sama persis">bentuk persis</small>':'')+'</span>'}).join('')||'<span class="val empty">(kunci kosong)</span>';
   };
   const fmtAns=it=>{
-    if(it.jenis==='PG'||it.jenis==='PGK')return renderMath(it.jawabanTampil||it.jawaban).replace(/\n/g,'<br>');
+    if(it.jenis==='PG'||it.jenis==='PGK'||it.jenis==='PGKK')return renderMath(it.jawabanTampil||it.jawaban).replace(/\n/g,'<br>');
     if(it.jenis==='URAIAN')return '<div class="pv-txt">'+renderMath(it.jawaban)+'</div>';
     return it.rumus||/[\/^]/.test(it.jawaban)?renderAnswerMath(it.jawaban):esc(it.jawaban);
   };
@@ -2054,6 +2097,49 @@ async function ownDaftar(){
     $('#fun-x').onclick=closeModal;$('#fun').onsubmit=e=>{e.preventDefault();withBtn(e.target.querySelector('[type=submit]'),async()=>{try{await O('ownerRejectUpgrade',{id:x.id,alasan:e.target.alasan.value});closeModal();toast('Permintaan ditolak.','ok');ownDaftar()}catch(err){toast(err.message,'bad')}})}});
   $$('[data-ok]').forEach(b=>b.onclick=()=>setujui(d.pendaftaran.find(x=>x.id===b.dataset.ok)));
   $$('[data-no]').forEach(b=>b.onclick=()=>tolak(d.pendaftaran.find(x=>x.id===b.dataset.no)));
+}
+/* ---------- Bank Soal TKA (Pemilik) ---------- */
+async function ownTKA(){
+  const d=await O('ownerTKA');
+  $('#adm-content').innerHTML=head('Bank Soal TKA','Paket latihan TKA yang bisa dipakai sekolah. Unggah file paket (.json) dari SAKTI.',
+      '<label class="btn primary" style="cursor:pointer">'+ic('upload')+' Unggah paket (.json)<input type="file" id="tka-file" accept=".json,application/json" multiple hidden></label>')+
+    '<div class="alert info">'+ic('info')+'<div><b>Gratis</b> = bisa dipakai semua sekolah, termasuk uji coba. <b>Berlangganan</b> = hanya sekolah dengan paket berbayar yang aktif. Mengunggah ulang paket dengan kode yang sama akan memperbarui isinya (pengaturan akses tetap).</div></div>'+
+    (d.paket.length?'<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Kode</th><th>Nama paket</th><th>Mapel</th><th class="num">Soal</th><th class="num">Stimulus</th><th>Akses</th><th>Tampil</th><th>Diunggah</th></tr></thead><tbody>'+
+      d.paket.map(x=>'<tr><td><code>'+esc(x.kode)+'</code></td><td><b>'+esc(x.nama)+'</b>'+(x.ket?'<br><small class="mut">'+esc(x.ket)+'</small>':'')+'</td><td>'+esc(x.mapel)+' · '+esc(x.jenjang)+'</td><td class="num">'+x.jumlah+'</td><td class="num">'+x.stimulus+'</td>'+
+        '<td><select class="inp" data-akses="'+esc(x.kode)+'"><option'+(x.akses==='Gratis'?' selected':'')+'>Gratis</option><option'+(x.akses==='Berlangganan'?' selected':'')+'>Berlangganan</option></select></td>'+
+        '<td><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-aktif="'+esc(x.kode)+'"'+(x.aktif?' checked':'')+'> Aktif</label></td><td style="white-space:nowrap">'+esc(x.diunggah?tglJam(x.diunggah):'—')+'</td></tr>').join('')+'</tbody></table></div>'
+    :emptyBox('Belum ada paket TKA','Klik "Unggah paket (.json)" lalu pilih file paket soal TKA.','book'));
+  $('#tka-file').onchange=async e=>{
+    const files=[...e.target.files];if(!files.length)return;
+    loading(true,'Mengunggah paket TKA…');
+    const ok=[],gagal=[];
+    try{for(const f of files){try{const r=await O('ownerTKAUpload',{data:await f.text()});r.paket.forEach(x=>ok.push(x.kode+' ('+x.jumlah+' soal, '+x.status+')'))}catch(err){gagal.push(f.name+': '+err.message)}}}
+    finally{loading(false)}
+    modal('<h3>Hasil unggah</h3>'+(ok.length?'<p>'+ic('check')+' Berhasil:</p><ul>'+ok.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(gagal.length?'<p style="color:var(--bad)">Gagal:</p><ul>'+gagal.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'<div class="m-actions"><button class="btn primary" id="tu-ok">Selesai</button></div>');
+    $('#tu-ok').onclick=()=>{closeModal();ownTKA()};
+  };
+  $$('[data-akses]').forEach(s=>s.onchange=async()=>{try{await O('ownerTKASet',{kode:s.dataset.akses,akses:s.value});toast('Akses '+s.dataset.akses+': '+s.value,'ok')}catch(err){toast(err.message,'bad')}});
+  $$('[data-aktif]').forEach(c=>c.onchange=async()=>{try{await O('ownerTKASet',{kode:c.dataset.aktif,aktif:c.checked});toast(c.dataset.aktif+(c.checked?' ditampilkan':' disembunyikan'),'ok')}catch(err){toast(err.message,'bad')}});
+}
+/* ---------- Soal TKA (Sekolah) ---------- */
+async function admTKA(){
+  const d=await A('adminTKA');
+  const mapel=[...new Set(d.paket.map(x=>x.mapel))];
+  $('#adm-content').innerHTML=head('Soal TKA','Paket latihan Tes Kemampuan Akademik. Tambahkan ke Bank Soal, lalu buat sesi Latihan dengan paket tersebut.','')+
+    '<div class="alert info">'+ic('info')+'<div><b>Cara pakai:</b> klik <b>Tambahkan ke Bank Soal</b> → buka menu <b>Sesi</b> → <b>Sesi Baru</b> jenis <b>Latihan</b>, pilih <b>Paket soal</b> = nama paket TKA, jumlah soal sesuai paket → <b>Buka</b> sesi & bagikan kodenya. Soal TKA tidak bisa diubah, tetapi bisa dinonaktifkan.</div></div>'+
+    (d.coba?'<div class="alert warn">'+ic('star')+'<div>Sekolah Anda memakai paket <b>uji coba</b>. Paket bertanda <b>Berlangganan</b> terbuka setelah memilih paket berbayar di menu <a href="#" class="go-set">Pengaturan</a>.</div></div>':'')+
+    (d.paket.length?mapel.map(m=>'<h3 style="margin:14px 0 10px">'+esc(m)+'</h3><div class="tka-grid">'+d.paket.filter(x=>x.mapel===m).map(x=>
+      '<div class="tka-card"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip '+(x.akses==='Gratis'?'tka':'')+'">'+esc(x.akses)+'</span><span class="chip">'+esc(x.jenjang)+'</span>'+(x.ditambahkan?'<span class="chip" style="background:#DCFCE7;color:#15803D">✓ Sudah di Bank Soal</span>':'')+'</div>'+
+      '<b style="font-size:16px">'+esc(x.nama)+'</b><span class="mut" style="font-size:13px">'+x.jumlah+' soal'+(x.stimulus?' · '+x.stimulus+' bacaan/gambar':'')+'</span>'+(x.ket?'<span class="mut" style="font-size:13px">'+esc(x.ket)+'</span>':'')+
+      '<div style="margin-top:auto;padding-top:8px">'+(x.boleh?'<button class="btn '+(x.ditambahkan?'outline':'primary')+' sm" data-tadd="'+esc(x.kode)+'">'+ic(x.ditambahkan?'refresh':'plus')+(x.ditambahkan?' Perbarui':' Tambahkan ke Bank Soal')+'</button>':'<span class="mut" style="font-size:13px">🔒 Khusus paket berlangganan</span>')+'</div></div>').join('')+'</div>').join('')
+    :emptyBox('Belum ada paket TKA','Paket latihan TKA akan muncul di sini setelah disiapkan oleh pengelola SAKTI.','book'));
+  $$('.go-set').forEach(a=>a.onclick=e=>{e.preventDefault();adminGo('set')});
+  $$('[data-tadd]').forEach(b=>b.onclick=()=>withBtn(b,async()=>{
+    const x=d.paket.find(y=>y.kode===b.dataset.tadd);
+    try{const r=await A('adminTKAAdd',{kode:x.kode});
+      toast(r.nama+': '+(r.baru?r.baru+' soal ditambahkan':'')+(r.baru&&r.diperbarui?', ':'')+(r.diperbarui?r.diperbarui+' soal diperbarui':''),'ok');admTKA()}
+    catch(err){toast(err.message,'bad')}
+  }));
 }
 async function lihatBukti(x){
   if(!x)return;
@@ -2258,9 +2344,10 @@ function petakanImpor(rows){
   return out;
 }
 function jenisKode(v){const l=String(v||'').trim().toLowerCase();if(!l)return '';if(['pg','pgk','isian','uraian'].includes(l))return l.toUpperCase();
-  if(/kompleks/.test(l))return 'PGK';if(/uraian|esai|essay/.test(l))return 'URAIAN';if(/isian/.test(l))return 'ISIAN';if(/pilihan ganda/.test(l))return 'PG';return ''}
+  if(/kategori/.test(l))return 'PGKK';if(/kompleks/.test(l))return 'PGK';if(/uraian|esai|essay/.test(l))return 'URAIAN';if(/isian/.test(l))return 'ISIAN';if(/pilihan ganda/.test(l))return 'PG';return ''}
 function validasiImpor(o){
   const j=o.kode;if(!o.mapel)return 'Mata pelajaran kosong';if(!j)return 'Jenis soal tidak dikenali ("'+(o.jenis||'kosong')+'")';
+  if(j==='PGKK')return 'PG Kompleks Kategori belum bisa lewat impor Excel (tersedia lewat menu Soal TKA)';
   if(o.soal.length<3)return 'Pertanyaan kosong';if(o.soal.length>3000)return 'Pertanyaan > 3000 karakter';
   if(j==='PG'||j==='PGK'){
     const ops=Object.keys(o.opsi).filter(k=>o.opsi[k]);if(ops.length<2)return 'Opsi kurang dari 2';
