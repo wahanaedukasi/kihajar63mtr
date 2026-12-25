@@ -2189,11 +2189,11 @@ function ubahSekolah(x){
   modal('<h3>Ubah '+esc(x.nama)+'</h3><p class="mut" style="margin-bottom:12px">Kode sekolah: <code>'+esc(x.kode)+'</code></p><form id="fs">'+
     '<label class="f">Nama sekolah<input name="nama" required maxlength="120" value="'+esc(x.nama)+'"></label>'+
     '<div class="g2"><label class="f">Status<select name="status"><option'+(x.status==='Aktif'?' selected':'')+'>Aktif</option><option'+(x.status!=='Aktif'?' selected':'')+'>Nonaktif</option></select></label>'+
-    '<label class="f">Paket<select name="paket">'+opsiPaket(x.paket)+'</select></label></div>'+
+    '<label class="f">Paket<select name="paket">'+((S.own.paket||[]).some(q=>q.paket===x.paket)?'':'<option value="'+esc(x.paket)+'" selected>'+esc(x.paket)+' (paket lama)</option>')+opsiPaket(x.paket)+'</select></label></div>'+
     '<div class="g2"><label class="f">Maks akun termasuk admin (0 = bebas)<input name="maksAkun" type="number" min="0" value="'+x.maksAkun+'"></label><label class="f">Maks sesi aktif bersamaan (0 = bebas)<input name="maksSesi" type="number" min="0" value="'+x.maksSesi+'"></label></div>'+
     '<label class="f">Maks sesi dibuat (0 = bebas)<input name="maksDibuat" type="number" min="0" value="'+(x.maksDibuat||0)+'"></label>'+
     '<label class="f">Berlaku sampai (kosong = tanpa batas)<input name="berlaku" type="date" value="'+tglIn(x.berlaku)+'"></label>'+
-    '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 14px">'+[30,90,365].map(h=>'<button type="button" class="btn soft sm" data-tambah="'+h+'">+'+h+' hari</button>').join('')+'</div>'+
+    '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 14px">'+[30,90,180,365].map(h=>'<button type="button" class="btn soft sm" data-tambah="'+h+'">+'+h+' hari</button>').join('')+'</div>'+
     '<div class="m-actions"><button type="button" class="btn outline" id="fs-x">Batal</button><button class="btn primary" type="submit">'+ic('check')+' Simpan</button></div></form>');
   const f=$('#fs');$('#fs-x').onclick=closeModal;
   f.paket.onchange=()=>{const p=(S.own.paket||[]).find(q=>q.paket===f.paket.value);if(p){f.maksAkun.value=p.maksAkun;f.maksSesi.value=p.maksSesi;f.maksDibuat.value=p.maksDibuat||0}};
