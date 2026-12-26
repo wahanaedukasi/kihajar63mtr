@@ -554,7 +554,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
 .fl-per{font-weight:700;font-size:16px}.fl-tgl{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:#fff;border-radius:10px;padding:9px 14px;font-size:14.5px}.fl-tgl .svg{flex:none}
 .fl-kanan h2{font-size:23px;line-height:1.25;color:var(--b900);text-wrap:balance}.fl-kanan ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:11px}.fl-kanan li{display:flex;gap:10px;font-size:15px;font-weight:500}.fl-kanan li .svg{color:var(--ok);flex:none;margin-top:3px}
 .tk-video{margin:30px 0 22px}.tk-video h2{font-size:23px;color:var(--b900)}.tk-video>p{margin:4px 0 14px}
-.tk-vg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tk-vg .vp-card{display:flex;flex-direction:column;justify-content:flex-start}.tk-vg .vp-th{width:100%}.tk-vg .vp-th:after{width:46px;height:46px;margin:-23px 0 0 -23px;font-size:17px}.tk-vg .vp-card:focus-visible{outline:3px solid rgba(59,130,246,.5);outline-offset:2px}.tk-va{flex-wrap:wrap}.vp-frame:fullscreen{border-radius:0;aspect-ratio:auto;width:100%;height:100%}
+.tk-vg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.tk-vg .vp-card{display:flex;flex-direction:column;justify-content:flex-start}.tk-vg .vp-th{width:100%}.tk-vg .vp-th:after{width:46px;height:46px;margin:-23px 0 0 -23px;font-size:17px}.tk-vg .vp-card:focus-visible{outline:3px solid rgba(59,130,246,.5);outline-offset:2px}.tk-va{flex-wrap:wrap}.vp-frame:fullscreen{border-radius:0;aspect-ratio:auto;width:100%;height:100%}
 .tk-wajib{display:flex;gap:12px;background:var(--gold-l);border:2px solid var(--gold);border-radius:12px;padding:14px 16px;margin:12px 0 16px;color:#5E4100}.tk-wajib .svg{flex:none;font-size:20px;margin-top:2px}.tk-wajib b{display:block;color:#4A3300}.tk-wajib span{display:block;font-size:14px;margin-top:3px}
 .tk-tagih{background:#fff;border:1px solid var(--b200);border-radius:18px;padding:18px 22px;margin-bottom:24px}.tk-tagih h2{display:flex;align-items:center;gap:10px;font-size:18px;color:var(--b900)}.tk-tagih h2 .svg{flex:none}
 .tk-tagih.wajib{background:var(--gold-l);border:2px solid var(--gold)}.tk-tagih.wajib h2{font-size:21px}
@@ -565,8 +565,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
 .tk-bersama.BUKA{border:2px solid var(--gold)}.tk-bersama.BUKA .tb-tgl{background:var(--gold);color:var(--b950)}.tk-bersama.LEWAT .tb-tgl{background:#5B6B8A}
 .tb-isi{padding:18px 22px}.tb-isi h3{font-size:19px;color:var(--b900)}.tb-isi p{font-size:14.5px;margin-top:6px;max-width:68ch}.tb-kapan{font-weight:700;color:var(--b700)}.tb-ket{color:var(--mut)}.tb-ket.warn{color:#7A5300;font-weight:600}.tb-t{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.tb-lagi{color:var(--mut);border-top:1px solid var(--line);padding-top:9px;margin-top:12px!important}
 .tb-n{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}.tb-n .svg{color:var(--ok)}
-@media(max-width:820px){.tk-vg{gap:10px}}
-@media(max-width:640px){.tk-vg{grid-template-columns:1fr;gap:14px}}
+@media(max-width:900px){.tk-vg{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.tk-vg{gap:10px}.tk-vg .vp-th:after{width:32px;height:32px;margin:-16px 0 0 -16px;font-size:12px}}
 @media(max-width:560px){.tk-tagih{padding:16px}.tk-tg{flex-direction:column;align-items:stretch;gap:10px}.tk-tj-s{display:block;margin-top:2px}.tk-bersama{grid-template-columns:1fr}.tb-tgl{flex-direction:row;gap:9px;padding:10px}.tb-tgl b{font-size:28px}.tb-tgl small{font-size:15px}.tb-isi{padding:16px}.tb-t .btn{width:100%}}
 .tk-biaya{border-top:1px solid var(--line);margin:16px 0;padding-top:14px}
 .pw{display:block;position:relative;margin-top:6px}label.f .pw input,.pw input{margin-top:0;padding-right:48px}.pw input::-ms-reveal{display:none}
@@ -2257,7 +2257,8 @@ function flayerTka(t){
 const TK_VIDEO=[
   {id:'-ozLYfupVCg',judul:'Pendaftaran dan aktivasi',ket:'Membuat akun, membayar, lalu mengaktifkan paket'},
   {id:'yUYTiP6S3LQ',judul:'Fitur akun orang tua',ket:'Membaca rapor, menambah anak, dan memperpanjang'},
-  {id:'h6ZEB2NOp_w',judul:'Penggunaan oleh siswa',ket:'Asesmen awal, latihan topik, dan try out'}];
+  {id:'h6ZEB2NOp_w',judul:'Penggunaan oleh siswa',ket:'Asesmen awal, latihan topik, dan try out'},
+  {id:'34FNbwxWZ_E',judul:'Panduan untuk guru',ket:'Mengelola satu kelas dalam satu akun'}];
 const tkVideoHTML=()=>'<section class="tk-video"><h2>Video tutorial</h2><p class="mut">Pilih video sesuai yang ingin dilihat. Bisa ditonton layar penuh.</p><div class="tk-vg">'+TK_VIDEO.map((v,i)=>
   '<button type="button" class="vp-card" data-tkv="'+i+'"><div class="vp-th" style="background-image:url(https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg)"></div><div class="vp-b"><b>'+(i+1)+'. '+esc(v.judul)+'</b><small>'+esc(v.ket)+'</small></div></button>').join('')+'</div></section>';
 function tkVideo(i){
