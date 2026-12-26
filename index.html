@@ -553,6 +553,21 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
 .fl-harga{display:flex;align-items:flex-end;gap:8px;line-height:.85;margin:12px 0 12px;font-weight:800}.fl-harga small{font-size:28px;align-self:flex-start;margin-top:6px}.fl-harga b{font-size:124px;letter-spacing:-.06em;font-weight:800;padding-right:.05em}.fl-harga span{font-size:32px;padding-bottom:6px}
 .fl-per{font-weight:700;font-size:16px}.fl-tgl{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:#fff;border-radius:10px;padding:9px 14px;font-size:14.5px}.fl-tgl .svg{flex:none}
 .fl-kanan h2{font-size:23px;line-height:1.25;color:var(--b900);text-wrap:balance}.fl-kanan ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:11px}.fl-kanan li{display:flex;gap:10px;font-size:15px;font-weight:500}.fl-kanan li .svg{color:var(--ok);flex:none;margin-top:3px}
+.tk-video{margin:30px 0 22px}.tk-video h2{font-size:23px;color:var(--b900)}.tk-video>p{margin:4px 0 14px}
+.tk-vg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tk-vg .vp-card{display:flex;flex-direction:column;justify-content:flex-start}.tk-vg .vp-th{width:100%}.tk-vg .vp-th:after{width:46px;height:46px;margin:-23px 0 0 -23px;font-size:17px}.tk-vg .vp-card:focus-visible{outline:3px solid rgba(59,130,246,.5);outline-offset:2px}.tk-va{flex-wrap:wrap}.vp-frame:fullscreen{border-radius:0;aspect-ratio:auto;width:100%;height:100%}
+.tk-wajib{display:flex;gap:12px;background:var(--gold-l);border:2px solid var(--gold);border-radius:12px;padding:14px 16px;margin:12px 0 16px;color:#5E4100}.tk-wajib .svg{flex:none;font-size:20px;margin-top:2px}.tk-wajib b{display:block;color:#4A3300}.tk-wajib span{display:block;font-size:14px;margin-top:3px}
+.tk-tagih{background:#fff;border:1px solid var(--b200);border-radius:18px;padding:18px 22px;margin-bottom:24px}.tk-tagih h2{display:flex;align-items:center;gap:10px;font-size:18px;color:var(--b900)}.tk-tagih h2 .svg{flex:none}
+.tk-tagih.wajib{background:var(--gold-l);border:2px solid var(--gold)}.tk-tagih.wajib h2{font-size:21px}
+.tk-tg{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid rgba(13,42,102,.14);margin-top:12px}.tk-tg+.tk-tg{margin-top:0}.tk-tg:last-child{padding-bottom:0}.tk-tg b{font-size:16px;margin-right:10px}.tk-tg p{font-size:14px;color:#4A5975;margin-top:3px}.tk-tg .btn{flex:none}
+.tk-tj-s{font-size:13.5px;font-weight:700}.tk-tj-s.bayar{color:#A31515}.tk-tj-s.segera{color:#7A5300}.tk-tj-s.tunggu{color:var(--b700)}
+.tk-bersama{display:grid;grid-template-columns:132px 1fr;background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:22px;overflow:hidden}
+.tb-tgl{background:var(--b800);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 10px;text-align:center}.tb-tgl b{font-size:56px;line-height:1.05;font-weight:800}.tb-tgl small{font-size:14px;font-weight:600}.tb-tgl span{font-weight:700}
+.tk-bersama.BUKA{border:2px solid var(--gold)}.tk-bersama.BUKA .tb-tgl{background:var(--gold);color:var(--b950)}.tk-bersama.LEWAT .tb-tgl{background:#5B6B8A}
+.tb-isi{padding:18px 22px}.tb-isi h3{font-size:19px;color:var(--b900)}.tb-isi p{font-size:14.5px;margin-top:6px;max-width:68ch}.tb-kapan{font-weight:700;color:var(--b700)}.tb-ket{color:var(--mut)}.tb-ket.warn{color:#7A5300;font-weight:600}.tb-t{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.tb-lagi{color:var(--mut);border-top:1px solid var(--line);padding-top:9px;margin-top:12px!important}
+.tb-n{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}.tb-n .svg{color:var(--ok)}
+@media(max-width:820px){.tk-vg{gap:10px}}
+@media(max-width:640px){.tk-vg{grid-template-columns:1fr;gap:14px}}
+@media(max-width:560px){.tk-tagih{padding:16px}.tk-tg{flex-direction:column;align-items:stretch;gap:10px}.tk-tj-s{display:block;margin-top:2px}.tk-bersama{grid-template-columns:1fr}.tb-tgl{flex-direction:row;gap:9px;padding:10px}.tb-tgl b{font-size:28px}.tb-tgl small{font-size:15px}.tb-isi{padding:16px}.tb-t .btn{width:100%}}
 .tk-biaya{border-top:1px solid var(--line);margin:16px 0;padding-top:14px}
 .pw{display:block;position:relative;margin-top:6px}label.f .pw input,.pw input{margin-top:0;padding-right:48px}.pw input::-ms-reveal{display:none}
 .pw-b{position:absolute;right:2px;top:0;bottom:0;width:44px;display:grid;place-items:center;background:none;border:0;color:var(--mut);cursor:pointer;border-radius:10px;font-size:19px}.pw-b:hover{color:var(--b700)}.pw-b:focus-visible{outline:3px solid rgba(59,130,246,.5);outline-offset:-3px}
@@ -2219,6 +2234,21 @@ function flayerTka(t){
     (t.buka?'<button class="btn primary lg block" data-go="tka/daftar">'+(promo?'Ambil harga khusus':'Daftar sekarang')+'</button>':'<span class="badge draft">Pendaftaran belum dibuka</span>')+'</div></section>';
 }
 
+/* ---------- Video tutorial ---------- */
+const TK_VIDEO=[
+  {id:'-ozLYfupVCg',judul:'Pendaftaran dan aktivasi',ket:'Membuat akun, membayar, lalu mengaktifkan paket'},
+  {id:'yUYTiP6S3LQ',judul:'Fitur akun orang tua',ket:'Membaca rapor, menambah anak, dan memperpanjang'},
+  {id:'h6ZEB2NOp_w',judul:'Penggunaan oleh siswa',ket:'Asesmen awal, latihan topik, dan try out'}];
+const tkVideoHTML=()=>'<section class="tk-video"><h2>Video tutorial</h2><p class="mut">Pilih video sesuai yang ingin dilihat. Bisa ditonton layar penuh.</p><div class="tk-vg">'+TK_VIDEO.map((v,i)=>
+  '<button type="button" class="vp-card" data-tkv="'+i+'"><div class="vp-th" style="background-image:url(https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg)"></div><div class="vp-b"><b>'+(i+1)+'. '+esc(v.judul)+'</b><small>'+esc(v.ket)+'</small></div></button>').join('')+'</div></section>';
+function tkVideo(i){
+  const v=TK_VIDEO[i],n=TK_VIDEO[i+1];
+  modal('<h3>Tutorial '+(i+1)+': '+esc(v.judul)+'</h3><div class="vp-frame" id="tv-f"><iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0&playsinline=1" title="'+esc(v.judul)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'+
+    '<div class="m-actions tk-va">'+(document.fullscreenEnabled?'<button class="btn gold" id="tv-p">'+ic('max')+' Layar penuh</button>':'')+(n?'<button class="btn soft" id="tv-n">Tutorial '+(i+2)+' →</button>':'')+'<a class="btn outline" href="https://youtu.be/'+v.id+'" target="_blank" rel="noopener">Buka di YouTube</a><button class="btn primary" id="tv-x">Tutup</button></div>','wide');
+  $('#tv-x').onclick=closeModal;if(n)$('#tv-n').onclick=()=>tkVideo(i+1);
+  if($('#tv-p'))$('#tv-p').onclick=()=>$('#tv-f').requestFullscreen().catch(()=>toast('Pakai tombol layar penuh di pojok video.','warn'));
+}
+
 /* ---------- Tombol mata di semua kolom password ---------- */
 function pasangMata(){
   $$('input[type=password]:not([data-mata])').forEach(i=>{
@@ -2235,9 +2265,10 @@ function tkDepan(t){
   $('#tk-main').innerHTML='<div class="tk-hero"><span class="eyebrow">Kelas 4–6 SD</span><h1>Persiapan TKA dari rumah</h1><p>Anak mengerjakan asesmen awal, lalu berlatih dari topik yang paling perlu. Orang tua melihat hasilnya langsung di akun sendiri.</p>'+
     (t.buka&&t.hargaNanti?'<button type="button" class="tk-intip" id="tk-intip">'+ic('star')+' Ada harga khusus sampai '+tglPendek(t.sampai)+'. Lihat promonya</button>':'')+
     '<div class="tk-cta">'+(t.buka?'<button class="btn gold lg" data-go="tka/daftar">Daftar sekarang</button>':'<span class="badge draft">Pendaftaran belum dibuka</span>')+'<button class="btn lg tk-l" data-go="tka/ortu">Masuk orang tua</button><button class="btn lg tk-l" data-go="tka/siswa">Masuk siswa</button></div></div>'+
-    '<div class="tk-langkah"><div><b>1. Asesmen awal</b><p>30 soal Matematika dan 30 soal Bahasa Indonesia.</p></div><div><b>2. Peta kompetensi</b><p>16 topik ditandai siap, perlu latihan, atau prioritas.</p></div><div><b>3. Latihan topik</b><p>10 soal, 20 menit, dipilih dari topik terlemah.</p></div><div><b>4. Try out & rapor</b><p>Simulasi 30 soal, hasilnya masuk ke akun orang tua.</p></div></div>'+flayerTka(t)+
+    '<div class="tk-langkah"><div><b>1. Asesmen awal</b><p>30 soal Matematika dan 30 soal Bahasa Indonesia.</p></div><div><b>2. Peta kompetensi</b><p>16 topik ditandai siap, perlu latihan, atau prioritas.</p></div><div><b>3. Latihan topik</b><p>10 soal, 20 menit, dipilih dari topik terlemah.</p></div><div><b>4. Try out & rapor</b><p>Simulasi 30 soal, hasilnya masuk ke akun orang tua.</p></div></div>'+flayerTka(t)+tkVideoHTML()+
     '<p class="mut" style="font-size:13px">Soal disusun Wahana Edukasi mengikuti susunan kisi-kisi TKA SD. Ini latihan mandiri, bukan soal resmi TKA.</p>';
   tkGo();
+  $$('[data-tkv]').forEach(b=>b.onclick=()=>tkVideo(+b.dataset.tkv));
   const s=$('#tk-intip');if(s)s.onclick=()=>$('#tk-flayer').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
 }
 function tkGo(){$$('#tk-main [data-go]').forEach(b=>b.onclick=e=>{e.preventDefault();bukaTka(b.dataset.go)})}
@@ -2260,10 +2291,11 @@ function tkDaftar(t){
     catch(err){toast(err.message,'bad')}})};
 }
 /* Tampilkan username & PIN siswa (PIN hanya terlihat sekali) */
-function tkAkun(judul,a,ket){
+function tkAkun(judul,a,ket,bayar){
   const teks='Akun siswa Persiapan TKA\nNama: '+a.nama+'\nUsername: '+a.username+'\nPIN: '+a.pin+'\nMasuk di: '+(S.tkaUrl||location.origin+location.pathname)+'#/tka/siswa';
-  modal('<h3>'+esc(judul)+'</h3><p>Akun untuk <b>'+esc(a.nama)+'</b>. Catat sekarang, PIN hanya tampil sekali.</p><div class="cred">Username: <code>'+esc(a.username)+'</code><br>PIN: <code>'+esc(a.pin)+'</code></div>'+(ket?'<p style="margin-top:12px">'+esc(ket)+'</p>':'')+'<div class="m-actions"><button class="btn outline" id="ta-c">'+ic('copy')+' Salin</button><button class="btn primary" id="ta-ok">Sudah saya catat</button></div>');
-  $('#ta-c').onclick=()=>salin(teks,'Akun siswa');$('#ta-ok').onclick=closeModal;
+  modal('<h3>'+esc(judul)+'</h3><p>Akun untuk <b>'+esc(a.nama)+'</b>. Catat sekarang, PIN hanya tampil sekali.</p><div class="cred">Username: <code>'+esc(a.username)+'</code><br>PIN: <code>'+esc(a.pin)+'</code></div>'+(ket?'<p style="margin-top:12px">'+esc(ket)+'</p>':'')+(bayar?'<div class="tk-wajib">'+ic('alert')+'<div><b>Akun ini belum aktif</b><span>'+esc(a.nama)+' baru bisa mulai belajar setelah pembayarannya diselesaikan.</span></div></div>':'')+
+    '<div class="m-actions"><button class="btn outline" id="ta-c">'+ic('copy')+' Salin</button><button class="btn '+(bayar?'gold':'primary')+'" id="ta-ok">'+(bayar?'Sudah dicatat, lanjut bayar':'Sudah saya catat')+'</button></div>');
+  $('#ta-c').onclick=()=>salin(teks,'Akun siswa');$('#ta-ok').onclick=()=>{closeModal();if(bayar)bayar()};
 }
 function tkMasukOrtu(){
   $('#tk-main').innerHTML='<div class="panel tk-sempit"><h2>Masuk orang tua</h2><p class="mut" style="margin-bottom:14px">Lihat rapor anak, bayar, dan perpanjang paket.</p><form id="tk-fo"><label class="f">No. WhatsApp<input name="wa" required inputmode="tel" maxlength="20" placeholder="08xxxxxxxxxx" autocomplete="username"></label><label class="f">Password<input name="password" type="password" required autocomplete="current-password"></label>'+
@@ -2287,7 +2319,7 @@ function petaHTML(R,latih){
 }
 function riwayatHTML(R){
   if(!R.riwayat.length)return '<p class="mut">Belum ada latihan yang selesai.</p>';
-  return '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tanggal</th><th>Kegiatan</th><th class="num">Nilai</th><th class="num">Benar</th><th class="num">Waktu</th><th class="no-print"></th></tr></thead><tbody>'+R.riwayat.map(x=>'<tr><td style="white-space:nowrap">'+esc(tglJam(x.waktu))+'</td><td><b>'+esc(x.nama)+'</b> '+esc(TK_MAPEL[x.mapel])+(x.jenis==='L'?'<br><small class="mut">'+x.topik.map(k=>esc((R.peta.find(p=>p.id===k)||{}).nama||'')).join(', ')+'</small>':'')+'</td><td class="num"><b>'+fmtNilai(x.nilai)+'</b></td><td class="num">'+x.benar+'/'+x.jumlah+'</td><td class="num">'+x.menit+' mnt</td><td class="no-print">'+(x.jenis==='A'?'':'<button class="btn outline sm" data-tinjau="'+esc(x.id)+'">Lihat soal</button>')+'</td></tr>').join('')+'</tbody></table></div>';
+  return '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tanggal</th><th>Kegiatan</th><th class="num">Nilai</th><th class="num">Benar</th><th class="num">Waktu</th><th class="no-print"></th></tr></thead><tbody>'+R.riwayat.map(x=>'<tr><td style="white-space:nowrap">'+esc(tglJam(x.waktu))+'</td><td><b>'+esc(x.nama)+'</b> '+esc(TK_MAPEL[x.mapel])+(x.jenis==='L'?'<br><small class="mut">'+x.topik.map(k=>esc((R.peta.find(p=>p.id===k)||{}).nama||'')).join(', ')+'</small>':'')+'</td><td class="num"><b>'+fmtNilai(x.nilai)+'</b></td><td class="num">'+x.benar+'/'+x.jumlah+'</td><td class="num">'+x.menit+' mnt</td><td class="no-print">'+(x.jenis==='A'?'':x.kunciNanti?'<small class="mut">Kunci dibuka besok</small>':'<button class="btn outline sm" data-tinjau="'+esc(x.id)+'">Lihat soal</button>')+'</td></tr>').join('')+'</tbody></table></div>';
 }
 /* Pembahasan singkat: jawaban siswa & kunci */
 async function tkTinjau(ambil){
@@ -2307,16 +2339,30 @@ async function tkTinjau(ambil){
 }
 
 /* ---------- Akun orang tua ---------- */
+/** Pembayaran yang perlu diselesaikan, selalu paling atas di akun orang tua. */
+function tkTagihan(d){
+  const tampil=d.anak.map(x=>{
+    const w=x.bayar&&x.bayar.status==='Menunggu',hari=x.status==='Aktif'?sisaHari(x.berlaku):0,tolak=x.bayar&&x.bayar.status==='Ditolak'&&x.status!=='Aktif';
+    if(w)return {x,j:'tunggu',t:'Bukti bayar sedang diperiksa',k:rupiah(x.bayar.nominal)+', dikirim '+tglJam(x.bayar.waktu)+'.'+(x.status==='Belum aktif'?' Akun aktif setelah disetujui pengelola.':''),b:'Ganti bukti'};
+    if(tolak)return {x,j:'bayar',t:'Bukti bayar belum bisa diterima',k:(x.bayar.ket?x.bayar.ket+' ':'')+'Kirim ulang bukti pembayaran.',b:'Kirim ulang bukti'};
+    if(x.status==='Belum aktif')return {x,j:'bayar',t:'Belum dibayar, akun belum aktif',k:'Selesaikan pembayaran '+rupiah(d.harga.harga)+' supaya '+x.nama+' bisa mulai asesmen awal.',b:'Bayar & aktifkan'};
+    if(x.status==='Habis')return {x,j:'bayar',t:'Masa aktif sudah habis',k:'Rapor tetap bisa dilihat. Perpanjang '+rupiah(d.harga.harga)+' supaya '+x.nama+' bisa berlatih lagi.',b:'Perpanjang '+d.harga.hari+' hari'};
+    if(hari<=7)return {x,j:'segera',t:hari<1?'Masa aktif berakhir hari ini':'Masa aktif tersisa '+hari+' hari',k:'Bila diperpanjang sekarang, sisa hari tidak hangus.',b:'Perpanjang '+d.harga.hari+' hari'};
+  }).filter(Boolean),wajib=tampil.filter(y=>y.j==='bayar').length;
+  if(!tampil.length)return '';
+  const urut={bayar:0,segera:1,tunggu:2};tampil.sort((a,b)=>urut[a.j]-urut[b.j]);
+  return '<section class="tk-tagih no-print'+(wajib?' wajib':'')+'" aria-label="Pembayaran"><h2>'+(wajib?ic('alert')+wajib+' anak perlu diselesaikan pembayarannya':ic('clock')+'Info pembayaran')+'</h2>'+
+    tampil.map(y=>'<div class="tk-tg"><div><b>'+esc(y.x.nama)+'</b><span class="tk-tj-s '+y.j+'">'+esc(y.t)+'</span><p>'+esc(y.k)+'</p></div><button class="btn '+(y.j==='bayar'?'primary':'outline')+'" data-bayar="'+esc(y.x.id)+'">'+esc(y.b)+'</button></div>').join('')+'</section>';
+}
 async function tkOrtu(){
   const d=await T('ortuData');S.ot=d;
   tkWho(d.nama,'Akun orang tua',()=>{const o=OT.get();if(o)api('ortuKeluar',{token:o.token}).catch(()=>{});OT.del();bukaTka('tka',true)});
   const bdg=x=>x.status==='Aktif'?'<span class="badge live" style="animation:none">Aktif sampai '+tglID(x.berlaku)+'</span>':x.status==='Habis'?'<span class="badge bad">Masa aktif habis '+tglID(x.berlaku)+'</span>':'<span class="badge done">Belum aktif</span>';
-  $('#tk-main').innerHTML='<div class="page-head"><div><h2>Rapor belajar</h2><p class="mut">Perkembangan latihan TKA anak Anda.</p></div><div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap">'+(d.buka?'<button class="btn outline" id="ot-tb">'+ic('plus')+' Tambah anak</button>':'')+'<button class="btn outline" id="ot-pw">Ganti password</button></div></div>'+
+  $('#tk-main').innerHTML=tkTagihan(d)+'<div class="page-head"><div><h2>Rapor belajar</h2><p class="mut">Perkembangan latihan TKA anak Anda.</p></div><div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap">'+(d.buka?'<button class="btn outline" id="ot-tb">'+ic('plus')+' Tambah anak</button>':'')+'<button class="btn outline" id="ot-pw">Ganti password</button></div></div>'+
     d.anak.map(x=>{const R=x.rapor,w=x.bayar&&x.bayar.status==='Menunggu',hari=x.status==='Aktif'?sisaHari(x.berlaku):0;
       return '<section class="tk-anak" data-anak="'+esc(x.id)+'"><div class="panel tk-ah"><div><h3>'+esc(x.nama)+'</h3><small class="mut">Kelas '+esc(x.kelas)+(x.sekolah?' · '+esc(x.sekolah):'')+' · username <code>'+esc(x.username)+'</code></small><div style="margin-top:8px">'+bdg(x)+'</div></div>'+
         '<div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap">'+(w?'<button class="btn soft" data-bayar="'+esc(x.id)+'">Ganti bukti bayar</button>':'<button class="btn '+(x.status==='Aktif'&&hari>7?'outline':'gold')+'" data-bayar="'+esc(x.id)+'">'+(x.status==='Belum aktif'?'Bayar & aktifkan':'Perpanjang 30 hari')+'</button>')+'<button class="btn outline" data-pin="'+esc(x.id)+'">PIN baru</button>'+(R?'<button class="btn outline" data-cetak="'+esc(x.id)+'">'+ic('file')+' Cetak rapor</button>':'')+'</div></div>'+
-        (w?'<div class="alert info no-print">'+ic('clock')+'<div>Bukti pembayaran '+rupiah(x.bayar.nominal)+' sudah diterima '+esc(tglJam(x.bayar.waktu))+' dan sedang diperiksa pengelola.</div></div>':x.bayar&&x.bayar.status==='Ditolak'?'<div class="alert bad no-print">'+ic('alert')+'<div>Pembayaran belum bisa diterima.'+(x.bayar.ket?' '+esc(x.bayar.ket):'')+' Silakan kirim ulang bukti.</div></div>':
-          x.status==='Belum aktif'?'<div class="alert warn no-print">'+ic('info')+'<div>Akun '+esc(x.nama)+' sudah dibuat. Bayar lewat QRIS dan unggah buktinya supaya bisa mulai asesmen awal.</div></div>':x.status==='Habis'?'<div class="alert warn no-print">'+ic('info')+'<div>Rapor tetap bisa dilihat. Perpanjang supaya '+esc(x.nama)+' bisa berlatih lagi.</div></div>':hari<=7?'<div class="alert warn no-print">'+ic('clock')+'<div>Tersisa '+hari+' hari. Bila diperpanjang sekarang, sisa hari tidak hangus.</div></div>':'')+
+        (d.bersama&&x.status==='Aktif'&&d.bersama.status!=='LEWAT'?'<div class="alert info no-print">'+ic('clock')+'<div><b>Try Out Bersama '+tglBersama(d.bersama.mulai)+'</b>, '+jamBersama(d.bersama)+'. '+(x.berlaku<d.bersama.mulai?'Masa aktif '+esc(x.nama)+' berakhir sebelum tanggal itu. Perpanjang dulu supaya bisa ikut.':esc(x.nama)+' mengerjakannya dari akun siswa.')+'</div></div>':'')+
         (R?'<div class="stats">'+stat('clock','',R.minggu.hari+' hari','Belajar 7 hari terakhir')+stat('check','o',R.minggu.soal,'Soal dikerjakan 7 hari terakhir')+stat('chart','g',R.minggu.menit+' mnt','Waktu belajar 7 hari terakhir')+'</div>'+
           (R.prioritas.length?'<div class="panel"><div class="panel-h"><h3>Fokus berikutnya</h3></div><ul class="tk-saran">'+R.prioritas.map(k=>{const p=R.peta.find(y=>y.id===k);return '<li><b>'+esc(p.nama)+'</b> ('+p.persen+'%)<br><span class="mut">Bantu di rumah: '+esc(p.tips)+'</span></li>'}).join('')+'</ul></div>':'')+
           petaHTML(R)+'<div class="panel"><div class="panel-h"><h3>Riwayat</h3></div>'+riwayatHTML(R)+'</div>':'')+'</section>'}).join('');
@@ -2326,8 +2372,8 @@ async function tkOrtu(){
   $$('[data-pin]').forEach(b=>b.onclick=async()=>{const x=cari(b.dataset.pin);if(!await confirmBox('Buat PIN baru?','PIN lama '+esc(x.nama)+' tidak berlaku lagi.','Buat PIN baru'))return;try{tkAkun('PIN baru',await T('ortuPin',{siswaId:x.id}))}catch(e){toast(e.message,'bad')}});
   $$('[data-cetak]').forEach(b=>b.onclick=()=>{const s=$('[data-anak="'+b.dataset.cetak+'"]');$$('.tk-anak').forEach(y=>y.classList.toggle('tk-sembunyi',y!==s));window.print();$$('.tk-anak').forEach(y=>y.classList.remove('tk-sembunyi'))});
   $$('[data-tinjau]').forEach(b=>b.onclick=()=>tkTinjau(()=>T('ortuTinjau',{siswaId:b.closest('[data-anak]').dataset.anak,attemptId:b.dataset.tinjau})));
-  if($('#ot-tb'))$('#ot-tb').onclick=()=>{modal('<h3>Tambah anak</h3><p style="margin-bottom:12px">Setiap anak punya akun dan pembayaran sendiri.</p><form id="ot-f">'+tkFormSiswa()+'<div class="m-actions"><button type="button" class="btn outline" id="ot-x">Batal</button><button class="btn primary" type="submit">Buat akun</button></div></form>');$('#ot-x').onclick=closeModal;
-    $('#ot-f').onsubmit=e=>{e.preventDefault();withBtn(e.target.querySelector('[type=submit]'),async()=>{try{const a=await T('ortuTambahAnak',{siswa:tkAmbilSiswa(e.target)});tkAkun('Akun berhasil dibuat',a);tkOrtu().catch(()=>{})}catch(err){toast(err.message,'bad')}})}};
+  if($('#ot-tb'))$('#ot-tb').onclick=()=>{modal('<h3>Tambah anak</h3><div class="tk-wajib">'+ic('alert')+'<div><b>Setiap anak dibayar terpisah: '+rupiah(d.harga.harga)+' untuk '+d.harga.hari+' hari</b><span>Akun anak ini baru aktif setelah pembayarannya diselesaikan dan diperiksa pengelola.</span></div></div><form id="ot-f">'+tkFormSiswa()+'<div class="m-actions"><button type="button" class="btn outline" id="ot-x">Batal</button><button class="btn primary" type="submit">Buat akun, lalu bayar</button></div></form>');$('#ot-x').onclick=closeModal;
+    $('#ot-f').onsubmit=e=>{e.preventDefault();withBtn(e.target.querySelector('[type=submit]'),async()=>{try{const a=await T('ortuTambahAnak',{siswa:tkAmbilSiswa(e.target)});tkAkun('Akun berhasil dibuat',a,'',()=>tkBayar(d,Object.assign({status:'Belum aktif'},a)));tkOrtu().catch(()=>{})}catch(err){toast(err.message,'bad')}})}};
   $('#ot-pw').onclick=()=>{modal('<h3>Ganti password</h3><form id="ot-g"><label class="f">Password lama<input name="lama" type="password" required autocomplete="current-password"></label><label class="f">Password baru (min. 8 karakter)<input name="baru" type="password" required minlength="8" autocomplete="new-password"></label><div class="m-actions"><button type="button" class="btn outline" id="ot-x">Batal</button><button class="btn primary" type="submit">Simpan</button></div></form>');$('#ot-x').onclick=closeModal;
     $('#ot-g').onsubmit=e=>{e.preventDefault();const f=e.target;withBtn(f.querySelector('[type=submit]'),async()=>{try{await T('ortuSandi',{lama:f.lama.value,baru:f.baru.value});closeModal();toast('Password diganti.','ok')}catch(err){toast(err.message,'bad')}})}};
 }
@@ -2342,6 +2388,25 @@ function tkBayar(d,x){
   f.onsubmit=e=>{e.preventDefault();if(!bukti)return toast('Unggah bukti pembayaran terlebih dahulu.','warn');withBtn(f.querySelector('[type=submit]'),async()=>{try{await T('ortuBayar',{siswaId:x.id,bukti:bukti,catatan:f.catatan.value});closeModal();toast('Bukti terkirim. Menunggu pemeriksaan pengelola.','ok');tkOrtu().catch(()=>{})}catch(err){toast(err.message,'bad')}})};
 }
 
+/* ---------- Try Out Bersama ---------- */
+const WIB=(ms,o)=>new Date(ms).toLocaleDateString('id-ID',Object.assign({timeZone:'Asia/Jakarta'},o));
+const tglBersama=ms=>WIB(ms,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const jamWIB=ms=>new Date(ms).toLocaleTimeString('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit'});
+const jamBersama=b=>'pukul '+jamWIB(b.mulai)+'–'+jamWIB(b.selesai)+' WIB';
+function kartuBersama(d){
+  const b=d.bersama;if(!b||!d.aktif)return '';
+  const J=d.jenis.B,ms=Object.keys(TK_MAPEL),k=x=>Date.parse(new Date(x).toLocaleDateString('en-CA',{timeZone:'Asia/Jakarta'})),hari=Math.round((k(b.mulai)-k(Date.now()))/864e5),selesai=ms.filter(m=>b.hasil[m]!==undefined),kurang=d.berlaku<b.mulai;
+  const nilai=selesai.map(m=>'<li>'+ic('check')+' '+TK_MAPEL[m]+': nilai <b>'+fmtNilai(b.hasil[m])+'</b></li>').join('');
+  let isi;
+  if(b.status==='NANTI')isi=kurang?'<p class="tb-ket warn">Masa aktifmu berakhir '+tglID(d.berlaku)+', sebelum try out ini. Minta orang tua memperpanjang supaya kamu bisa ikut.</p>':'<p class="tb-ket">Tombol mulai muncul di sini pada hari itu. Setiap mata pelajaran hanya bisa dikerjakan sekali.</p>';
+  else if(b.status==='BUKA')isi=(nilai?'<ul class="tb-n">'+nilai+'</ul>':'')+(selesai.length===ms.length?'<p class="tb-ket">Kamu sudah menyelesaikan keduanya. Kunci jawaban dibuka besok di Riwayat.</p>':d.berjalan?'':'<div class="tb-t">'+ms.filter(m=>b.hasil[m]===undefined).map(m=>'<button class="btn gold" data-mulai="B" data-m="'+m+'">Mulai '+TK_MAPEL[m]+'</button>').join('')+'</div><p class="tb-ket">Mulai paling lambat pukul '+jamWIB(b.selesai)+' WIB. Setiap mata pelajaran hanya sekali.</p>');
+  else isi=nilai?'<ul class="tb-n">'+nilai+'</ul><p class="tb-ket">'+(b.kunci?'Kunci jawaban sudah bisa dilihat di Riwayat.':'Kunci jawaban dibuka besok di Riwayat.')+'</p>':'<p class="tb-ket">Try out bulan ini sudah berlangsung dan kamu belum ikut.'+(b.berikut.length?' Siapkan diri untuk jadwal berikutnya.':'')+'</p>';
+  return '<section class="tk-bersama '+b.status+'"><div class="tb-tgl"><small>'+WIB(b.mulai,{weekday:'long'})+'</small><b>'+WIB(b.mulai,{day:'numeric'})+'</b><span>'+WIB(b.mulai,{month:'long'})+'</span></div><div class="tb-isi"><h3>Try Out Bersama '+WIB(b.mulai,{month:'long'})+'</h3>'+
+    '<p class="tb-kapan">'+(b.status==='NANTI'?(hari<1?'Hari ini':hari===1?'Besok':hari+' hari lagi'):b.status==='BUKA'?'Sedang berlangsung':'Sudah selesai')+' · '+jamBersama(b)+'</p>'+
+    (b.status==='LEWAT'?'':'<p>Matematika dan Bahasa Indonesia, masing-masing '+J.jumlah+' soal, '+J.durasi+' menit. Soalnya baru, belum ada di asesmen, latihan, atau try out biasa.</p>')+isi+
+    (b.berikut.length?'<p class="tb-lagi">Jadwal berikutnya: '+b.berikut.map(x=>WIB(x,{day:'numeric',month:'long'})).join(' · ')+'</p>':'')+'</div></section>';
+}
+
 /* ---------- Akun siswa ---------- */
 async function tkSiswa(){
   const d=await G('siswaBeranda');
@@ -2350,6 +2415,7 @@ async function tkSiswa(){
   const J=d.jenis,ms=Object.keys(TK_MAPEL),info=j=>J[j].jumlah+' soal · '+J[j].durasi+' menit';
   $('#tk-main').innerHTML='<div class="page-head"><div><h2>Halo, '+esc(d.nama.split(' ')[0])+'!</h2><p class="mut">'+(d.minggu.hari?'Kamu sudah belajar '+d.minggu.hari+' hari dalam 7 hari terakhir.':'Ayo mulai hari ini.')+'</p></div></div>'+
     (d.berjalan?'<div class="alert warn">'+ic('clock')+'<div><b>'+esc(d.berjalan.nama)+' '+TK_MAPEL[d.berjalan.mapel]+' belum selesai.</b><br><button class="btn gold sm" id="ts-lj" style="margin-top:8px">Lanjutkan mengerjakan</button></div></div>':'')+
+    kartuBersama(d)+
     (!d.aktif?'<div class="alert warn">'+ic('info')+'<div>Masa aktifmu sudah habis. Minta orang tua memperpanjang. Peta dan riwayatmu tetap aman.</div></div>':
     d.berjalan?'':'<h3 style="margin:4px 0 10px">Kerjakan sekarang</h3><div class="tka-grid" style="margin-bottom:22px">'+ms.map(m=>!d.asesmen[m]?kartu('A',m,'Asesmen Awal '+TK_MAPEL[m],info('A')+'. Untuk membuat peta kompetensimu.','Mulai asesmen',true):kartu('L',m,'Latihan '+TK_MAPEL[m],info('L')+' dari 2 topik terlemahmu. Sisa hari ini '+d.sisaLatihan+' kali.','Mulai latihan',true)).join('')+
       ms.filter(m=>d.asesmen[m]).map(m=>kartu('T',m,'Try Out '+TK_MAPEL[m],info('T')+'. Soal campuran seperti ujian.','Mulai try out')).join('')+'</div>')+
@@ -2374,7 +2440,8 @@ function tkHasil(r){
   $('#result-card').innerHTML='<span class="eyebrow" style="background:var(--b50);border-color:var(--b200);color:var(--b700)">'+esc(r.jenisNama)+' · '+esc(TK_MAPEL[r.mapel])+'</span><h2 style="margin:14px 0 4px;font-size:24px">Selesai, '+esc(r.nama.split(' ')[0])+'!</h2><p class="mut">Hasilnya sudah masuk ke akun orang tuamu.</p>'+
     '<div class="ring" style="--p:'+Math.max(0,Math.min(100,r.nilai))+'"><div><b>'+fmtNilai(r.nilai)+'</b><small>Nilai</small></div></div><div class="r-stats"><div class="g"><b>'+r.benar+'</b><small>Benar</small></div><div class="r"><b>'+r.salah+'</b><small>Salah</small></div><div class="n"><b>'+r.kosong+'</b><small>Kosong</small></div></div>'+
     '<div style="text-align:left;margin:16px 0">'+r.topik.map(t=>'<div class="tk-top"><div class="tk-tn"><b>'+esc(t.nama)+'</b><span class="tk-st '+t.status+'">'+TK_ST[t.status][1]+' '+TK_ST[t.status][0]+'</span></div><div class="tk-bar"><i class="'+t.status+'" style="width:'+t.persen+'%"></i></div><div class="tk-tb"><small class="mut">'+t.persen+'%</small>'+naik(t)+'</div></div>').join('')+'</div>'+
-    (r.jenis==='A'?'':'<button class="btn outline block" id="th-tj" style="margin-bottom:8px">Lihat soal & kunci</button>')+'<button class="btn primary block lg" id="th-ok">Ke halamanku</button>';
+    (r.jenis==='B'?'<p class="mut" style="margin-bottom:12px">Kunci jawaban dibuka besok, setelah semua siswa selesai.</p>':'')+
+    (r.jenis==='A'||r.jenis==='B'?'':'<button class="btn outline block" id="th-tj" style="margin-bottom:8px">Lihat soal & kunci</button>')+'<button class="btn primary block lg" id="th-ok">Ke halamanku</button>';
   $('#th-ok').onclick=()=>bukaTka('tka/siswa',true);if($('#th-tj'))$('#th-tj').onclick=()=>tkTinjau(()=>G('siswaTinjau',{attemptId:r.id}));
 }
 
@@ -2382,18 +2449,24 @@ function tkHasil(r){
 async function ownPTKA(){
   const d=await O('ownerPTKA'),tunggu=d.bayar.filter(x=>x.status==='Menunggu'),kurang=d.paket.filter(x=>x.terisi<x.jumlah),siapBuka=d.siap&&d.paket.length>0&&!kurang.length;
   const bdg=s=>s==='Menunggu'||s==='Belum aktif'?'<span class="badge done">'+s+'</span>':s==='Disetujui'||s==='Aktif'?'<span class="badge live" style="animation:none">'+s+'</span>':'<span class="badge bad">'+esc(s)+'</span>';
-  const st=d.setelan;
+  const st=d.setelan,isiB=[].concat(...d.bersama.filter(b=>!b.lewat).map(b=>b.paket)),kurangB=isiB.filter(x=>x.jumlah&&x.terisi<x.jumlah);
+  const stB=x=>!x.jumlah?'<span class="badge bad">Belum diunggah</span><br><small class="mut">'+esc(x.kode)+'</small>':x.terisi<x.jumlah?'<span class="badge done">Belum diisi ke kelas</span>':'<span class="badge live" style="animation:none">Siap</span>';
   $('#adm-content').innerHTML=head('Persiapan TKA','Paket individu untuk orang tua dan siswa.','<button class="btn outline" id="pk-link">'+ic('copy')+' Salin link pendaftaran</button>')+
     (!siapBuka?'<div class="panel"><div class="panel-h"><h3>Persiapan pertama</h3></div><p class="mut" style="margin-bottom:12px">'+(d.paket.length?'Membuat kelas khusus "Persiapan TKA" lalu mengisi '+d.paket.length+' paket soal. '+(d.siap?kurang.length+' paket belum terisi.':'')+' Prosesnya beberapa menit, jangan tutup halaman.':'Unggah dulu paket soal TKA SD di menu Bank Soal TKA.')+'</p>'+(d.paket.length?'<button class="btn primary" id="pk-siap">'+(d.siap?'Lanjutkan mengisi soal':'Siapkan kelas Persiapan TKA')+'</button><p id="pk-prog" class="mut" style="margin-top:10px"></p>':'')+'</div>':
       '<div class="alert '+(d.buka?'info':'warn')+'">'+ic('info')+'<div>'+(d.buka?'Pendaftaran <b>terbuka</b> dan tampil di halaman depan.':'Kelas sudah siap, tetapi pendaftaran <b>belum dibuka</b>. Pilih "Buka" pada pengaturan di bawah.')+'</div></div>')+
+    '<div class="panel"><div class="panel-h"><h3>Try Out Bersama</h3><span class="mut" style="font-size:13px">Pukul '+jamWIB(d.bersama[0].mulai)+'–'+jamWIB(d.bersama[0].selesai)+' WIB, sekali tiap mapel</span></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tanggal</th><th>Matematika</th><th>Bahasa Indonesia</th></tr></thead><tbody>'+
+      d.bersama.map(b=>'<tr><td><b>'+tglBersama(b.mulai)+'</b></td>'+(b.lewat?'<td colspan="2" class="mut">Sudah berlangsung</td>':b.paket.map(x=>'<td>'+stB(x)+'</td>').join(''))+'</tr>').join('')+'</tbody></table></div>'+
+      (isiB.some(x=>!x.jumlah)?'<p class="mut" style="margin-top:10px">Unggah paket yang belum ada di menu Bank Soal TKA, lalu kembali ke sini.</p>':'')+
+      (d.siap&&kurangB.length?'<button class="btn primary" id="pk-isib" style="margin-top:12px">Isi '+kurangB.length+' paket Try Out Bersama</button><p id="pk-progb" class="mut" style="margin-top:10px"></p>':'')+'</div>'+
     '<div class="stats">'+stat('inbox','o',tunggu.length,'Pembayaran menunggu')+stat('student','g',d.siswa.filter(x=>x.status==='Aktif').length,'Siswa aktif')+stat('users','',d.siswa.length,'Akun siswa')+'</div>'+
     '<div class="panel"><div class="panel-h"><h3>Pembayaran</h3><span class="mut" style="font-size:13px">Aktifkan setelah uang diterima</span></div>'+(d.bayar.length?'<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Waktu</th><th>Siswa</th><th>Orang tua</th><th>Jenis</th><th>Bukti</th><th>Status</th><th></th></tr></thead><tbody>'+d.bayar.map(x=>'<tr><td style="white-space:nowrap">'+esc(tglJam(x.waktu))+'</td><td><b>'+esc(x.siswa)+'</b><br><code>'+esc(x.username)+'</code></td><td>'+esc(x.ortu)+'<br><a href="https://wa.me/'+esc(x.wa)+'" target="_blank" rel="noopener">+'+esc(x.wa)+'</a>'+(x.catatan?'<br><small class="mut">'+esc(x.catatan)+'</small>':'')+'</td><td>'+esc(x.jenis)+'<br><small class="mut">'+rupiah(x.nominal)+'</small></td><td><button class="btn soft sm" data-pbk="'+esc(x.id)+'">Lihat bukti</button></td><td>'+bdg(x.status)+(x.ket?'<br><small class="mut">'+esc(x.ket)+'</small>':'')+'</td><td style="white-space:nowrap">'+(x.status==='Menunggu'?'<button class="btn primary sm" data-pok="'+esc(x.id)+'">Aktifkan</button> <button class="btn outline sm" data-pno="'+esc(x.id)+'">Tolak</button>':'')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="mut">Belum ada pembayaran.</p>')+'</div>'+
     '<div class="panel"><div class="panel-h"><h3>Siswa</h3></div>'+(d.siswa.length?'<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Siswa</th><th>Kelas</th><th>Orang tua</th><th>Status</th><th>Berlaku</th><th></th></tr></thead><tbody>'+d.siswa.map(x=>'<tr><td><b>'+esc(x.nama)+'</b><br><code>'+esc(x.username)+'</code></td><td>'+esc(x.kelas)+(x.sekolah?'<br><small class="mut">'+esc(x.sekolah)+'</small>':'')+'</td><td>'+esc(x.ortu.nama||'')+'<br><small class="mut">+'+esc(x.ortu.wa||'')+'</small></td><td>'+bdg(x.status)+'</td><td>'+(x.berlaku?tglID(x.berlaku):'—')+'</td><td><button class="btn outline sm" data-psw="'+esc(x.ortu.id||'')+'">Reset password orang tua</button></td></tr>').join('')+'</tbody></table></div>':'<p class="mut">Belum ada siswa.</p>')+'</div>'+
     '<div class="panel"><div class="panel-h"><h3>Pendaftaran & harga</h3></div><form id="pk-f"><div class="g2"><label class="f">Pendaftaran<select name="tka_buka"'+(siapBuka?'':' disabled')+'><option value="Tidak">Tutup</option><option value="Ya"'+(st.tka_buka==='Ya'?' selected':'')+'>Buka</option></select></label><label class="f">Harga perdana per 30 hari (Rp)<input name="tka_harga" type="number" min="1000" step="1000" required value="'+esc(st.tka_harga)+'"></label></div>'+
     '<div class="g2"><label class="f">Harga perdana berlaku sampai<input name="tka_harga_sampai" type="date" value="'+tglIn(st.sampai)+'"><span class="h">Kosongkan bila belum ditentukan.</span></label><label class="f">Harga sesudahnya (Rp)<input name="tka_harga_normal" type="number" min="0" step="1000" value="'+esc(st.tka_harga_normal)+'"><span class="h">Tampil bila tanggal diisi, dan otomatis dipakai setelah tanggal itu.</span></label></div><button class="btn primary" type="submit">Simpan</button></form></div>';
   $('#pk-link').onclick=()=>salin((S.own&&S.own.webUrl||location.origin)+'/#/tka','Link pendaftaran');
-  if($('#pk-siap'))$('#pk-siap').onclick=e=>withBtn(e.currentTarget,async()=>{const g=t=>{const q=$('#pk-prog');if(q)q.textContent=t};
-    try{g('Membuat kelas…');await O('ownerPTKASiap');for(let i=0;i<kurang.length;i++){g('Mengisi '+kurang[i].nama+' ('+(i+1)+' dari '+kurang.length+')…');await O('ownerPTKAIsi',{kode:kurang[i].kode})}toast('Kelas Persiapan TKA siap.','ok');ownPTKA()}catch(err){g('Berhenti: '+err.message+' Klik lagi untuk melanjutkan.')}});
+  const isiSoal=(tombol,prog,daftar,pesan)=>{const b=$(tombol);if(b)b.onclick=()=>withBtn(b,async()=>{const g=t=>{const q=$(prog);if(q)q.textContent=t};
+    try{g('Menyiapkan kelas…');await O('ownerPTKASiap');for(let i=0;i<daftar.length;i++){g('Mengisi '+daftar[i].nama+' ('+(i+1)+' dari '+daftar.length+'). Jangan tutup halaman.');await O('ownerPTKAIsi',{kode:daftar[i].kode})}toast(pesan,'ok');ownPTKA()}catch(err){g('Berhenti: '+err.message+' Klik lagi untuk melanjutkan.')}})};
+  isiSoal('#pk-siap','#pk-prog',kurang,'Kelas Persiapan TKA siap.');isiSoal('#pk-isib','#pk-progb',kurangB,'Soal Try Out Bersama siap.');
   $$('[data-pbk]').forEach(b=>b.onclick=async()=>{modal('<h3>Bukti pembayaran</h3><div id="pb-i" style="text-align:center;min-height:120px"><span class="spin"></span></div><div class="m-actions"><button class="btn primary" id="pb-x">Tutup</button></div>','wide');$('#pb-x').onclick=closeModal;try{const r=await O('ownerBukti',{id:b.dataset.pbk});if($('#pb-i'))$('#pb-i').innerHTML='<img src="'+r.dataUrl+'" alt="Bukti pembayaran" style="max-width:100%;max-height:62vh;border-radius:12px">'}catch(err){if($('#pb-i'))$('#pb-i').innerHTML=errBox(err.message)}});
   $$('[data-pok]').forEach(b=>b.onclick=async()=>{const x=d.bayar.find(y=>y.id===b.dataset.pok);if(!await confirmBox('Aktifkan '+x.siswa+'?','Masa aktif bertambah 30 hari. Pastikan '+rupiah(x.nominal)+' sudah diterima.','Aktifkan'))return;
     try{const r=await O('ownerPTKASetuju',{id:x.id});modal('<h3>Sudah aktif</h3><p>'+esc(r.nama)+' aktif sampai <b>'+tglID(r.berlaku)+'</b>.</p><div class="m-actions"><a class="btn gold" href="'+esc(r.waUrl)+'" target="_blank" rel="noopener">Kabari via WhatsApp</a><button class="btn primary" id="pa-ok">Selesai</button></div>');$('#pa-ok').onclick=closeModal;ownPTKA()}catch(err){toast(err.message,'bad')}});
