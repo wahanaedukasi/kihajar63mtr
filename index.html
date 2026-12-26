@@ -2220,8 +2220,11 @@ const OT={get(){return SS.get('lcc_ot')||LS.get('lcc_ot')},set(v,ingat){this.del
 const siswaTka=()=>S.peserta&&S.peserta.ptka&&S.peserta.token?S.peserta:null;
 function T(action,data){const o=OT.get();return api(action,Object.assign({token:o&&o.token},data||{})).catch(e=>{if(e.auth){OT.del();bukaTka('tka/ortu',true)}throw e})}
 function G(action,data){return api(action,Object.assign({token:S.peserta&&S.peserta.token},data||{}))}
+/** Persen diskon terhadap harga normal yang berlaku sesudah promo (0 = tidak ada promo). */
+const diskonTka=h=>h.hargaNanti>h.harga?Math.round((1-h.harga/h.hargaNanti)*100):0;
 function hargaTka(h){
-  return '<div class="tk-harga"><b>'+rupiah(h.harga)+'</b><span>/ '+h.hari+' hari per siswa</span>'+(h.perdana?'<span class="hemat">Harga perdana</span>':'')+'</div>'+
+  const ds=diskonTka(h);
+  return '<div class="tk-harga">'+(ds?'<s class="mut">'+rupiah(h.hargaNanti)+'</s>':'')+'<b>'+rupiah(h.harga)+'</b><span>/ '+h.hari+' hari per siswa</span>'+(ds?'<span class="hemat">Diskon '+ds+'%</span>':h.perdana?'<span class="hemat">Harga perdana</span>':'')+'</div>'+
     (h.hargaNanti?'<small class="mut">Berlaku sampai '+tglID(h.sampai)+'. Setelah itu '+rupiah(h.hargaNanti)+'.</small>':'');
 }
 function bukaTka(path,ganti){
@@ -2245,7 +2248,7 @@ function flayerTka(t){
   if(!t.harga)return '';
   const promo=t.hargaNanti>t.harga,sisa=promo?Math.floor((t.sampai-Date.now())/864e5):0,isi=['Asesmen awal Matematika & Bahasa Indonesia','Peta kompetensi 16 topik','Latihan dari topik terlemah, sampai 5 kali sehari','3 try out untuk tiap mapel','Akun orang tua berisi rapor dan saran belajar'];
   return '<section class="tk-flayer'+(promo?'':' biasa')+'" id="tk-flayer"><div class="fl-kiri">'+
-    '<span class="fl-pita">'+(promo?'Promo perdana':t.perdana?'Harga perdana':'Biaya paket')+'</span>'+
+    '<span class="fl-pita">'+(promo?'Promo diskon '+diskonTka(t)+'%':t.perdana?'Harga perdana':'Biaya paket')+'</span>'+
     (promo?'<p class="fl-lama"><s>'+rupiah(t.hargaNanti)+'</s><span>harga normal mulai '+tglPendek(t.sampai+36e5)+'</span></p>':'')+
     '<p class="fl-harga"><small>Rp</small><b>'+Number(t.harga).toLocaleString('id-ID').replace(/\.000$/,'')+'</b><span>ribu</span></p><p class="fl-per">untuk '+t.hari+' hari, per siswa</p>'+
     (promo?'<p class="fl-tgl">'+ic('clock')+'<span>Sampai <b>'+tglID(t.sampai)+'</b>'+(sisa<1?' · hari terakhir':' · '+sisa+' hari lagi')+'</span></p>':'')+
