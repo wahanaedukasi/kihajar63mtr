@@ -542,6 +542,13 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
 .tk-st.SIAP{background:var(--ok-l);color:#05603F}.tk-st.LATIH{background:var(--gold-l);color:#7A5300}.tk-st.PRIORITAS{background:var(--bad-l);color:#991B1B}
 .tk-naik{color:#05603F;font-weight:700}
 .tk-hm{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--b200);border-radius:14px;padding:12px 16px;margin-bottom:18px;break-inside:avoid}.tk-hm svg{flex:none;color:var(--b600)}.tk-hm b{font-size:18px;font-weight:800;color:var(--b900)}.tk-hm small{display:block;color:var(--mut);font-size:13.5px}
+.tg{background:var(--gold-l);border:1px solid #F3DDA0;border-radius:18px;padding:20px;margin-bottom:22px}
+.tg-jl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;margin:0 0 16px;padding:0;font-size:13.5px;line-height:1.35;color:#5E4A1C}.tg-jl li{border-top:6px solid #E5D3A0;padding-top:8px}.tg-jl b{display:block;color:var(--ink);font-size:14.5px}.tg-jl .on{border-color:var(--b600)}.tg-jl .on b{color:var(--b700)}.tg-jl .lalu{border-color:#9FB0CF}.tg-jl em{display:block;font-style:normal;font-weight:700;color:var(--b700)}
+.tg-kt{background:#fff;border-radius:14px;padding:20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center}.tg-kt.satu{grid-template-columns:minmax(0,1fr)}.tg-kt h3{font-size:22px;line-height:1.25;margin:8px 0 4px}.tg-kt .btn{margin-top:14px;min-height:48px;white-space:normal}
+.tg-lk{list-style:none;margin:0;padding:0;display:grid;gap:7px;counter-reset:c}.tg-lk li{counter-increment:c;background:var(--b50);border-radius:10px;padding:9px 13px;font-weight:700;font-size:14.5px}.tg-lk li::before{content:counter(c) ". ";color:var(--b600)}
+.tg-mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;list-style:none;margin:16px 0 0;padding:0;text-align:center;font-size:12.5px;line-height:1.3}.tg-mg li{background:#fff;border:1px solid #EADBB2;border-radius:10px;padding:7px 2px;color:#5E4A1C}.tg-mg b{display:block;font-size:14px;color:var(--ink)}.tg-mg .SELESAI{background:var(--ok-l);border-color:#A7E3C9;color:#05603F}.tg-mg .KINI{background:var(--b600);border-color:var(--b600);color:#fff}.tg-mg .KINI b{color:#fff}
+.tg-ct{font-size:14px;color:#5E4A1C;margin:12px 0 0}
+@media(max-width:640px){.tg{padding:14px}.tg-kt{grid-template-columns:minmax(0,1fr);padding:16px}.tg-kt .btn{width:100%}.tg-jl{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}.tg-mg{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .tk-maju{font-size:13.5px;margin-bottom:2px}
 .tk-gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}.tk-gr figure{margin:0;max-width:390px;break-inside:avoid}.tk-gr figcaption{font-weight:700;font-size:14.5px;margin-bottom:6px}.tk-gr svg{display:block;width:100%;height:auto;overflow:visible}.tk-gr text{font-family:inherit;font-size:11.5px;fill:var(--mut)}.tk-gr text.n{font-size:13px;font-weight:800;fill:var(--ink)}.tk-gr .t:hover circle.d{r:6.5px}
 .tk-saran{list-style:none;padding:0;margin:0;display:grid;gap:12px}
@@ -2627,17 +2634,45 @@ function kartuBersama(d){
     (b.berikut.length?'<p class="tb-lagi">Jadwal berikutnya: '+b.berikut.map(x=>WIB(x,{day:'numeric',month:'long'})).join(' · ')+'</p>':'')+'</div></section>';
 }
 
+/* ---------- Tugas hari ini (Persiapan TKA) ---------- */
+const TG_TAHAP=[['Kuatkan topik','satu materi sehari',0,36],['Latihan format','latihan dan materi',35,15],['Try out dan jaga','ujian seperti asli',14,8],['Minggu ringan','ulang yang penting',7,1]];
+function tugasHTML(d){
+  const t=d.tugas;if(!t)return '';
+  const tgl=(h,o)=>new Date(h+'T00:00:00Z').toLocaleDateString('id-ID',Object.assign({timeZone:'UTC',day:'numeric',month:'short'},o)),mundur=n=>new Date(Date.parse(t.tgl)-n*864e5).toISOString().slice(0,10),g=t.kini,J=d.jenis;
+  const berakhir=t.habis&&t.habis<t.tgl&&t.habis>=t.hari;
+  const jalur='<ol class="tg-jl">'+TG_TAHAP.map((x,i)=>{const n=i+1,dr=x[2]?mundur(x[2]):'',sp=mundur(x[3]),disini=berakhir&&t.habis<=sp&&(!dr||t.habis>=dr);
+    return '<li class="'+(n===t.tahap?'on':!t.tahap||n<t.tahap?'lalu':'')+'"'+(n===t.tahap?' aria-current="step"':'')+'><b>'+x[0]+'</b>'+(dr?tgl(dr)+' – ':'sampai ')+tgl(sp)+(n===t.tahap?'<em>Sekarang</em>':'')+(disini?'<em>Akunmu aktif sampai '+tgl(t.habis)+'</em>':'')+'</li>'}).join('')+'</ol>';
+  let isi='';
+  const kotak=(label,judul,ket,tombol,langkah)=>'<div class="tg-kt'+(langkah?'':' satu')+'"><div>'+label+'<h3>'+esc(judul)+'</h3>'+ket.map(k=>'<p'+(k[1]?' class="mut" style="font-size:14px;margin-top:4px"':'')+'>'+k[0]+'</p>').join('')+tombol+'</div>'+(langkah?'<ol class="tg-lk">'+langkah.map(x=>'<li>'+x+'</li>').join('')+'</ol>':'')+'</div>';
+  if(!t.tahap)isi=kotak('','Hari ini tidak ada tugas',[['Kamu sudah berlatih. Baca soal dengan tenang, kerjakan yang mudah dulu, dan percaya diri.']],'');
+  else if(!d.aktif)isi=kotak('','Rencana belajarmu tetap tersimpan',[['Tugas harian bisa dilanjutkan setelah masa aktif diperpanjang orang tua atau gurumu.']],'');
+  else if(g&&g.selesai){const m=g.m&&d.asesmen[g.m]?g.m:Object.keys(TK_MAPEL).find(x=>d.asesmen[x]);
+    isi=kotak('<span class="tk-st SIAP">✓ Selesai</span>','Tugas hari ini selesai!',[[t.sisa===1?'Istirahat yang cukup. Besok TKA.':'Tugas berikutnya muncul besok.']].concat(m&&d.sisaLatihan&&!d.berjalan?[['Masih semangat? Boleh lanjut, boleh juga istirahat.',1]]:[]),m&&d.sisaLatihan&&!d.berjalan?'<button class="btn outline" data-mulai="L" data-m="'+m+'">Lanjut latihan 10 soal '+TK_MAPEL[m]+'</button>':'')}
+  else if(g){
+    const tunggu=d.berjalan?'<p class="mut" style="margin-top:10px">Selesaikan dulu soal yang sedang berjalan di atas.</p>':'';
+    if(g.j==='M'){const p=d.peta.find(x=>x.id===g.topik),lj=g.status==='JALAN',ul=g.nilai!=null;
+      isi=kotak('<span class="tk-st '+p.status+'">'+TK_ST[p.status][1]+' '+TK_ST[p.status][0]+'</span> <span class="mut" style="font-size:13.5px">'+TK_MAPEL[g.m]+' · '+esc(p.nama)+'</span>',g.judul,[[esc(ul?'Nilaimu waktu itu '+g.nilai+'. Kita ulangi dengan 5 soal yang berbeda supaya makin kuat.':g.tujuan)],[ul?'Sekitar 15 menit.':'Sekitar 20 menit.',1]],tunggu||'<button class="btn primary" data-materi="'+esc(g.id)+'"'+(ul?' data-ulang="1"':'')+'>'+(lj?'Lanjutkan belajar':ul?'Ulangi sekarang':'Mulai belajar')+'</button>',ul?['Ingat lagi materinya','Kerjakan 5 soal','Baca rangkuman']:['Pahami','Contoh','Latihan 5 soal','Rangkum'])}
+    else if(g.j==='B')isi=kotak('<span class="tk-st LATIH">Try Out Bersama</span>','Ikuti Try Out Bersama hari ini',[['Kerjakan Matematika dan Bahasa Indonesia.'],[d.bersama&&d.bersama.status==='BUKA'?'Tombol mulainya ada di kartu Try Out Bersama di atas.':'Tombol mulainya muncul di kartu Try Out Bersama '+(d.bersama?jamBersama(d.bersama):'')+'.',1]],tunggu);
+    else{const x=J[g.j],mp=TK_MAPEL[g.m],ket={A:'Hasilnya dipakai untuk membuat peta kompetensimu, supaya tugas berikutnya sesuai kebutuhanmu.',L:'Soalnya diambil dari topik '+mp+' yang paling perlu kamu latih.',T:'Soal campuran seperti ujian. Cari tempat yang tenang sebelum mulai.'}[g.j];
+      isi=kotak('<span class="tk-st">'+mp+'</span>',(g.j==='L'?'Latihan 10 soal':x.nama)+' '+mp,[[ket],[x.jumlah+' soal, '+x.durasi+' menit.',1]],tunggu||'<button class="btn primary" data-mulai="'+g.j+'" data-m="'+g.m+'">'+{A:'Mulai asesmen',L:'Mulai latihan',T:'Mulai try out'}[g.j]+'</button>')}
+  }
+  const lewat=t.minggu.filter(x=>x.s==='LEWAT').length,kt={SELESAI:'✓ Selesai',LEWAT:'Terlewat',KINI:'Hari ini','':'–'};
+  return '<section class="tg" aria-labelledby="tg-j"><h2 id="tg-j" style="font-size:20px;margin-bottom:14px">Tugas hari ini</h2>'+jalur+isi+
+    (t.tahap?'<ul class="tg-mg" aria-label="Tujuh hari terakhir">'+t.minggu.map(x=>'<li class="'+x.s+'"><b>'+tgl(x.h,{day:undefined,month:undefined,weekday:'short'})+'</b>'+kt[x.s]+'</li>').join('')+'</ul>':'')+
+    (lewat&&t.tahap&&d.aktif?'<p class="tg-ct">Ada '+lewat+' hari terlewat. Tugasnya digeser, bebannya tetap satu tugas sehari.</p>':'')+'</section>';
+}
+
 /* ---------- Akun siswa ---------- */
 async function tkSiswa(){
   const d=await G('siswaBeranda');
   tkWho(d.nama,d.aktif?'Aktif sampai '+tglID(d.berlaku):'Masa aktif habis',()=>logoutPeserta());
   const kartu=(j,m,judul,ket,tombol,utama)=>'<div class="tka-card"><b style="font-size:16px">'+esc(judul)+'</b><span class="mut" style="font-size:13.5px">'+esc(ket)+'</span><div style="margin-top:auto;padding-top:8px"><button class="btn '+(utama?'primary':'outline')+'" data-mulai="'+j+'" data-m="'+m+'">'+esc(tombol)+'</button></div></div>';
-  const J=d.jenis,ms=Object.keys(TK_MAPEL),info=j=>J[j].jumlah+' soal · '+J[j].durasi+' menit';
+  const adaTugas=!!(d.tugas&&d.tugas.kini),bukaB=!!(d.bersama&&d.bersama.status==='BUKA'),J=d.jenis,ms=Object.keys(TK_MAPEL),info=j=>J[j].jumlah+' soal · '+J[j].durasi+' menit';
   $('#tk-main').innerHTML='<div class="page-head"><div><h2>Halo, '+esc(d.nama.split(' ')[0])+'!</h2><p class="mut">'+(d.minggu.hari?'Kamu sudah belajar '+d.minggu.hari+' hari dalam 7 hari terakhir.':'Ayo mulai hari ini.')+'</p></div></div>'+hitungMundur(d.tka)+
     (d.berjalan?'<div class="alert warn">'+ic('clock')+'<div><b>'+esc(d.berjalan.nama)+' '+TK_MAPEL[d.berjalan.mapel]+' belum selesai.</b><br><button class="btn gold sm" id="ts-lj" style="margin-top:8px">Lanjutkan mengerjakan</button></div></div>':'')+
-    kartuBersama(d)+
+    (bukaB?kartuBersama(d)+tugasHTML(d):tugasHTML(d)+kartuBersama(d))+
     (!d.aktif?'<div class="alert warn">'+ic('info')+'<div>Masa aktifmu sudah habis. Minta orang tua atau gurumu memperpanjang. Peta dan riwayatmu tetap aman.</div></div>':
-    d.berjalan?'':'<h3 style="margin:4px 0 10px">Kerjakan sekarang</h3><div class="tka-grid" style="margin-bottom:22px">'+ms.map(m=>!d.asesmen[m]?kartu('A',m,'Asesmen Awal '+TK_MAPEL[m],info('A')+'. Untuk membuat peta kompetensimu.','Mulai asesmen',true):kartu('L',m,'Latihan '+TK_MAPEL[m],info('L')+' dari 2 topik terlemahmu. Sisa hari ini '+d.sisaLatihan+' kali.','Mulai latihan',true)).join('')+
+    d.berjalan?'':'<h3 style="margin:4px 0 10px">'+(adaTugas?'Pilihan lain':'Kerjakan sekarang')+'</h3><div class="tka-grid" style="margin-bottom:22px">'+ms.map(m=>!d.asesmen[m]?kartu('A',m,'Asesmen Awal '+TK_MAPEL[m],info('A')+'. Untuk membuat peta kompetensimu.','Mulai asesmen',!adaTugas):kartu('L',m,'Latihan '+TK_MAPEL[m],info('L')+' dari 2 topik terlemahmu. Sisa hari ini '+d.sisaLatihan+' kali.','Mulai latihan',!adaTugas)).join('')+
       ms.filter(m=>d.asesmen[m]).map(m=>kartu('T',m,'Try Out '+TK_MAPEL[m],info('T')+'. Soal campuran seperti ujian.','Mulai try out')).join('')+'</div>')+
     materiHTML(d)+'<h3 style="margin:4px 0 10px">Peta kompetensiku</h3>'+petaHTML(d,d.aktif&&!d.berjalan)+'<div class="panel"><div class="panel-h"><h3>Riwayat</h3></div>'+riwayatHTML(d)+'</div>';
   hydrateIcons($('#tk-main'));
@@ -2645,7 +2680,7 @@ async function tkSiswa(){
   $$('[data-mulai]').forEach(b=>b.onclick=()=>mulai(b,{jenis:b.dataset.mulai,mapel:b.dataset.m},J[b.dataset.mulai].nama+' '+TK_MAPEL[b.dataset.m],b.dataset.mulai));
   $$('[data-latih]').forEach(b=>b.onclick=()=>mulai(b,{jenis:'L',mapel:b.dataset.m,topik:b.dataset.latih},'latihan '+d.peta.find(p=>p.id===b.dataset.latih).nama,'L'));
   $$('[data-tinjau]').forEach(b=>b.onclick=()=>tkTinjau(()=>G('siswaTinjau',{attemptId:b.dataset.tinjau})));
-  $$('[data-materi]').forEach(b=>b.onclick=()=>bukaTka('tka/materi/'+b.dataset.materi));
+  $$('[data-materi]').forEach(b=>b.onclick=()=>{S.mtUlang=b.dataset.ulang?b.dataset.materi:'';bukaTka('tka/materi/'+b.dataset.materi)});
   if($('#ts-lj'))$('#ts-lj').onclick=e=>withBtn(e.currentTarget,()=>tkMulai({lanjut:true}).catch(handlePErr));
 }
 
@@ -2800,6 +2835,7 @@ function mtPutar(el,x,o){
 }
 /** Halaman materi siswa. Kemajuan disimpan di server; salinannya di perangkat dipakai bila halaman tertutup sebelum sempat terkirim. */
 async function tkMateri(id,ulang){
+  if(S.mtUlang===id)ulang=true;S.mtUlang='';   // dari kartu tugas "Ulangi sekarang"
   const p=S.peserta,x=await G('siswaMateri',{id:id,ulang:!!ulang}),kl='lcc_mt_'+p.id+'_'+x.id,lk=LS.get(kl),el=$('#tk-main'),token=p.token;
   if(!$('#v-tka').classList.contains('on'))return;
   tkWho(p.nama||'','Materi '+x.topikNama,()=>logoutPeserta());
