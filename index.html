@@ -545,6 +545,29 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
 .tk-maju{font-size:13.5px;margin-bottom:2px}
 .tk-gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}.tk-gr figure{margin:0;max-width:390px;break-inside:avoid}.tk-gr figcaption{font-weight:700;font-size:14.5px;margin-bottom:6px}.tk-gr svg{display:block;width:100%;height:auto;overflow:visible}.tk-gr text{font-family:inherit;font-size:11.5px;fill:var(--mut)}.tk-gr text.n{font-size:13px;font-weight:800;fill:var(--ink)}.tk-gr .t:hover circle.d{r:6.5px}
 .tk-saran{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+/* Materi ringkas */
+.mt-dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;align-items:start;margin:10px 0 24px}
+.mt-tp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 16px}.mt-tp summary{display:flex;align-items:center;gap:10px;min-height:54px;cursor:pointer;font-weight:700;list-style:none}.mt-tp summary::-webkit-details-marker{display:none}.mt-tp summary>span:first-child{flex:1;min-width:0}.mt-tp summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--b600);border-bottom:2px solid var(--b600);transform:rotate(-45deg);flex:none}.mt-tp[open] summary::before{transform:rotate(45deg)}
+.mt-br{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;font-weight:600;background:none;border:0;border-top:1px solid var(--line);min-height:52px;padding:10px 2px;cursor:pointer}.mt-br:hover:not(:disabled){color:var(--b600)}.mt-br:disabled{cursor:default}.mt-br small{flex:none;color:var(--mut);font-weight:600}.mt-br.SELESAI small{color:#05603F;font-weight:700}.mt-br.JALAN small{color:#7A5300;font-weight:700}
+.mt-h{background:var(--b800);color:#fff;border-radius:18px;padding:18px 22px 20px;margin-bottom:22px}.mt-h h1{font-size:25px;line-height:1.2;margin:10px 0 0;outline:0}
+.mt-tl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0 0;padding:0;list-style:none;font-size:13.5px;font-weight:700;color:#B9C8EC}.mt-tl li{border-top:5px solid rgba(255,255,255,.22);padding-top:7px}.mt-tl .on{border-color:var(--gold);color:#fff}
+.mt{max-width:720px;margin:0 auto}.mt-isi{display:grid;gap:20px;font-size:17px;line-height:1.6}.mt-isi>*{min-width:0}.mt-isi p:not(.mut,.rd){color:inherit}.mt-isi h2{font-size:23px;color:var(--b900)}.mt-isi h3{font-size:18.5px;line-height:1.45;color:var(--b900);white-space:pre-line}.mt-isi .stim{margin:0}.mt-isi .katex{font-size:1.18em}.mt-isi .opts{margin:0}.mt-isi .opt:disabled{cursor:default}.mt-isi .opt:disabled:hover{background:#fff;border-color:var(--line)}
+.mt-isi .opt.ok,.mt-isi .opt.ok:hover{border-color:var(--ok);background:var(--ok-l)}.mt-isi .opt.no,.mt-isi .opt.no:hover{border-color:var(--bad);background:var(--bad-l)}.mt-isi .opt small{display:block;font-size:13.5px;font-weight:700;margin-top:2px}
+.mt-kc{background:var(--gold);color:var(--b950);border-radius:16px;padding:18px 20px;font-size:20px;font-weight:700;line-height:1.4}
+.mt-ur{list-style:none;padding:0;margin:0;display:grid;gap:13px;counter-reset:c}.mt-ur li{counter-increment:c;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px}.mt-ur li::before{content:counter(c);width:32px;height:32px;border-radius:50%;background:var(--b800);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.mt-bc{background:#F8FAFF;border:1px solid var(--line);border-radius:14px;padding:16px 18px;line-height:1.75}.mt-bc mark{background:#FFE08A;border-radius:5px;padding:2px 3px;color:inherit}.mt-bc p+p{margin-top:10px}.mt-bc .rd{color:#56657F}.mt-bc h4{color:var(--b700);font-size:15.5px;margin-bottom:8px}
+.mt-fb{border-radius:14px;padding:14px 18px;background:var(--gold-l);color:#4A3300}.mt-fb.y{background:var(--ok-l);color:#064E34}.mt-fb b:first-child{display:block}
+.mt-nv{display:flex;gap:10px;flex-wrap:wrap}.mt-nv .btn{min-height:48px}.mt-nv .primary,.mt-nv .gold{flex:1;min-width:190px;white-space:normal}
+.mt-gb{width:100%;height:auto;display:block}.mt-gb text{font-family:inherit}
+.mt-sl{background:var(--b50);border-radius:16px;padding:18px;display:grid;gap:14px}.mt-sl label b{font-size:26px;color:var(--b600)}.mt-sl input{width:100%;height:44px;margin:0;accent-color:var(--b600)}.mt-pt{display:grid;grid-template-columns:30px minmax(0,1fr) 82px;gap:10px;align-items:center;font-weight:700}.mt-pt+.mt-pt{margin-top:12px}.mt-ps{position:relative;height:50px;background:#fff;border:2px solid var(--b900);border-radius:8px;overflow:hidden}.mt-ps i{position:absolute;top:0;bottom:0}.mt-ps s{position:absolute;top:0;bottom:0;border-left:2px dashed var(--b900)}.mt-pt em{font-style:normal;font-size:14px;line-height:1.25;color:#991B1B}.mt-pt em.y{color:#05603F}
+.mt-pr{display:grid;gap:10px}.mt-pr button{text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:13px 16px;cursor:pointer;font-weight:600}.mt-pr span{display:block;margin-top:6px;font-size:15px}.mt-pr .utama{background:#FFE9B0;border-color:var(--gold)}.mt-pr .jelas{background:var(--b100);border-color:var(--b200)}
+.mt-ba{display:flex;gap:4px;font-size:13px;font-weight:700;text-align:center;line-height:1.3}.mt-ba div{border-radius:10px;padding:9px 2px;min-width:0;overflow-wrap:anywhere;color:var(--b950)}.mt-ba b{display:block;font-size:20px}
+.mt-tb{width:100%;border-collapse:collapse}.mt-tb th{background:var(--b800);color:#fff;text-align:left}.mt-tb th,.mt-tb td{padding:10px 14px;border-bottom:1px solid var(--line)}
+.mt-isi .kat tr.ok td{background:var(--ok-l)}.mt-isi .kat tr.no td{background:var(--bad-l)}.mt-isi .kat td small{display:block;font-weight:700;font-size:13.5px}.mt-isi .kat button.kb{width:44px;height:44px}
+.mt-nl{text-align:center}.mt-nl b{display:block;font-size:76px;font-weight:800;line-height:1.05;color:var(--b600)}.mt-hs{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:15.5px}.mt-hs li{display:flex;gap:10px;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}.mt-hs b{color:#7A5300}.mt-hs .y b{color:#05603F}
+.mt-sv{font-size:13.5px;color:var(--mut);min-height:20px;text-align:center}.mt-sv.err{color:#A31515;font-weight:600}
+.mt-tolak{margin:0;padding-left:18px;display:grid;gap:8px}.mt-tolak ul{padding-left:18px;margin:2px 0 0}
+@media(max-width:560px){.mt-h{padding:16px 16px 18px}.mt-h h1{font-size:22px}.mt-tl{font-size:12.5px}.mt-isi{font-size:16.5px}.mt-pt{grid-template-columns:26px minmax(0,1fr) 66px;gap:8px}.mt-nv .btn{width:100%}}
 .tk-tj{border-top:1px solid var(--line);padding:16px 0}.tk-tj ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.tk-tj li{border:1px solid var(--line);border-radius:10px;padding:8px 12px}.tk-tj li.ok{background:var(--ok-l);border-color:#9ADFC1}.tk-tj li.no{background:var(--bad-l);border-color:#F8B4B4}
 .tk-intip{display:inline-flex;align-items:center;gap:8px;background:none;border:0;border-bottom:1.5px dashed var(--gold);color:#FFD978;font:inherit;font-weight:700;padding:4px 0;cursor:pointer;text-align:left}.tk-intip:hover{color:#fff}
 .tk-flayer{display:grid;grid-template-columns:1.05fr 1fr;border-radius:22px;margin:26px 0 20px;background:#fff;box-shadow:0 24px 48px -24px rgba(13,42,102,.45);position:relative}
@@ -725,6 +748,7 @@ fieldset.tk-fs{border:0;padding:0;margin:0;min-width:0}
       <a data-p="akun" data-roles="ADMIN"><span data-ic="users"></span>Akun Pengguna</a>
       <a data-p="ownDaftar" data-roles="PEMILIK"><span data-ic="inbox"></span>Pendaftar</a>
       <a data-p="ownPTKA" data-roles="PEMILIK"><span data-ic="student"></span>Persiapan TKA</a>
+      <a data-p="ownMateri" data-roles="PEMILIK"><span data-ic="file"></span>Materi TKA</a>
       <a data-p="ownSekolah" data-roles="PEMILIK"><span data-ic="layers"></span>Sekolah</a>
       <a data-p="set"><span data-ic="gear"></span>Pengaturan</a>
     </nav>
@@ -942,7 +966,7 @@ function show(id){$$('.view').forEach(v=>v.classList.toggle('on',v.id===id));win
 
 /* ---------------- Rute: setiap menu punya alamat sendiri (#/panel/bank-soal, dst.) ----------------
    Refresh / buka ulang alamat → kembali ke halaman yang sama. Tombol Back/Forward browser ikut berfungsi. */
-const RUTE_PANEL={dash:'dashboard',sesi:'sesi',bank:'bank-soal',tka:'soal-tka',ownTKA:'bank-tka',tp:'tujuan-pembelajaran',siswa:'data-siswa',hasil:'hasil',papan:'papan-skor',akun:'akun',set:'pengaturan',ownDaftar:'pendaftar',ownPTKA:'persiapan-tka',ownSekolah:'sekolah'};
+const RUTE_PANEL={dash:'dashboard',sesi:'sesi',bank:'bank-soal',tka:'soal-tka',ownTKA:'bank-tka',tp:'tujuan-pembelajaran',siswa:'data-siswa',hasil:'hasil',papan:'papan-skor',akun:'akun',set:'pengaturan',ownDaftar:'pendaftar',ownPTKA:'persiapan-tka',ownMateri:'materi-tka',ownSekolah:'sekolah'};
 const PANEL_DARI={};Object.keys(RUTE_PANEL).forEach(k=>PANEL_DARI[RUTE_PANEL[k]]=k);
 const DI_GAS=typeof google!=='undefined'&&!!(google.script&&google.script.history);
 const normRute=h=>String(h||'').replace(/^#/,'').replace(/^\/+/,'').replace(/\/+$/,'');
@@ -1465,7 +1489,7 @@ function adminGo(page,mode){   // mode: undefined = catat di riwayat, 'ganti' = 
   if(mode!=='diam')setRute('panel/'+RUTE_PANEL[page],mode==='ganti');
   const c=$('#adm-content');
   c.innerHTML='<div class="stats"><div class="skel" style="height:84px"></div><div class="skel" style="height:84px"></div><div class="skel" style="height:84px"></div></div><div class="skel" style="height:260px"></div>';
-  ({dash:admDash,sesi:admSesi,bank:admBank,tka:admTKA,ownTKA:ownTKA,tp:admTP,siswa:admSiswa,hasil:admHasil,papan:admPapan,akun:admAkun,set:isRole('PEMILIK')?ownSet:admSet,ownDaftar:ownDaftar,ownPTKA:ownPTKA,ownSekolah:ownSekolah})[page]().then(()=>hydrateIcons(c)).catch(e=>{if(e.auth)return adminLogout(e.message);c.innerHTML=errBox(e.message)});
+  ({dash:admDash,sesi:admSesi,bank:admBank,tka:admTKA,ownTKA:ownTKA,tp:admTP,siswa:admSiswa,hasil:admHasil,papan:admPapan,akun:admAkun,set:isRole('PEMILIK')?ownSet:admSet,ownDaftar:ownDaftar,ownPTKA:ownPTKA,ownMateri:ownMateri,ownSekolah:ownSekolah})[page]().then(()=>hydrateIcons(c)).catch(e=>{if(e.auth)return adminLogout(e.message);c.innerHTML=errBox(e.message)});
 }
 function head(title,sub,right){return '<div class="page-head"><div><h2>'+esc(title)+'</h2><p class="mut">'+esc(sub)+'</p></div><div style="display:flex;gap:8px;flex-wrap:wrap">'+(right||'')+'</div></div>'}
 function stat(icon,cls,val,label){return '<div class="stat"><div class="ic '+cls+'">'+ic(icon)+'</div><div><b>'+val+'</b><small>'+esc(label)+'</small></div></div>'}
@@ -2232,12 +2256,14 @@ function hargaTka(h){
     (h.hargaNanti?'<small class="mut">Berlaku sampai '+tglID(h.sampai)+'. Setelah itu '+rupiah(h.hargaNanti)+'.</small>':'');
 }
 function bukaTka(path,ganti){
-  path=/^tka\/(ortu|siswa|daftar)$/.test(path)?path:'tka';
+  path=/^tka\/(ortu|siswa|daftar|materi\/[\w-]{1,20})$/.test(path)?path:'tka';
+  if(path.indexOf('tka/materi/')===0&&!siswaTka()){path='tka/siswa';ganti=true}
   show('v-tka');setRute(path,ganti);
   const m=$('#tk-main'),salah=e=>{if(!e.auth)m.innerHTML=errBox(e.message)+'<button class="btn outline" id="tk-ul">'+ic('refresh')+' Muat ulang</button>';const u=$('#tk-ul');if(u)u.onclick=()=>bukaTka(path,true)};
   $('#tk-who').innerHTML='';
   if(path==='tka/ortu'){if(!OT.get())return tkMasukOrtu();tkMuat();return tkOrtu().catch(salah)}
   if(path==='tka/siswa'){if(!siswaTka())return tkMasukSiswa();tkMuat();return tkSiswa().catch(e=>{if(e.auth)return logoutPeserta(e.message);salah(e)})}
+  if(path.indexOf('tka/materi/')===0){tkMuat();return tkMateri(path.slice(11)).catch(e=>{if(e.auth)return logoutPeserta(e.message);toast(e.message,'warn');bukaTka('tka/siswa',true)})}
   if(path==='tka/daftar')return tkInfo().then(tkDaftar).catch(salah);
   tkInfo().then(tkDepan).catch(salah);
 }
@@ -2611,14 +2637,142 @@ async function tkSiswa(){
     (!d.aktif?'<div class="alert warn">'+ic('info')+'<div>Masa aktifmu sudah habis. Minta orang tua atau gurumu memperpanjang. Peta dan riwayatmu tetap aman.</div></div>':
     d.berjalan?'':'<h3 style="margin:4px 0 10px">Kerjakan sekarang</h3><div class="tka-grid" style="margin-bottom:22px">'+ms.map(m=>!d.asesmen[m]?kartu('A',m,'Asesmen Awal '+TK_MAPEL[m],info('A')+'. Untuk membuat peta kompetensimu.','Mulai asesmen',true):kartu('L',m,'Latihan '+TK_MAPEL[m],info('L')+' dari 2 topik terlemahmu. Sisa hari ini '+d.sisaLatihan+' kali.','Mulai latihan',true)).join('')+
       ms.filter(m=>d.asesmen[m]).map(m=>kartu('T',m,'Try Out '+TK_MAPEL[m],info('T')+'. Soal campuran seperti ujian.','Mulai try out')).join('')+'</div>')+
-    '<h3 style="margin:4px 0 10px">Peta kompetensiku</h3>'+petaHTML(d,d.aktif&&!d.berjalan)+'<div class="panel"><div class="panel-h"><h3>Riwayat</h3></div>'+riwayatHTML(d)+'</div>';
+    materiHTML(d)+'<h3 style="margin:4px 0 10px">Peta kompetensiku</h3>'+petaHTML(d,d.aktif&&!d.berjalan)+'<div class="panel"><div class="panel-h"><h3>Riwayat</h3></div>'+riwayatHTML(d)+'</div>';
   hydrateIcons($('#tk-main'));
   const mulai=async(b,o,nm,j)=>{if(!await confirmBox('Mulai '+nm+'?',J[j].jumlah+' soal, '+J[j].durasi+' menit. Waktu berjalan terus sampai selesai.','Mulai'))return;withBtn(b,()=>tkMulai(o).catch(handlePErr))};
   $$('[data-mulai]').forEach(b=>b.onclick=()=>mulai(b,{jenis:b.dataset.mulai,mapel:b.dataset.m},J[b.dataset.mulai].nama+' '+TK_MAPEL[b.dataset.m],b.dataset.mulai));
   $$('[data-latih]').forEach(b=>b.onclick=()=>mulai(b,{jenis:'L',mapel:b.dataset.m,topik:b.dataset.latih},'latihan '+d.peta.find(p=>p.id===b.dataset.latih).nama,'L'));
   $$('[data-tinjau]').forEach(b=>b.onclick=()=>tkTinjau(()=>G('siswaTinjau',{attemptId:b.dataset.tinjau})));
+  $$('[data-materi]').forEach(b=>b.onclick=()=>bukaTka('tka/materi/'+b.dataset.materi));
   if($('#ts-lj'))$('#ts-lj').onclick=e=>withBtn(e.currentTarget,()=>tkMulai({lanjut:true}).catch(handlePErr));
 }
+
+/* ---------- Materi ringkas (Pahami, Contoh, Latihan, Rangkum) ---------- */
+const MT_LANGKAH=['Pahami','Contoh','Latihan','Rangkum'];
+/** Daftar "Semua materi" per topik. Topik tanpa materi tidak ditampilkan. */
+function materiHTML(d){
+  const l=d.materi||[];if(!l.length)return '';
+  const kunci=!d.aktif||!!d.berjalan,tp=d.peta.filter(t=>l.some(x=>x.topik===t.id)),ket=x=>x.status==='SELESAI'?'✓ Selesai, nilai '+x.nilai:x.status==='JALAN'?'Lanjutkan':'Belum dibuka';
+  return '<h3 style="margin:4px 0 4px">Semua materi</h3><p class="mut">'+(!d.aktif?'Materi terkunci karena masa aktif habis. Kemajuanmu tetap tersimpan.':d.berjalan?'Materi bisa dibuka lagi setelah soal yang sedang kamu kerjakan selesai.':'Sekitar 20 menit tiap materi. Nilainya tidak mengubah peta kompetensi.')+'</p><div class="mt-dg">'+
+    tp.map(t=>{const m=l.filter(x=>x.topik===t.id),n=m.filter(x=>x.status==='SELESAI').length;
+      return '<details class="mt-tp"'+(tp.length<=4||t.status==='PRIORITAS'||m.some(x=>x.status==='JALAN')?' open':'')+'><summary><span>'+esc(t.nama)+' <small class="mut">'+n+'/'+m.length+'</small></span><span class="tk-st '+t.status+'">'+TK_ST[t.status][1]+' '+TK_ST[t.status][0]+'</span></summary>'+
+        m.map(x=>'<button class="mt-br '+x.status+'" data-materi="'+esc(x.id)+'"'+(kunci?' disabled':'')+'><span>'+esc(x.judul)+'</span><small>'+ket(x)+'</small></button>').join('')+'</details>'}).join('')+'</div>';
+}
+/** Teks materi: rumus $...$, semua di-escape. tebal = tag <b> yang berpasangan boleh dipakai (blok urut dan langkah). */
+const mtTeks=(s,tebal)=>tebal?String(s==null?'':s).split(/<b>([\s\S]*?)<\/b>/).map((x,i)=>i%2?'<b>'+renderMath(x)+'</b>':renderMath(x)).join(''):renderMath(s);
+const mtPec=(a,b)=>renderMath('$\\frac{'+a+'}{'+b+'}$');
+/* Gambar bernama. Menambah gambar: tambah satu isi di sini, dan namanya di MATERI_GAMBAR (Code.gs). */
+const MT_GAMBAR={
+  teko:()=>'<svg viewBox="150 10 450 290" class="mt-gb" role="img" aria-label="Teko 1 liter berisi setengah liter jus jeruk, dan gelas berisi sepertiga liter jus stroberi"><rect width="640" height="300" rx="20" fill="#FFF4D6"/><path d="M0 252h640v28a20 20 0 0 1-20 20H20a20 20 0 0 1-20-20z" fill="#F5B21A"/><path d="M196 40h170l-12 212H208z" fill="#fff"/><path d="M202 146h158l-6 106H208z" fill="#FF9A2E"/><ellipse cx="281" cy="146" rx="79" ry="9" fill="#FFB765"/><path d="M196 40h170l-12 212H208z" fill="none" stroke="#0A1A3F" stroke-width="7" stroke-linejoin="round"/><path d="M362 78c62-6 66 100-6 104" fill="none" stroke="#0A1A3F" stroke-width="13" stroke-linecap="round"/><path d="M196 40l-26-12" stroke="#0A1A3F" stroke-width="7" stroke-linecap="round"/><g stroke="#0A1A3F" stroke-width="5" stroke-linecap="round"><path d="M197 42h26M203 146h26"/></g><g font-weight="800" font-size="19" fill="#0A1A3F"><text x="232" y="66">1 liter</text><text x="238" y="205">½ liter jeruk</text></g><path d="M470 128h108l-10 124h-88z" fill="#fff"/><path d="M475 182h98l-5 70h-88z" fill="#E23D4F"/><path d="M470 128h108l-10 124h-88z" fill="none" stroke="#0A1A3F" stroke-width="7" stroke-linejoin="round"/><text x="524" y="112" text-anchor="middle" font-weight="800" font-size="19" fill="#0A1A3F">⅓ liter stroberi</text></svg>',
+  payung:()=>'<svg viewBox="0 0 640 300" class="mt-gb" role="img" aria-label="Payung ide pokok melindungi tiga kalimat penjelas: ikan bersembunyi, kepiting mencari makan, cumi-cumi bertelur"><rect width="640" height="300" rx="20" fill="#E3ECFF"/><g stroke="#93B6FB" stroke-width="5" stroke-linecap="round"><path d="M60 30l-10 26M150 18l-10 26M500 20l-10 26M592 44l-10 26M36 110l-10 26M612 130l-10 26M560 6l-6 18M96 78l-8 20"/></g><path d="M320 40v218a22 22 0 0 0 44 0" fill="none" stroke="#0A1A3F" stroke-width="9" stroke-linecap="round"/><path d="M70 164C84 78 190 38 320 38s236 40 250 126c-28-22-58-22-84 0-28-22-56-22-83 0-28-22-55-22-83 0-28-22-55-22-83 0-27-22-55-22-83 0-26-22-56-22-84 0z" fill="#1A56DB"/><path d="M237 164c4-60 34-108 83-126 49 18 79 66 83 126-28-22-55-22-83 0-28-22-55-22-83 0z" fill="#F5B21A"/><text x="320" y="126" text-anchor="middle" font-weight="800" font-size="26" fill="#0A1A3F">Ide pokok</text>'+
+    [[18,192,'Ikan','bersembunyi'],[224,192,'Kepiting','mencari makan'],[430,192,'Cumi-cumi','bertelur']].map(([x,w,a,b])=>'<g transform="translate('+x+' 188)"><rect width="'+w+'" height="76" rx="13" fill="#fff"/><text x="'+w/2+'" y="32" text-anchor="middle" font-weight="800" font-size="26" fill="#0A1A3F">'+a+'</text><text x="'+w/2+'" y="60" text-anchor="middle" font-weight="600" font-size="24" fill="#5A6A88">'+b+'</text></g>').join('')+'</svg>'
+};
+/* Kegiatan interaktif. Menambah jenis: tambah satu isi di sini (b = blok, s = keadaan tersimpan, k = kunci keadaan), dan namanya di MATERI_SELIDIK (Code.gs). */
+const MT_SELIDIK={
+  potongan:(b,s,k)=>'<div class="mt-sl"><label>Bagi 1 utuh menjadi <b data-gn>'+(s||4)+'</b> potongan<input type="range" min="2" max="12" value="'+(s||4)+'" data-geser="'+k+'"></label><div data-gh>'+mtPotong(b,s||4)+'</div></div>',
+  peran:(b,s,k)=>{const o=s||{},n=Object.keys(o).length,NM={utama:'Kalimat utama',jelas:'Penjelas'};
+    return '<div class="mt-pr">'+b.kalimat.map(([t,p,x],i)=>'<button data-peran="'+i+'" data-k="'+k+'" aria-expanded="'+!!o[i]+'" class="'+(o[i]?NM[p]?p:'jelas':'')+'">'+esc(t)+(o[i]?'<span>'+esc(x)+'</span>':'')+'</button>').join('')+'</div>'+(n===b.kalimat.length?(b.simpul?'<div class="mt-fb y">'+esc(b.simpul)+'</div>':''):'<p class="mut">'+n+' dari '+b.kalimat.length+' kalimat sudah dibuka.</p>')}
+};
+function mtPotong(b,n){
+  const [a1,a2]=b.a,[b1,b2]=b.b,W=['#FF9A2E','#F2798A'],garis=[...Array(n-1)].map((_,i)=>'<s style="left:'+100*(i+1)/n+'%"></s>').join(''),pa=n*a1/a2,pb=n*b1/b2,ok=n%a2===0,ob=n%b2===0,h=pa+pb;
+  const pita=(a,c,w,y)=>'<div class="mt-pt"><span>'+mtPec(a,c)+'</span><div class="mt-ps"><i style="left:0;width:'+100*a/c+'%;background:'+w+'"></i>'+garis+'</div><em class="'+(y?'y':'')+'">'+(y?a*n/c+' potong':'tidak pas')+'</em></div>';
+  const kpk=()=>{let k=2;while(k%a2||k%b2)k++;return k};
+  return pita(a1,a2,W[0],ok)+pita(b1,b2,W[1],ob)+(ok&&ob?'<div class="mt-pt"><span>+</span><div class="mt-ps"><i style="left:0;width:'+100*a1/a2+'%;background:'+W[0]+'"></i><i style="left:'+100*a1/a2+'%;width:'+100*b1/b2+'%;background:'+W[1]+'"></i>'+garis+'</div><em class="y">'+h+' dari '+n+'</em></div>':'')+
+    '<div class="mt-fb '+(ok&&ob?'y':'')+'" style="margin-top:14px" aria-live="polite">'+(ok&&ob?'<b>Pas untuk keduanya!</b>'+pa+' potong ditambah '+pb+' potong menjadi '+h+' dari '+n+' potong, yaitu '+mtPec(h,n)+'.'+(n===kpk()?' Angka '+n+' adalah KPK dari '+a2+' dan '+b2+'.':' Potongannya lebih kecil dari yang diperlukan, tetapi hasilnya sama besar.'):'<b>Belum pas.</b>Garis potongannya tidak berhenti tepat di ujung '+(!ok&&!ob?'kedua pita':'salah satu pita')+'. Geser lagi.')+'</div>';
+}
+/* Satu blok isi halaman. Jenis yang belum dikenal dilewati. */
+const MT_BLOK={
+  p:b=>'<p>'+mtTeks(b.teks)+'</p>',
+  kunci:b=>'<p class="mt-kc">'+mtTeks(b.teks)+'</p>',
+  gambar:b=>b.url?imgHtml(b.url):MT_GAMBAR.hasOwnProperty(b.nama)?MT_GAMBAR[b.nama]():'',
+  urut:b=>(b.judul?'<h3>'+esc(b.judul)+'</h3>':'')+'<ol class="mt-ur">'+b.isi.map(x=>'<li><span>'+mtTeks(x,1)+'</span></li>').join('')+'</ol>',
+  selidik:(b,s,k)=>MT_SELIDIK.hasOwnProperty(b.jenis)?MT_SELIDIK[b.jenis](b,s,k):'',
+  kutip:(b,s,k,sesudah)=>'<p class="mt-bc">'+b.kalimat.map((x,j)=>j===b.utama&&sesudah>=1?'<mark>'+esc(x)+'</mark>':esc(x)).join(' ')+'</p>',
+  langkah:(b,s,k)=>{const n=s||0,W=['#9ADFC1','#F9CF6A','#FFB765','#A9C5FB','#F4A9B4'];
+    return (n?'<ol class="mt-ur">'+b.isi.slice(0,n).map(x=>'<li><span>'+mtTeks(x,1)+'</span></li>').join('')+'</ol>':'')+(b.batang&&n>=b.isi.length-1?'<div class="mt-ba" role="img" aria-label="'+esc(b.batang[1].map(x=>x[0]+' bagian '+x[1]).join(', '))+'">'+b.batang[1].map(([m,l],i)=>'<div style="flex:'+(+m||1)+' 1 0;background:'+(l==='kosong'?'#E3E8F1':W[i%W.length])+'"><b>'+esc(m)+'</b>'+esc(l)+'</div>').join('')+'</div>':'')+
+      (n<b.isi.length?'<button class="btn gold" data-buka="'+k+'" style="min-height:48px;white-space:normal">'+(n?'Langkah berikutnya':'Coba dulu di kertas, lalu buka langkah 1')+'</button>':'')},
+  tanya:(b,s,k)=>'<h3>'+mtTeks(b.tanya)+'</h3><div class="opts">'+b.opsi.map((o,j)=>'<button class="opt'+(s!=null&&j===b.kunci?' ok':s===j?' no':'')+'" data-tebak="'+j+'" data-k="'+k+'"'+(s!=null?' disabled':'')+'><span class="t">'+mtTeks(o)+(s!=null&&j===b.kunci?'<small>✓ Jawaban yang tepat</small>':s===j?'<small>Pilihanmu</small>':'')+'</span></button>').join('')+'</div>'+(s!=null?'<div class="mt-fb '+(s===b.kunci?'y':'')+'"><b>'+(s===b.kunci?'Tepat!':'Belum tepat.')+'</b>'+mtTeks(b.bahas)+'</div>':'')
+};
+const mtSah=(q,p)=>q.jenis==='PGKK'?p.length===q.opsi.length&&[...p].every(x=>x==='B'||x==='S'):p.length>0;
+function mtSoalHTML(q,j,p,bantu){
+  let h='';
+  if(q.bacaan)h+='<div class="mt-bc">'+(q.bacaan.judul?'<h4>'+esc(q.bacaan.judul)+'</h4>':'')+q.bacaan.paragraf.map((x,i)=>'<p'+(q.par<0||q.par===i?'':' class="rd"')+'>'+mtTeks(x)+'</p>').join('')+'</div>';
+  if(q.stimulus)h+=stimHtml(q.stimulus);
+  if(q.tabel)h+='<div class="tbl-wrap"><table class="mt-tb"><thead><tr>'+q.tabel[0].map(c=>'<th scope="col">'+mtTeks(c)+'</th>').join('')+'</tr></thead><tbody>'+q.tabel.slice(1).map(b=>'<tr>'+b.map(c=>'<td>'+mtTeks(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  const KT=q.kategori&&q.kategori.length===2?q.kategori:['Benar','Salah'];
+  h+='<h3>'+mtTeks(q.tanya)+'</h3>'+imgHtml(q.gambar);
+  if(q.jenis==='PGKK')h+='<table class="kat"><thead><tr><th>Pernyataan</th><th>'+esc(KT[0])+'</th><th>'+esc(KT[1])+'</th></tr></thead><tbody>'+q.opsi.map((o,i)=>'<tr class="'+(j?j[i]===q.kunci[i]?'ok':'no':'')+'"><td>'+mtTeks(o)+(j?'<small>'+(j[i]===q.kunci[i]?'✓ Tepat':'Jawabannya: '+esc(KT[q.kunci[i]==='B'?0:1]))+'</small>':'')+'</td>'+['B','S'].map(v=>{const on=(j||p)[i]===v;return '<td class="c"><button type="button" class="kb'+(on?' on':'')+'" data-kat="'+i+v+'" aria-pressed="'+on+'" aria-label="Pernyataan '+(i+1)+': '+esc(KT[v==='B'?0:1])+'"'+(j?' disabled':'')+'>'+(on?'✓':'')+'</button></td>'}).join('')+'</tr>').join('')+'</tbody></table>';
+  else{const m=q.jenis==='PGK';if(m&&!j)h+='<p class="mut">Pilih semua jawaban yang benar, bisa lebih dari satu.</p>';
+    h+='<div class="opts">'+q.opsi.map((o,i)=>{const k='ABCDE'[i],kc=j&&q.kunci.includes(k),pl=(j||p).includes(k);return '<button class="opt'+(j?kc?' ok':pl?' no':'':pl?' sel':'')+'" data-jw="'+k+'"'+(m?' aria-pressed="'+pl+'"':'')+(j?' disabled':'')+'><span class="k">'+(m&&pl?'✓':k)+'</span><span class="t">'+mtTeks(o)+(kc?'<small>✓ Jawaban benar</small>':j&&pl?'<small>Pilihanmu</small>':'')+'</span></button>'}).join('')+'</div>'}
+  if(!j&&bantu)h+='<div class="mt-fb"><b>Petunjuk</b>'+mtTeks(q.petunjuk)+'</div>';
+  if(j){const b=j===q.kunci;h+='<div class="mt-fb '+(b?'y':'')+'"><b>'+(b?'Benar!':'Belum tepat.'+(q.jenis==='PGKK'?'':' Jawabannya '+[...q.kunci].join(' dan ')+'.'))+'</b>'+(q.bahas?mtTeks(q.bahas):b?'Pertahankan caramu.':'Bandingkan dengan jawaban yang benar di atas, lalu periksa lagi langkahmu.')+'</div>'}
+  return h;
+}
+/** Penampil satu lembar, dipakai halaman siswa dan pratinjau pemilik.
+ *  x = lembar; o = {langkah, jawab, bantu, simpan(keadaan), selesai(keadaan) → Promise<nilai>, ulang(), keluar(), keluarTeks} */
+function mtPutar(el,x,o){
+  const H=x.hal,N=x.soal.length,akhir=H.length+N,q=()=>x.soal[pos-H.length],S1={};
+  let pos=o.langkah==null?akhir:Math.max(0,Math.min(o.langkah,akhir-1)),jw=x.soal.map((_,i)=>(o.jawab||[])[i]||''),bt=x.soal.map((_,i)=>(o.bantu||[])[i]?1:0),pl=x.soal.map(()=>''),nilai=null;
+  const keadaan=()=>({langkah:pos,jawab:jw.slice(),bantu:bt.slice()}),simpan=()=>o.simpan&&o.simpan(keadaan()),tb=(k,t,c)=>'<button class="btn '+(c||'primary')+'" data-'+k+'>'+t+'</button>';
+  el.innerHTML='<div class="mt"><div class="mt-h"><button class="btn ghost-l sm" data-keluar>'+esc(o.keluarTeks||'← Kembali')+'</button><h1 tabindex="-1">'+esc(x.judul)+'</h1><ol class="mt-tl"></ol></div><div class="mt-isi"></div><p class="mt-sv" aria-live="polite" style="margin-top:14px"></p></div>';
+  const isi=$('.mt-isi',el),atas=()=>{const h=$('h1',el);h.focus({preventScroll:true});const c=el.closest('.modal-card');if(c)c.scrollTop=0;else window.scrollTo(0,0)};
+  const gambar=()=>{
+    const lk=pos<H.length?H[pos].langkah:pos<akhir?2:3;let h;
+    $('.mt-tl',el).innerHTML=MT_LANGKAH.map((n,i)=>'<li class="'+(i<=lk?'on':'')+'"'+(i===lk?' aria-current="step"':'')+'>'+n+'</li>').join('');
+    if(lk<2)h='<h2>'+esc(H[pos].judul)+'</h2>'+H[pos].blok.map((b,i)=>{const f=b&&MT_BLOK.hasOwnProperty(b.t)?MT_BLOK[b.t]:null;return f?f(b,S1[pos+'-'+i],pos+'-'+i,S1[pos+'-'+(i+1)]):''}).join('')+'<div class="mt-nv">'+(pos?tb('mundur','← Sebelumnya','outline'):'')+tb('maju',pos===H.length-1?'Mulai latihan '+N+' soal':'Lanjut →')+'</div>';
+    else if(lk===2){const n=pos-H.length,s=q(),j=jw[n];
+      h='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="q-no">Soal '+(n+1)+' dari '+N+'</span><span class="chip">'+esc(s.tingkat)+'</span></div>'+mtSoalHTML(s,j,pl[n],bt[n])+
+        '<div class="mt-nv">'+(j?(n||H.length?tb('mundur','← Sebelumnya','outline'):'')+tb('maju',n<N-1?'Soal berikutnya →':'Lihat hasil'):tb('mundur','← Sebelumnya','outline')+(bt[n]?'':tb('bantu','Lihat petunjuk','outline'))+(s.jenis==='PG'?'':'<button class="btn primary" data-cek'+(mtSah(s,pl[n])?'':' disabled')+'>Periksa jawaban</button>'))+'</div>'}
+    else{const bn=x.soal.map((s,i)=>jw[i]===s.kunci),n=bn.filter(Boolean).length,v=nilai==null?Math.round(n/N*100):nilai;
+      h='<div class="mt-nl"><b>'+v+'</b><h2>'+n+' dari '+N+' soal benar</h2></div><h3>Yang perlu diingat</h3><ol class="mt-ur">'+x.rangkum.map(s=>'<li><span>'+mtTeks(s)+'</span></li>').join('')+'</ol><ul class="mt-hs">'+x.soal.map((s,i)=>'<li class="'+(bn[i]?'y':'')+'"><span>Soal '+(i+1)+', '+esc(s.tingkat)+'</span><b>'+(bn[i]?'✓ Benar':'Pelajari lagi')+'</b></li>').join('')+'</ul><div class="mt-nv">'+tb('lihat','Baca lagi','outline')+(o.ulang?tb('ulang','Coba lagi, soal berbeda','outline'):'')+tb('keluar',esc(o.akhirTeks||'Ke halamanku'))+'</div>'}
+    isi.innerHTML=h;
+  };
+  const fok=s=>{const e=$(s,isi);if(e)e.focus({preventScroll:true})};
+  let baca=false;   // membaca ulang lembar yang sudah selesai: tidak ada yang disimpan
+  const pindah=async(n,b)=>{
+    if(n===akhir&&!baca&&o.selesai){pos=akhir-1;let r;await withBtn(b,async()=>{r=await o.selesai(keadaan())});if(r===undefined)return;nilai=r;pos=n;baca=true;gambar();return atas()}
+    pos=n;if(!baca&&pos<akhir)simpan();gambar();atas()};
+  el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||!el.contains(b))return;const d=b.dataset,n=pos-H.length;
+    if('keluar'in d)return o.keluar();
+    if('maju'in d)return pindah(pos+1,b);
+    if('mundur'in d)return pindah(pos-1,b);
+    if('ulang'in d)return withBtn(b,()=>o.ulang());
+    if('lihat'in d){baca=true;return pindah(0,b)}
+    if(d.buka){S1[d.buka]=(S1[d.buka]||0)+1;gambar();return fok('[data-buka="'+d.buka+'"]')}
+    if(d.tebak){S1[d.k]=+d.tebak;gambar();return fok('[data-maju]')}
+    if(d.peran){(S1[d.k]=S1[d.k]||{})[d.peran]=1;gambar();return fok('[data-peran="'+d.peran+'"]')}
+    if('bantu'in d){bt[n]=1;simpan();gambar();return fok('[data-cek],[data-mundur]')}
+    if(d.jw){if(q().jenis==='PG'){jw[n]=d.jw;simpan();gambar();return fok('[data-maju]')}
+      pl[n]=pl[n].includes(d.jw)?pl[n].replace(d.jw,''):[...pl[n]+d.jw].sort().join('');gambar();return fok('[data-jw="'+d.jw+'"]')}
+    if(d.kat){const a=q().opsi.map((_,i)=>pl[n][i]||'-');a[+d.kat[0]]=d.kat[1];pl[n]=a.join('');gambar();return fok('[data-kat="'+d.kat+'"]')}
+    if('cek'in d){jw[n]=pl[n];simpan();gambar();return fok('[data-maju]')}
+  };
+  el.oninput=e=>{const g=e.target.dataset.geser;if(!g)return;const v=+e.target.value,[h,i]=g.split('-');S1[g]=v;const w=e.target.closest('.mt-sl');$('[data-gn]',w).textContent=v;$('[data-gh]',w).innerHTML=mtPotong(H[h].blok[i],v)};
+  gambar();
+}
+/** Halaman materi siswa. Kemajuan disimpan di server; salinannya di perangkat dipakai bila halaman tertutup sebelum sempat terkirim. */
+async function tkMateri(id,ulang){
+  const p=S.peserta,x=await G('siswaMateri',{id:id,ulang:!!ulang}),kl='lcc_mt_'+p.id+'_'+x.id,lk=LS.get(kl),el=$('#tk-main'),token=p.token;
+  if(!$('#v-tka').classList.contains('on'))return;
+  tkWho(p.nama||'','Materi '+x.topikNama,()=>logoutPeserta());
+  let awal={langkah:x.langkah,jawab:x.jawab,bantu:x.bantu};
+  if(x.langkah!=null&&lk&&lk.k===x.percobaan&&!ulang){const n=l=>(l||[]).filter(Boolean).length;if(n(lk.jawab)>n(x.jawab)||(n(lk.jawab)===n(x.jawab)&&lk.langkah>x.langkah))awal=lk}else LS.del(kl);
+  let kirim=null,jalan=false,tutup=false;
+  const info=(t,err)=>{const e=$('.mt-sv',el);if(e&&!tutup){e.textContent=t;e.classList.toggle('err',!!err)}};
+  const proses=async()=>{if(jalan)return;jalan=true;   // satu kiriman pada satu waktu; hanya keadaan terbaru yang dikirim
+    while(kirim){const k=kirim;kirim=null;try{info('Menyimpan…');await api('siswaMateriSimpan',Object.assign({token:token,id:x.id,percobaan:x.percobaan},k));if(!kirim)info('Tersimpan')}
+      catch(e){if(e.auth){jalan=false;tutup=true;return logoutPeserta(e.message)}info('Belum tersimpan di server: '+e.message+' Jawabanmu aman di perangkat ini.',true);break}}
+    jalan=false};
+  mtPutar(el,x,{langkah:awal.langkah,jawab:awal.jawab,bantu:awal.bantu,
+    simpan:k=>{LS.set(kl,Object.assign({k:x.percobaan},k));kirim=k;proses()},
+    selesai:async k=>{kirim=null;while(jalan)await sleep(150);
+      try{const r=await api('siswaMateriSimpan',Object.assign({token:token,id:x.id,percobaan:x.percobaan,selesai:true},k));LS.del(kl);info('Hasil tersimpan');return r.nilai}
+      catch(e){if(e.auth){tutup=true;logoutPeserta(e.message)}else info('Hasil belum tersimpan: '+e.message+' Coba tekan "Lihat hasil" lagi.',true)}},
+    ulang:()=>tkMateri(x.id,true).then(()=>window.scrollTo(0,0)).catch(e=>e.auth?logoutPeserta(e.message):toast(e.message,'bad')),
+    keluar:()=>{tutup=true;el.onclick=el.oninput=null;if(jalan)return tkTunggu(()=>!jalan).then(()=>bukaTka('tka/siswa'));bukaTka('tka/siswa')}});
+}
+/** Tunggu simpanan terakhir (paling lama 6 detik) supaya daftar materi menampilkan keadaan terbaru. */
+async function tkTunggu(f){tkMuat();for(let i=0;i<40&&!f();i++)await sleep(150)}
 async function tkMulai(o){
   loading(true,'Menyiapkan soal…');
   try{const d=await G('siswaMulai',o);
@@ -2667,6 +2821,41 @@ async function ownPTKA(){
   $('#pk-f').onsubmit=e=>{e.preventDefault();const f=e.target,s={tka_harga:f.tka_harga.value,tka_harga_normal:f.tka_harga_normal.value,tka_harga_sampai:f.tka_harga_sampai.value,tka_harga_guru:f.tka_harga_guru.value,tka_tanggal:f.tka_tanggal.value};if(!f.tka_buka.disabled)s.tka_buka=f.tka_buka.value;
     if(s.tka_harga_sampai&&!(+s.tka_harga_normal>+s.tka_harga))return toast('Harga sesudahnya harus lebih tinggi dari harga perdana.','warn');
     withBtn(f.querySelector('[type=submit]'),async()=>{try{await O('ownerSaveSetting',{setelan:s});toast('Pengaturan disimpan.','ok');ownPTKA()}catch(err){toast(err.message,'bad')}})};
+}
+
+/* ---------- Materi TKA (Pemilik) ---------- */
+function mtPratinjau(x){
+  modal('<div id="mt-pv"></div>','wide');
+  mtPutar($('#mt-pv'),x,{langkah:0,keluar:closeModal,keluarTeks:'Tutup pratinjau',akhirTeks:'Tutup pratinjau'});
+}
+async function ownMateri(){
+  const d=await O('ownerMateri'),c=$('#adm-content'),kosong=d.topik.filter(t=>!d.materi.some(x=>x.topik===t.id&&x.aktif));
+  c.innerHTML=head('Materi TKA','Lembar materi ringkas untuk siswa Persiapan TKA.',d.siap?'<label class="btn primary" style="cursor:pointer">'+ic('upload')+' Unggah materi (.json)<input type="file" id="mt-file" accept=".json,application/json" multiple style="position:absolute;opacity:0;width:1px;height:1px"></label>':'')+
+    (!d.siap?'<div class="alert warn">'+ic('info')+'<div>Siapkan dulu kelas di menu <b>Persiapan TKA</b>.</div></div>':
+    '<div id="mt-cek"></div><div class="stats">'+stat('book','',d.materi.filter(x=>x.aktif).length,'Lembar tampil')+stat('check','g',(16-kosong.length)+' / 16','Topik sudah punya materi')+'</div>'+
+    (d.materi.length?Object.keys(TK_MAPEL).map(m=>{const tp=d.topik.filter(t=>t.mapel===m),l=[].concat(...tp.map(t=>d.materi.filter(x=>x.topik===t.id).sort((a,b)=>a.urutan-b.urutan).map(x=>Object.assign({tn:t.nama},x))));
+      return '<div class="panel"><div class="panel-h"><h3>'+TK_MAPEL[m]+'</h3></div>'+(l.length?'<div class="tbl-wrap"><table class="tbl"><thead><tr><th>ID</th><th>Topik</th><th>Judul</th><th>Tampil</th><th></th></tr></thead><tbody>'+l.map(x=>'<tr><td><code>'+esc(x.id)+'</code></td><td>'+esc(x.tn)+'</td><td><b>'+x.urutan+'. '+esc(x.judul)+'</b></td><td><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-mak="'+esc(x.id)+'"'+(x.aktif?' checked':'')+'> Tampil</label></td><td><button class="btn outline sm" data-mpv="'+esc(x.id)+'">Pratinjau</button></td></tr>').join('')+'</tbody></table></div>':'<p class="mut">Belum ada materi '+TK_MAPEL[m]+'.</p>')+'</div>'}).join('')+
+      (kosong.length?'<div class="panel"><div class="panel-h"><h3>Topik yang belum punya materi</h3></div><p>'+kosong.map(t=>esc(t.nama)).join(', ')+'.</p><p class="mut" style="margin-top:6px">Topik ini tidak muncul di daftar materi siswa.</p></div>':'')
+      :emptyBox('Belum ada materi','Klik "Unggah materi (.json)" lalu pilih file materi. Isinya diperiksa dan bisa dilihat dulu sebelum disimpan.','book')));
+  $$('[data-mpv]').forEach(b=>b.onclick=()=>withBtn(b,async()=>{try{mtPratinjau(await O('ownerMateriIsi',{id:b.dataset.mpv}))}catch(e){toast(e.message,'bad')}}));
+  $$('[data-mak]').forEach(b=>b.onchange=async()=>{try{await O('ownerMateriSet',{id:b.dataset.mak,aktif:b.checked});toast(b.dataset.mak+(b.checked?' ditampilkan':' disembunyikan'),'ok')}catch(e){b.checked=!b.checked;toast(e.message,'bad')}});
+  const fl=$('#mt-file');if(!fl)return;
+  fl.onchange=async()=>{
+    const files=[...fl.files];fl.value='';if(!files.length)return;
+    let data=[],rusak=[],r=null;
+    for(const f of files){try{const j=JSON.parse((await f.text()).replace(/^\uFEFF/,''));data=data.concat(j)}catch(e){rusak.push({id:f.name,judul:'',salah:['file tidak bisa dibaca sebagai JSON']})}}
+    loading(true,'Memeriksa materi…');
+    try{if(data.length)r=await O('ownerMateriImpor',{data:data})}catch(e){toast(e.message,'bad');return}finally{loading(false)}
+    r=r||{baik:[],tolak:[]};const tolak=rusak.concat(r.tolak),kotak=$('#mt-cek');
+    kotak.innerHTML='<div class="panel" style="border:2px solid var(--b600)"><div class="panel-h"><h3 tabindex="-1">Hasil pemeriksaan: '+r.baik.length+' siap disimpan, '+tolak.length+' ditolak</h3></div>'+
+      (r.baik.length?'<div class="tbl-wrap"><table class="tbl"><thead><tr><th>ID</th><th>Topik</th><th>Judul</th><th>Keterangan</th><th></th></tr></thead><tbody>'+r.baik.map((x,i)=>'<tr><td><code>'+esc(x.id)+'</code></td><td>'+esc(x.topikNama)+'</td><td><b>'+x.urutan+'. '+esc(x.judul)+'</b></td><td>'+(x.ada?'Memperbarui yang sudah ada':'Baru')+(x.catatan.length?'<br><small class="mut">'+x.catatan.map(esc).join('<br>')+'</small>':'')+'</td><td><button class="btn outline sm" data-cpv="'+i+'">Pratinjau</button></td></tr>').join('')+'</tbody></table></div>':'')+
+      (tolak.length?'<div class="alert bad" style="margin-top:14px">'+ic('alert')+'<div><b>Ditolak, tidak akan disimpan</b><ul class="mt-tolak" style="max-height:none">'+tolak.map(x=>'<li><b>'+esc(x.id)+'</b> '+esc(x.judul)+'<ul style="max-height:none">'+x.salah.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul></li>').join('')+'</ul></div></div>':'')+
+      '<div class="m-actions"><button class="btn outline" id="mt-bt">Batal</button>'+(r.baik.length?'<button class="btn primary" id="mt-sp">Simpan '+r.baik.length+' lembar</button>':'')+'</div></div>';
+    hydrateIcons(kotak);$('h3',kotak).focus();
+    $$('[data-cpv]').forEach(b=>b.onclick=()=>mtPratinjau(r.baik[+b.dataset.cpv]));
+    $('#mt-bt').onclick=()=>{kotak.innerHTML=''};
+    if($('#mt-sp'))$('#mt-sp').onclick=e=>withBtn(e.currentTarget,async()=>{try{const h=await O('ownerMateriImpor',{data:data,simpan:true});toast(h.tersimpan+' lembar disimpan.','ok');ownMateri()}catch(err){toast(err.message,'bad')}});
+  };
 }
 
 /* ---------- Soal TKA (Sekolah) ---------- */
