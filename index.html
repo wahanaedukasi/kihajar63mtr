@@ -548,6 +548,11 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
 .tg-lk{list-style:none;margin:0;padding:0;display:grid;gap:7px;counter-reset:c}.tg-lk li{counter-increment:c;background:var(--b50);border-radius:10px;padding:9px 13px;font-weight:700;font-size:14.5px}.tg-lk li::before{content:counter(c) ". ";color:var(--b600)}
 .tg-mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;list-style:none;margin:16px 0 0;padding:0;text-align:center;font-size:12.5px;line-height:1.3}.tg-mg li{background:#fff;border:1px solid #EADBB2;border-radius:10px;padding:7px 2px;color:#5E4A1C}.tg-mg b{display:block;font-size:14px;color:var(--ink)}.tg-mg .SELESAI{background:var(--ok-l);border-color:#A7E3C9;color:#05603F}.tg-mg .KINI{background:var(--b600);border-color:var(--b600);color:#fff}.tg-mg .KINI b{color:#fff}
 .tg-ct{font-size:14px;color:#5E4A1C;margin:12px 0 0}
+.tl-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:18px 28px}.tl-g h4,.tl-m h4{font-size:14.5px;color:var(--mut);font-weight:600;margin:0 0 6px}.tl-g p{margin:4px 0 0}.tl-n{display:block;font-size:18px;font-weight:700;line-height:1.35;color:var(--b900);margin-bottom:8px}.tl-g .tg-mg{margin:10px 0 0}.tl-g .tg-mg li{border-color:var(--line);color:var(--mut)}.tl-g .tg-mg .SELESAI{border-color:#A7E3C9;color:#05603F}.tl-g .tg-mg .KINI{border-color:var(--b600);color:#fff}
+.tl-m{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}.tl-m ul{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}.tl-m li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;break-inside:avoid;font-size:14.5px}.tl-m li b{white-space:nowrap}
+.tl-j{display:inline-block;margin-top:5px;font-size:12.5px;font-weight:700;border-radius:7px;padding:3px 9px;background:var(--gold-l);color:#7A5300}.alert .tl-a{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0}
+@media(max-width:940px){.tl-g{grid-template-columns:minmax(0,1fr)}}@media(max-width:620px){.tl-m ul{columns:1}}
+@media print{.tl-g{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.tl-g .tg-mg{grid-template-columns:repeat(7,minmax(0,1fr));font-size:10.5px;gap:4px}.tl-g .tg-mg li{padding:5px 1px}.tl-g .tg-mg b{font-size:12px}.tl-m{margin-top:10px;padding-top:8px}.tl-m ul{columns:2}.tl-m li{padding:2px 0;font-size:13px}.tl-n{font-size:16px}}
 @media(max-width:640px){.tg{padding:14px}.tg-kt{grid-template-columns:minmax(0,1fr);padding:16px}.tg-kt .btn{width:100%}.tg-jl{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}.tg-mg{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .tk-maju{font-size:13.5px;margin-bottom:2px}
 .tk-gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}.tk-gr figure{margin:0;max-width:390px;break-inside:avoid}.tk-gr figcaption{font-weight:700;font-size:14.5px;margin-bottom:6px}.tk-gr svg{display:block;width:100%;height:auto;overflow:visible}.tk-gr text{font-family:inherit;font-size:11.5px;fill:var(--mut)}.tk-gr text.n{font-size:13px;font-weight:800;fill:var(--ink)}.tk-gr .t:hover circle.d{r:6.5px}
@@ -616,7 +621,7 @@ fieldset.tk-fs{border:0;padding:0;margin:0;min-width:0}
 .tk-masuk-k{color:#D6E1F8;font-size:14px;margin:14px 0 0!important}
 .tk-pl{border:1px solid var(--line);border-radius:12px;max-height:260px;overflow:auto;margin:10px 0}.tk-pl label{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid #EDF1F8;cursor:pointer}.tk-pl label:last-child{border-bottom:0}.tk-pl label:first-child{background:var(--b50);font-weight:700;position:sticky;top:0}.tk-pl input{width:18px;height:18px;flex:none}.tk-pl small{margin-left:auto;color:var(--mut);white-space:nowrap}
 .tk-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;margin:12px 0}.tk-total b{font-size:24px;color:var(--b900)}
-.tk-kls td{vertical-align:middle}.tk-kls .aksi{white-space:nowrap;text-align:right}
+.tk-kls td{vertical-align:middle}.tk-kls th{white-space:normal;line-height:1.3;vertical-align:bottom}.tk-kls th,.tk-kls td{padding-left:10px;padding-right:10px}.tk-kls td:first-child{min-width:150px}.tk-kls .aksi{white-space:nowrap;text-align:right}
 .tk-pk th{white-space:normal;text-transform:none;letter-spacing:0;font-size:12px;line-height:1.3;min-width:84px;text-align:center;vertical-align:bottom}.tk-pk th:first-child,.tk-pk td:first-child{position:sticky;left:0;z-index:1;text-align:left;min-width:132px;max-width:170px;background:#fff}.tk-pk th:first-child{background:var(--b50);z-index:2}
 .tk-pk td{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;padding:9px 6px;border-right:1px solid #fff}.tk-pk td.SIAP{background:var(--ok-l);color:#05603F}.tk-pk td.LATIH{background:var(--gold-l);color:#7A5300}.tk-pk td.PRIORITAS{background:var(--bad-l);color:#991B1B}.tk-pk td.BELUM{color:#8492AB;font-weight:500}.tk-pk tfoot td{background:var(--b50)!important;border-top:2px solid var(--b200);color:var(--b900)}
 .tk-lnk{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--b700);cursor:pointer;text-align:left}.tk-lnk:hover{text-decoration:underline}
@@ -2460,9 +2465,27 @@ function tkTagihan(d){
     tampil.map(y=>'<div class="tk-tg"><div><b>'+esc(y.x.nama)+'</b><span class="tk-tj-s '+y.j+'">'+esc(y.t)+'</span><p>'+esc(y.k)+'</p></div><button class="btn '+(y.j==='bayar'?'primary':'outline')+'" data-bayar="'+esc(y.x.id)+'">'+esc(y.b)+'</button></div>').join('')+'</section>';
 }
 const tkKeluar=()=>{const o=OT.get();if(o)api('ortuKeluar',{token:o.token}).catch(()=>{});OT.del();bukaTka('tka',true)};
+/** Tujuh hari terakhir: selesai, terlewat, hari ini. Hari sebelum akun aktif ditulis "–". */
+function mingguHTML(l){
+  const kt={SELESAI:'✓ Selesai',LEWAT:'Terlewat',KINI:'Hari ini','':'–'};
+  return '<ul class="tg-mg" aria-label="Tujuh hari terakhir">'+l.map(x=>'<li class="'+x.s+'"><b>'+new Date(x.h+'T00:00:00Z').toLocaleDateString('id-ID',{timeZone:'UTC',weekday:'short'})+'</b>'+kt[x.s]+'</li>').join('')+'</ul>';
+}
+/** Tugas harian di rapor orang tua dan guru: tugas hari ini, 7 hari terakhir, materi yang selesai. */
+function laporTugasHTML(R){
+  const t=R.tugas;if(!t)return '';
+  const g=t.kini,mp=g&&TK_MAPEL[g.m],nama=!g?'':g.j==='M'?(g.judul||'Materi '+mp):g.j==='B'?'Try Out Bersama':{A:'Asesmen Awal ',L:'Latihan 10 soal ',T:'Try Out '}[g.j]+mp;
+  const st=!g?'':g.selesai?'<span class="tk-st SIAP">✓ Selesai</span>':g.status==='JALAN'?'<span class="tk-st LATIH">Sedang dikerjakan</span>':'<span class="tk-st">Belum dikerjakan</span>';
+  return '<div class="panel"><div class="panel-h"><h3>Tugas harian</h3>'+(t.tahap?'<span class="mut" style="font-size:13px">Tahap sekarang: '+TG_TAHAP[t.tahap-1][0]+'</span>':'')+'</div><div class="tl-g"><div><h4>Tugas hari ini</h4>'+
+    (g?'<b class="tl-n">'+(g.j==='M'?'Materi: ':'')+esc(nama)+'</b>'+st+(g.j==='M'?' <span class="mut" style="font-size:14px">'+esc(mp)+'</span>':''):'<p>'+(!t.sisa?'Hari ini TKA, tidak ada tugas.':'Tugas berhenti karena masa aktif sudah habis. Kemajuannya tetap tersimpan.')+'</p>')+
+    '</div><div><h4>7 hari terakhir</h4><b>'+t.selesai+' tugas selesai</b>'+(t.lewat?', '+t.lewat+' hari terlewat':'')+mingguHTML(t.minggu)+
+    (!t.buka?'<p class="mut" style="font-size:14px;margin-top:10px">Tugas harian belum pernah dibuka dari akun siswa.</p>':t.lewat?'<p class="mut" style="font-size:14px;margin-top:10px">Tugas yang terlewat digeser, jadi tetap satu tugas sehari.</p>':'')+'</div></div>'+
+    (t.materi.jumlah?'<div class="tl-m"><h4>Materi selesai: '+t.materi.selesai.length+' dari '+t.materi.jumlah+'</h4>'+(t.materi.selesai.length?'<ul>'+t.materi.selesai.map(x=>'<li><span>'+esc(x.judul)+'</span><b>Nilai '+fmtNilai(x.nilai)+'</b></li>').join('')+'</ul>':'<p class="mut">Belum ada materi yang selesai.</p>')+'</div>':'')+'</div>';
+}
+/** Siswa aktif yang sudah 3 hari berturut-turut atau lebih tidak menyelesaikan tugas. */
+const lamaDiam=x=>x.status==='Aktif'&&x.r&&x.r.tugas&&x.r.tugas.jeda>=3?x.r.tugas.jeda:0,teksDiam=n=>n+' hari'+(n>5?' atau lebih':'')+' tanpa tugas';
 /** Isi rapor satu siswa, dipakai di akun orang tua dan guru. */
 function raporIsi(R,guru){
-  return '<div class="stats">'+stat('clock','',R.minggu.hari+' hari','Belajar 7 hari terakhir')+stat('check','o',R.minggu.soal,'Soal dikerjakan 7 hari terakhir')+stat('chart','g',R.minggu.menit+' mnt','Waktu belajar 7 hari terakhir')+'</div>'+
+  return '<div class="stats">'+stat('clock','',R.minggu.hari+' hari','Belajar 7 hari terakhir')+stat('check','o',R.minggu.soal,'Soal dikerjakan 7 hari terakhir')+stat('chart','g',R.minggu.menit+' mnt','Waktu mengerjakan soal 7 hari terakhir')+'</div>'+laporTugasHTML(R)+
     (R.prioritas.length?'<div class="panel"><div class="panel-h"><h3>Fokus berikutnya</h3></div><ul class="tk-saran">'+R.prioritas.map(k=>{const p=R.peta.find(y=>y.id===k);return '<li><b>'+esc(p.nama)+'</b> ('+p.persen+'%)<br><span class="mut">'+(guru?'Saran untuk orang tua: ':'Bantu di rumah: ')+esc(p.tips)+'</span></li>'}).join('')+'</ul></div>':'')+
     grafikHTML(R)+petaHTML(R,false,true)+'<div class="panel"><div class="panel-h"><h3>Riwayat</h3></div>'+riwayatHTML(R)+'</div>';
 }
@@ -2508,15 +2531,16 @@ function bersamaGuru(d){
 function tkGuru(d){
   d.siswa.sort((a,b)=>a.nama.localeCompare(b.nama,'id'));
   tkWho(d.nama,'Akun guru',tkKeluar);
-  const ak=d.siswa.filter(x=>x.status==='Aktif'),lengkap=ak.filter(x=>x.r&&Object.keys(TK_MAPEL).every(m=>x.r.asesmen[m]!==undefined)),nol=ak.filter(x=>!x.r||!x.r.akhir),ada=d.siswa.length>0;
+  const ak=d.siswa.filter(x=>x.status==='Aktif'),lengkap=ak.filter(x=>x.r&&Object.keys(TK_MAPEL).every(m=>x.r.asesmen[m]!==undefined)),nol=ak.filter(x=>!x.r||!x.r.akhir),diam=ak.filter(lamaDiam),tj=x=>{const t=x.r&&x.r.tugas;return !t&&(x.r||x.status!=='Aktif')?'<span class="mut">–</span>':!t||!t.buka?'<span class="mut">Belum mulai</span>':'<b>'+t.selesai+'</b> selesai'+(t.lewat?'<br><small class="mut">'+t.lewat+' terlewat</small>':'')},ada=d.siswa.length>0;
   const as=(x,m)=>x.r&&x.r.asesmen[m]!==undefined?'<b>'+fmtNilai(x.r.asesmen[m])+'</b>':'<span class="mut">Belum</span>';
   $('#tk-main').innerHTML=tkTagihanGuru(d)+'<div class="page-head"><div><h2>'+(d.kelasNama?'Kelas '+esc(d.kelasNama.replace(/^kelas\s+/i,'')):'Kelas saya')+'</h2><p class="mut">'+esc(d.sekolah)+' · '+d.siswa.length+' dari '+d.harga.maks+' siswa</p></div><div style="display:flex;gap:8px;flex-wrap:wrap">'+
     (d.buka&&ada&&d.siswa.length<d.harga.maks?'<button class="btn primary" data-gtambah>'+ic('plus')+' Tambah siswa</button>':'')+(ada?'<button class="btn outline" id="gr-kl">'+ic('file')+' Kartu login</button>':'')+'<button class="btn outline" id="gr-pw">Ganti password</button></div></div>'+hitungMundur(d.tka)+
     (!ada?'<div class="panel" style="text-align:center;padding:40px 24px"><h3>Masukkan daftar siswa dulu</h3><p class="mut" style="margin:8px auto 18px;max-width:46ch">Tempel nama siswa dari Excel atau ketik satu per baris. Username dan PIN dibuat otomatis.</p>'+(d.buka?'<button class="btn primary lg" data-gtambah>'+ic('plus')+' Tambah siswa</button>':'<p>Pendaftaran sedang ditutup.</p>')+'</div>':
-    '<div class="stats">'+stat('student','g',ak.length,'Siswa aktif')+stat('check','o',lengkap.length,'Selesai kedua asesmen awal')+stat('clock','',nol.length,'Aktif, belum mengerjakan')+'</div>'+bersamaGuru(d)+
+    '<div class="stats">'+stat('student','g',ak.length,'Siswa aktif')+stat('check','o',lengkap.length,'Selesai kedua asesmen awal')+stat('clock','',nol.length,'Aktif, belum mengerjakan')+'</div>'+
+    (diam.length?'<div class="alert warn">'+ic('alert')+'<div><b>'+diam.length+' siswa sudah 3 hari atau lebih tidak mengerjakan tugas</b><ul class="tl-a">'+diam.map(x=>'<li><button class="btn outline sm" data-lihat="'+esc(x.id)+'">'+esc(x.nama)+'</button></li>').join('')+'</ul></div></div>':'')+bersamaGuru(d)+
     '<h3 style="margin:22px 0 10px">Peta kompetensi kelas</h3>'+petaKelasHTML(d)+
-    '<div class="panel"><div class="panel-h"><h3>Daftar siswa</h3></div><div class="tbl-wrap"><table class="tbl tk-kls"><thead><tr><th>Siswa</th><th>Status</th><th class="num">Asesmen MTK</th><th class="num">Asesmen B. Indo</th><th class="num">Kegiatan 7 hari</th><th>Terakhir belajar</th><th></th></tr></thead><tbody>'+
-      d.siswa.map(x=>'<tr><td><b>'+esc(x.nama)+'</b><br><small class="mut">Kelas '+esc(x.kelas)+' · <code>'+esc(x.username)+'</code></small></td><td>'+(x.menunggu?'<span class="badge done">Menunggu pemeriksaan</span>':badgeTka(x))+'</td><td class="num">'+as(x,'MTK')+'</td><td class="num">'+as(x,'BIN')+'</td><td class="num">'+(x.r?x.r.minggu:'–')+'</td><td style="white-space:nowrap">'+(x.r&&x.r.akhir?tglJam(x.r.akhir):'<span class="mut">–</span>')+'</td><td class="aksi">'+(x.r?'<button class="btn soft sm" data-lihat="'+esc(x.id)+'">Lihat rapor</button>':x.status==='Belum aktif'&&!x.menunggu?'<button class="btn outline sm" data-ghapus="'+esc(x.id)+'">Hapus</button>':'')+'</td></tr>').join('')+'</tbody></table></div></div>');
+    '<div class="panel"><div class="panel-h"><h3>Daftar siswa</h3></div><div class="tbl-wrap"><table class="tbl tk-kls"><thead><tr><th>Siswa</th><th>Status</th><th>Tugas 7 hari</th><th class="num">Asesmen MTK</th><th class="num">Asesmen B. Indo</th><th class="num">Kegiatan 7 hari</th><th>Terakhir belajar</th><th></th></tr></thead><tbody>'+
+      d.siswa.map(x=>'<tr><td><b>'+esc(x.nama)+'</b><br><small class="mut">Kelas '+esc(x.kelas)+' · <code>'+esc(x.username)+'</code></small>'+(lamaDiam(x)?'<br><span class="tl-j">! '+teksDiam(lamaDiam(x))+'</span>':'')+'</td><td>'+(x.menunggu?'<span class="badge done">Menunggu pemeriksaan</span>':badgeTka(x))+'</td><td style="white-space:nowrap">'+tj(x)+'</td><td class="num">'+as(x,'MTK')+'</td><td class="num">'+as(x,'BIN')+'</td><td class="num">'+(x.r?x.r.minggu:'–')+'</td><td>'+(x.r&&x.r.akhir?tglJam(x.r.akhir):'<span class="mut">–</span>')+'</td><td class="aksi">'+(x.r?'<button class="btn soft sm" data-lihat="'+esc(x.id)+'">Lihat rapor</button>':x.status==='Belum aktif'&&!x.menunggu?'<button class="btn outline sm" data-ghapus="'+esc(x.id)+'">Hapus</button>':'')+'</td></tr>').join('')+'</tbody></table></div></div>');
   hydrateIcons($('#tk-main'));
   const ulang=()=>tkOrtu().catch(()=>{}),cari=id=>d.siswa.find(x=>x.id===id);
   $('#gr-pw').onclick=tkSandi;
@@ -2659,9 +2683,9 @@ function tugasHTML(d){
     else{const x=J[g.j],mp=TK_MAPEL[g.m],ket={A:'Hasilnya dipakai untuk membuat peta kompetensimu, supaya tugas berikutnya sesuai kebutuhanmu.',L:'Soalnya diambil dari topik '+mp+' yang paling perlu kamu latih.',T:'Soal campuran seperti ujian. Cari tempat yang tenang sebelum mulai.'}[g.j];
       isi=kotak('<span class="tk-st">'+mp+'</span>',(g.j==='L'?'Latihan 10 soal':x.nama)+' '+mp,[[ket],[x.jumlah+' soal, '+x.durasi+' menit.',1]],tunggu||'<button class="btn primary" data-mulai="'+g.j+'" data-m="'+g.m+'">'+{A:'Mulai asesmen',L:'Mulai latihan',T:'Mulai try out'}[g.j]+'</button>')}
   }
-  const lewat=t.minggu.filter(x=>x.s==='LEWAT').length,kt={SELESAI:'✓ Selesai',LEWAT:'Terlewat',KINI:'Hari ini','':'–'};
+  const lewat=t.minggu.filter(x=>x.s==='LEWAT').length;
   return '<section class="tg" aria-labelledby="tg-j"><h2 id="tg-j" style="font-size:20px;margin-bottom:14px">Tugas hari ini</h2>'+jalur+isi+
-    (t.tahap?'<ul class="tg-mg" aria-label="Tujuh hari terakhir">'+t.minggu.map(x=>'<li class="'+x.s+'"><b>'+tgl(x.h,{day:undefined,month:undefined,weekday:'short'})+'</b>'+kt[x.s]+'</li>').join('')+'</ul>':'')+
+    (t.tahap?mingguHTML(t.minggu):'')+
     (lewat&&t.tahap&&d.aktif?'<p class="tg-ct">Ada '+lewat+' hari terlewat. Tugasnya digeser, bebannya tetap satu tugas sehari.</p>':'')+'</section>';
 }
 
