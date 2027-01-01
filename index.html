@@ -624,6 +624,8 @@ fieldset.tk-fs{border:0;padding:0;margin:0;min-width:0}
 .tk-kls td{vertical-align:middle}.tk-kls th{white-space:normal;line-height:1.3;vertical-align:bottom}.tk-kls th,.tk-kls td{padding-left:10px;padding-right:10px}.tk-kls td:first-child{min-width:150px}.tk-kls .aksi{white-space:nowrap;text-align:right}
 .tk-pk th{white-space:normal;text-transform:none;letter-spacing:0;font-size:12px;line-height:1.3;min-width:84px;text-align:center;vertical-align:bottom}.tk-pk th:first-child,.tk-pk td:first-child{position:sticky;left:0;z-index:1;text-align:left;min-width:132px;max-width:170px;background:#fff}.tk-pk th:first-child{background:var(--b50);z-index:2}
 .tk-pk td{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;padding:9px 6px;border-right:1px solid #fff}.tk-pk td.SIAP{background:var(--ok-l);color:#05603F}.tk-pk td.LATIH{background:var(--gold-l);color:#7A5300}.tk-pk td.PRIORITAS{background:var(--bad-l);color:#991B1B}.tk-pk td.BELUM{color:#8492AB;font-weight:500}.tk-pk tfoot td{background:var(--b50)!important;border-top:2px solid var(--b200);color:var(--b900)}
+.tk-cth{position:sticky;bottom:10px;z-index:15;display:flex;align-items:center;justify-content:center;gap:10px;background:#FFF3D1;color:#5E4300;border:2px solid #E0A100;border-radius:12px;padding:10px 14px;margin-top:20px;font-weight:700;text-align:center;box-shadow:0 6px 18px rgba(16,35,80,.16)}.tk-cth .svg{flex:none}.tk-cth-c{display:none}@media(max-width:560px){.tk-cth{font-size:14px;padding:8px 10px;gap:8px}}
+@media print{.tk-cth{display:none}.tk-cth-c{display:block;border:2px solid #E0A100;border-radius:8px;padding:6px 12px;margin-bottom:12px;font-weight:700;text-align:center;color:#5E4300}.tk-cth-c i{position:fixed;left:0;right:0;top:44%;font:800 58px/1.1 inherit;font-size:58px;font-style:normal;text-align:center;transform:rotate(-28deg);color:#102350;opacity:.1;z-index:5}}
 .tk-lnk{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--b700);cursor:pointer;text-align:left}.tk-lnk:hover{text-decoration:underline}
 #tk-cetak{display:none}
 @media(max-width:760px){.tk-guru{grid-template-columns:1fr;padding:24px 20px;gap:20px}}
@@ -2268,7 +2270,7 @@ function hargaTka(h){
     (h.hargaNanti?'<small class="mut">Berlaku sampai '+tglID(h.sampai)+'. Setelah itu '+rupiah(h.hargaNanti)+'.</small>':'');
 }
 function bukaTka(path,ganti){
-  path=/^tka\/(ortu|siswa|daftar|materi\/[\w-]{1,20})$/.test(path)?path:'tka';
+  path=/^tka\/(ortu|siswa|daftar|contoh|materi\/[\w-]{1,20})$/.test(path)?path:'tka';
   if(path.indexOf('tka/materi/')===0&&!siswaTka()){path='tka/siswa';ganti=true}
   show('v-tka');setRute(path,ganti);
   const m=$('#tk-main'),salah=e=>{if(!e.auth)m.innerHTML=errBox(e.message)+'<button class="btn outline" id="tk-ul">'+ic('refresh')+' Muat ulang</button>';const u=$('#tk-ul');if(u)u.onclick=()=>bukaTka(path,true)};
@@ -2276,6 +2278,7 @@ function bukaTka(path,ganti){
   if(path==='tka/ortu'){if(!OT.get())return tkMasukOrtu();tkMuat();return tkOrtu().catch(salah)}
   if(path==='tka/siswa'){if(!siswaTka())return tkMasukSiswa();tkMuat();return tkSiswa().catch(e=>{if(e.auth)return logoutPeserta(e.message);salah(e)})}
   if(path.indexOf('tka/materi/')===0){tkMuat();return tkMateri(path.slice(11)).catch(e=>{if(e.auth)return logoutPeserta(e.message);toast(e.message,'warn');bukaTka('tka/siswa',true)})}
+  if(path==='tka/contoh')return tkGuru(contohKelas());
   if(path==='tka/daftar')return tkInfo().then(tkDaftar).catch(salah);
   tkInfo().then(tkDepan).catch(salah);
 }
@@ -2333,12 +2336,12 @@ const namaTingkat=(g,i)=>g.tingkat[i][0]+(i===g.tingkat.length-1?' siswa atau le
 function guruTka(t){
   if(!t.guru)return '';
   return '<section class="tk-guru"><div><h2>Untuk guru: satu kelas dalam satu akun</h2><ul>'+['Tempel daftar nama, semua akun siswa langsung jadi','Cetak kartu login untuk dibagikan','Lihat topik mana yang belum dikuasai, siswa demi siswa','Satu kali bayar untuk banyak siswa'].map(x=>'<li>'+ic('check')+'<span>'+x+'</span></li>').join('')+'</ul></div>'+
-    '<div class="tg-harga"><b>'+rupiah(t.guru.harga)+'</b><p style="margin-bottom:0">per siswa, minimal '+t.guru.min+' siswa</p><ul class="tg-tk">'+t.guru.tingkat.map((x,i)=>'<li><span>'+namaTingkat(t.guru,i)+'</span><strong>aktif '+x[1]+' hari</strong></li>').join('')+'</ul>'+(t.buka?'<button class="btn primary lg block" data-go="tka/daftar" data-peran="Guru">Daftar sebagai guru</button>':'')+'</div></section>';
+    '<div class="tg-harga"><b>'+rupiah(t.guru.harga)+'</b><p style="margin-bottom:0">per siswa, minimal '+t.guru.min+' siswa</p><ul class="tg-tk">'+t.guru.tingkat.map((x,i)=>'<li><span>'+namaTingkat(t.guru,i)+'</span><strong>aktif '+x[1]+' hari</strong></li>').join('')+'</ul>'+(t.buka?'<button class="btn primary lg block" data-go="tka/daftar" data-peran="Guru">Daftar sebagai guru</button>':'')+'<button class="btn outline block" style="margin-top:10px" data-go="tka/contoh">Lihat kelas contoh</button></div></section>';
 }
 function tkDepan(t){
   $('#tk-main').innerHTML='<div class="tk-hero"><span class="eyebrow">Kelas 4–6 SD</span><h1>Persiapan TKA di rumah dan di kelas</h1><p>Siswa mengerjakan asesmen awal, lalu berlatih dari topik yang paling perlu. Orang tua dan guru melihat hasil tiap anak di akun sendiri.</p>'+
     (t.buka&&t.hargaNanti?'<button type="button" class="tk-intip" id="tk-intip">'+ic('star')+' Ada harga khusus sampai '+tglPendek(t.sampai)+'. Lihat promonya</button>':'')+
-    '<div class="tk-cta">'+(t.buka?'<button class="btn gold lg" data-go="tka/daftar">Daftar sekarang</button>':'<span class="badge draft">Pendaftaran belum dibuka</span>')+'<button class="btn lg tk-l" data-go="tka/ortu">Masuk orang tua / guru</button><button class="btn lg tk-l" data-go="tka/siswa">Masuk siswa</button></div><p class="tk-masuk-k">Orang tua mendaftarkan anaknya sendiri. Guru mendaftarkan siswa di kelasnya.</p></div>'+
+    '<div class="tk-cta">'+(t.buka?'<button class="btn gold lg" data-go="tka/daftar">Daftar sekarang</button>':'<span class="badge draft">Pendaftaran belum dibuka</span>')+'<button class="btn lg tk-l" data-go="tka/ortu">Masuk orang tua / guru</button><button class="btn lg tk-l" data-go="tka/siswa">Masuk siswa</button><button class="btn lg tk-l" data-go="tka/contoh">Lihat kelas contoh</button></div><p class="tk-masuk-k">Orang tua mendaftarkan anaknya sendiri. Guru mendaftarkan siswa di kelasnya.</p></div>'+
     '<div class="tk-langkah"><div><b>1. Asesmen awal</b><p>30 soal Matematika dan 30 soal Bahasa Indonesia.</p></div><div><b>2. Peta kompetensi</b><p>16 topik ditandai siap, perlu latihan, atau prioritas.</p></div><div><b>3. Latihan topik</b><p>10 soal, 20 menit, dipilih dari topik terlemah.</p></div><div><b>4. Try out & rapor</b><p>Simulasi 30 soal, hasilnya masuk ke akun orang tua atau guru.</p></div></div>'+flayerTka(t)+guruTka(t)+tkVideoHTML()+
     '<p class="mut" style="font-size:13px">Soal disusun Wahana Edukasi mengikuti susunan kisi-kisi TKA SD. Ini latihan mandiri, bukan soal resmi TKA.</p>';
   tkGo();
@@ -2429,7 +2432,7 @@ function petaHTML(R,latih,maju){
 }
 function riwayatHTML(R){
   if(!R.riwayat.length)return '<p class="mut">Belum ada latihan yang selesai.</p>';
-  return '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tanggal</th><th>Kegiatan</th><th class="num">Nilai</th><th class="num">Benar</th><th class="num">Waktu</th><th class="no-print"></th></tr></thead><tbody>'+R.riwayat.map(x=>'<tr><td style="white-space:nowrap">'+esc(tglJam(x.waktu))+'</td><td><b>'+esc(x.nama)+'</b> '+esc(TK_MAPEL[x.mapel])+(x.jenis==='L'?'<br><small class="mut">'+x.topik.map(k=>esc((R.peta.find(p=>p.id===k)||{}).nama||'')).join(', ')+'</small>':'')+'</td><td class="num"><b>'+fmtNilai(x.nilai)+'</b></td><td class="num">'+x.benar+'/'+x.jumlah+'</td><td class="num">'+x.menit+' mnt</td><td class="no-print">'+(x.jenis==='A'?'':x.kunciNanti?'<small class="mut">Kunci dibuka besok</small>':'<button class="btn outline sm" data-tinjau="'+esc(x.id)+'">Lihat soal</button>')+'</td></tr>').join('')+'</tbody></table></div>';
+  return '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tanggal</th><th>Kegiatan</th><th class="num">Nilai</th><th class="num">Benar</th><th class="num">Waktu</th><th class="no-print"></th></tr></thead><tbody>'+R.riwayat.map(x=>'<tr><td style="white-space:nowrap">'+esc(tglJam(x.waktu))+'</td><td><b>'+esc(x.nama)+'</b> '+esc(TK_MAPEL[x.mapel])+(x.jenis==='L'?'<br><small class="mut">'+x.topik.map(k=>esc((R.peta.find(p=>p.id===k)||{}).nama||'')).join(', ')+'</small>':'')+'</td><td class="num"><b>'+fmtNilai(x.nilai)+'</b></td><td class="num">'+x.benar+'/'+x.jumlah+'</td><td class="num">'+x.menit+' mnt</td><td class="no-print">'+(x.jenis==='A'||R.contoh?'':x.kunciNanti?'<small class="mut">Kunci dibuka besok</small>':'<button class="btn outline sm" data-tinjau="'+esc(x.id)+'">Lihat soal</button>')+'</td></tr>').join('')+'</tbody></table></div>';
 }
 /* Pembahasan singkat: jawaban siswa & kunci */
 async function tkTinjau(ambil){
@@ -2492,6 +2495,76 @@ function raporIsi(R,guru){
 function tkSandi(){modal('<h3>Ganti password</h3><form id="ot-g"><label class="f">Password lama<input name="lama" type="password" required autocomplete="current-password"></label><label class="f">Password baru (min. 8 karakter)<input name="baru" type="password" required minlength="8" autocomplete="new-password"></label><div class="m-actions"><button type="button" class="btn outline" id="ot-x">Batal</button><button class="btn primary" type="submit">Simpan</button></div></form>');$('#ot-x').onclick=closeModal;
   $('#ot-g').onsubmit=e=>{e.preventDefault();const f=e.target;withBtn(f.querySelector('[type=submit]'),async()=>{try{await T('ortuSandi',{lama:f.lama.value,baru:f.baru.value});closeModal();toast('Password diganti.','ok')}catch(err){toast(err.message,'bad')}})}}
 
+/* ---------- Kelas contoh (#/tka/contoh): data karangan, tanpa server, hanya lihat ----------
+   Yang ditulis di sini hanya nama dan kemampuan. Jawaban per soal dibuat dengan acak ber-seed (hasilnya selalu sama), lalu peta, nilai, rapor, dan
+   ringkasan kelas dihitung dari jawaban itu dengan aturan yang sama seperti server (petaTopik_, raporView_, tugasLapor_). Tanggal mundur dari hari ini. */
+const CONTOH_TEKS='Data contoh, bukan siswa sebenarnya';
+/* nama, kemampuan MTK, kemampuan BIN (0–1), hari terakhir TIDAK mengerjakan tugas (berturut-turut), peluang mengerjakan tugas tiap hari, tugas hari ini sudah selesai */
+const CONTOH_SISWA=[['Adi',.62,.58,0,.9,1],['Aisyah',.86,.9,0,1,1],['Alya',.55,.74,0,.9,0],['Bagas',.34,.42,3,.6,0],['Bayu',.7,.52,0,.8,0],['Cahya',.5,.56,0,.9,1],['Dewi',.78,.84,0,1,1],['Dimas',.82,.6,0,.9,0],['Eka',.46,.66,0,.8,1],['Fajar',.4,.36,5,.6,0],['Farah',.66,.8,0,1,1],['Gilang',.74,.5,0,.7,0],['Hana',.58,.7,0,.9,1],['Intan',.9,.86,0,1,1],['Joko',.38,.5,0,.7,0],['Kirana',.64,.76,0,.9,0],['Laras',.52,.62,0,.9,1],['Maya',.72,.78,0,1,0],['Nanda',.48,.44,4,.7,0],['Putri',.6,.82,0,.9,1],['Rafi',.84,.68,0,.9,0],['Rizky',.44,.4,0,.8,1],['Sari',.56,.64,0,.8,0],['Tio',.3,.34,0,.8,0],['Yoga',.68,.54,0,.9,1]];
+/* topik: [nama, jumlah soal di Asesmen Awal, saran] sama dengan TOPIK_TKA di server */
+const CONTOH_TOPIK={
+  M1:['Pecahan & desimal',4,'Ajak anak membagi kue, buah, atau uang belanja, lalu sebutkan pecahan dan desimalnya.'],
+  M2:['Operasi hitung',3,'Minta anak menghitung total belanja dan uang kembalian tanpa kalkulator.'],
+  M3:['Kalimat matematika',2,'Beri teka-teki "berapa angka yang belum diketahui", lalu minta anak menuliskannya sebagai kalimat matematika.'],
+  M4:['KPK & FPB',3,'Pakai jadwal: dua kegiatan berulang tiap 4 dan 6 hari, kapan bertemu lagi? Bagi permen ke kantong sama banyak.'],
+  M5:['Bangun datar & sudut',3,'Cari bentuk segitiga, segi empat, dan sudut siku-siku di rumah, lalu sebutkan ciri-cirinya.'],
+  M6:['Bangun ruang & volume',3,'Bongkar kotak bekas untuk melihat jaring-jaringnya, lalu hitung isinya dengan kubus kecil.'],
+  M7:['Satuan ukur & waktu',4,'Ajak anak mengubah satuan saat memasak (gram ke kilogram) dan menghitung lama perjalanan.'],
+  M8:['Keliling & luas',3,'Ukur meja atau kamar bersama, lalu hitung keliling dan luasnya.'],
+  M9:['Penyajian data',5,'Catat data sederhana (cuaca, uang saku seminggu), buat diagramnya, lalu baca bersama.'],
+  B1:['Informasi tersurat',7,'Setelah membaca, tanyakan siapa, apa, di mana, dan kapan. Minta anak menunjuk kalimatnya.'],
+  B2:['Kerangka & ide pokok',2,'Minta anak menceritakan isi tiap paragraf dalam satu kalimat pendek.'],
+  B3:['Simpulan & perbandingan teks',4,'Baca dua berita pendek bertopik sama, lalu cari persamaan dan perbedaannya.'],
+  B4:['Makna kata, ungkapan & peribahasa',3,'Kumpulkan 3 kata atau ungkapan baru setiap minggu dan pakai dalam kalimat.'],
+  B5:['Tokoh & unsur cerita',5,'Setelah membaca cerita, bahas sifat tokoh dan bukti yang menunjukkan sifat itu.'],
+  B6:['Nilai & sikap',3,'Tanyakan pesan cerita dan apa yang akan anak lakukan bila menjadi tokohnya.'],
+  B7:['Menanggapi & menerapkan isi teks',6,'Minta anak menyampaikan setuju atau tidak dengan isi bacaan, lengkap dengan alasannya.']};
+/* materi: [topik, judul] sama dengan 16 materi yang terpasang */
+const CONTOH_MATERI={B1:'Menemukan jawaban yang tertulis di teks',B2:'Menemukan ide pokok, tertulis maupun tersirat',B3:'Menyimpulkan dan membandingkan dua teks',B4:'Menebak makna kata dari kalimat di sekitarnya',B5:'Mengenal tokoh, latar, dan masalah cerita',B6:'Menemukan nilai dan menentukan sikap',B7:'Memberi tanggapan dan menerapkan isi teks',M1:'Menjumlahkan dan mengurangkan pecahan',M2:'Hitung campuran: mana yang dikerjakan dulu?',M3:'Mencari angka yang belum diketahui',M4:'KPK atau FPB? Bedakan dari ceritanya',M5:'Sudut dan sifat bangun datar',M6:'Volume kubus dan balok',M7:'Mengubah satuan dan menghitung lama waktu',M8:'Keliling atau luas? Pilih yang tepat',M9:'Membaca data: rata-rata, median, dan modus'};
+const contohPita=()=>'<div class="tk-cth" role="note">'+ic('info')+'<span>'+CONTOH_TEKS+'</span></div>',contohCetak=()=>'<div class="tk-cth-c">'+CONTOH_TEKS+'<i aria-hidden="true">DATA CONTOH</i></div>';
+function contohWho(){$('#tk-who').innerHTML='<div><b>Kelas contoh</b><small>Hanya lihat</small></div><button class="btn ghost-l sm" id="tk-out">Tutup</button>';$('#tk-out').onclick=()=>bukaTka(OT.get()?'tka/ortu':'tka')}
+function contohKelas(){
+  const HARI=864e5,kini=Date.now(),hariWIB=n=>new Date(kini+7*36e5-n*HARI).toISOString().slice(0,10),nol=n=>Date.parse(hariWIB(n)+'T00:00:00+07:00'),tp=Object.keys(CONTOH_TOPIK),mp=k=>k[0]==='M'?'MTK':'BIN',MULAI=20;
+  const siswa=CONTOH_SISWA.map(([nama,mtk,bin,jeda,rajin,kiniSelesai],no)=>{
+    let s=(no+1)*7919;const acak=()=>{s=(s*16807)%2147483647;return s/2147483647};for(let i=0;i<5;i++)acak();
+    const bakat={},jwb={},latih={},h=[],selesai={},mt={};
+    tp.forEach(k=>{bakat[k]=(mp(k)==='MTK'?mtk:bin)+(acak()-.5)*.44;jwb[k]=[];latih[k]=0});
+    const jam=(n,menit)=>{const w=nol(n)+(15+acak()*3)*36e5+menit*6e4;return n?w:Math.max(nol(0)+6e4,Math.min(w,kini-(90-menit+no*7%120)*6e4))};
+    const jawab=k=>acak()<Math.max(.05,Math.min(.97,bakat[k]+latih[k]*.07))?1:0;
+    const kerja=(j,m,n,w,isi)=>{const r={};isi.forEach(k=>{const b=jawab(k);jwb[k].push(b);r[k]=r[k]||[0,0];r[k][0]++;r[k][1]+=b});const q=isi.length,b=Object.keys(r).reduce((x,k)=>x+r[k][1],0);h.push({j,m,w,q,b,n:Math.round(b/q*100),d:j==='L'?9+Math.floor(acak()*9):42+Math.floor(acak()*28),tp:r})};
+    const persen=k=>{const l=jwb[k].slice(-12);return l.length?l.reduce((x,y)=>x+y,0)/l.length:null},lemah=m=>tp.filter(k=>mp(k)===m).sort((a,b)=>persen(a)-persen(b)),penuh=m=>[].concat(...tp.filter(k=>mp(k)===m).map(k=>Array(CONTOH_TOPIK[k][1]).fill(k)));
+    const materi=(m,n,w)=>{const k=lemah(m).find(t=>!mt[t])||lemah(m)[0];if(w){latih[k]++;mt[k]={n:Math.round((2+Math.floor(acak()*2+bakat[k]*1.6))/5*100),w};if(mt[k].n>100)mt[k].n=100}return k};
+    let giliran=0,hariIni=null;
+    for(let n=MULAI;n>=0;n--){
+      const ke=MULAI-n;
+      if(ke<2){const m=ke?'BIN':'MTK';kerja('A',m,n,jam(n,0),penuh(m));selesai[hariWIB(n)]=1;continue}
+      const m=giliran%2?'BIN':'MTK',ada=n?n>jeda&&acak()<rajin:kiniSelesai;
+      if(!n){const k=materi(m,0,0);hariIni={j:'M',m,judul:CONTOH_MATERI[k],selesai:!!ada,status:ada?'SELESAI':'BELUM'};if(ada)materi(m,0,jam(0,0));}
+      else if(ada)materi(m,n,jam(n,0));
+      if(!ada)continue;
+      giliran++;selesai[hariWIB(n)]=1;
+      if(acak()<.45){const l=lemah(m).slice(0,2);kerja('L',m,n,jam(n,35),Array(6).fill(l[0]).concat(Array(4).fill(l[1])));l.forEach(k=>latih[k]++)}
+      if(rajin>=.8&&(n===7||n===3)){const u=n===7?'MTK':'BIN';kerja('T',u,n,jam(n,80),penuh(u))}
+    }
+    h.sort((a,b)=>a.w-b.w);
+    const NM={A:'Asesmen Awal',L:'Latihan Topik',T:'Try Out'},pekan=h.filter(x=>x.w>=nol(6)),hr={};
+    pekan.concat(Object.values(mt).filter(x=>x.w>=nol(6))).forEach(x=>hr[new Date(x.w+7*36e5).toISOString().slice(0,10)]=1);
+    const peta=tp.map(k=>{const p=persen(k),a=h.find(x=>x.j==='A'&&x.m===mp(k)).tp[k],r=jwb[k].length;return {id:k,mapel:mp(k),nama:CONTOH_TOPIK[k][0],tips:CONTOH_TOPIK[k][2],jumlah:r,persen:Math.round(p*100),status:p>=.75?'SIAP':p>=.5?'LATIH':'PRIORITAS',awal:r<5,dulu:r>a[0]?Math.round(a[1]/a[0]*100):null}});
+    const minggu=[6,5,4,3,2,1,0].map(n=>({h:hariWIB(n),s:selesai[hariWIB(n)]?'SELESAI':n?'LEWAT':'KINI'})),hit=v=>minggu.filter(x=>x.s===v).length;
+    let diam=0;if(minggu[6].s!=='SELESAI')for(let i=5;i>=0&&minggu[i].s==='LEWAT';i--)diam++;
+    const tugas={buka:true,selesai:hit('SELESAI'),lewat:hit('LEWAT'),jeda:diam,sisa:1,kini:hariIni,minggu,materi:{jumlah:tp.length,selesai:tp.filter(k=>mt[k]).map(k=>({judul:CONTOH_MATERI[k],nilai:mt[k].n}))}};
+    const tren={},asesmen={},ringkas={};
+    Object.keys(TK_MAPEL).forEach(m=>{tren[m]=h.filter(x=>x.m===m&&x.j!=='L').map(x=>({w:x.w,j:NM[x.j],n:x.n}));asesmen[m]=h.find(x=>x.j==='A'&&x.m===m).n});
+    peta.forEach(x=>ringkas[x.id]=[x.persen,x.status]);
+    return {id:'contoh-'+no,nama,kelas:'6',username:'',status:'Aktif',berlaku:nol(MULAI-101)-1,
+      r:{asesmen,peta:ringkas,akhir:Math.max(h[h.length-1].w,...Object.values(mt).map(x=>x.w)),minggu:pekan.length,tugas},
+      rapor:{contoh:true,peta,tren,tugas,prioritas:peta.filter(x=>x.status!=='SIAP').sort((a,b)=>a.persen-b.persen).slice(0,3).map(x=>x.id),
+        minggu:{hari:Object.keys(hr).length,kerja:pekan.length,soal:pekan.reduce((x,y)=>x+y.q,0),menit:pekan.reduce((x,y)=>x+y.d,0)},
+        riwayat:h.slice().reverse().map((x,i)=>({id:'c'+i,waktu:x.w,jenis:x.j,nama:NM[x.j],mapel:x.m,nilai:x.n,benar:x.b,jumlah:x.q,menit:x.d,topik:Object.keys(x.tp)}))}};
+  });
+  return {contoh:true,nama:'Kelas contoh',sekolah:'',kelasNama:'Kelas 6 Contoh',siswa,bersama:null,topik:tp.map(k=>({id:k,mapel:mp(k),nama:CONTOH_TOPIK[k][0]}))};
+}
+
 /* ---------- Akun guru ---------- */
 const badgeTka=x=>x.status==='Aktif'?'<span class="badge live" style="animation:none">Aktif sampai '+tglID(x.berlaku)+'</span>':x.status==='Habis'?'<span class="badge bad">Habis '+tglID(x.berlaku)+'</span>':'<span class="badge done">Belum aktif</span>';
 const perluBayar=x=>!x.menunggu&&(x.status!=='Aktif'||sisaHari(x.berlaku)<=7);
@@ -2530,19 +2603,20 @@ function bersamaGuru(d){
 }
 function tkGuru(d){
   d.siswa.sort((a,b)=>a.nama.localeCompare(b.nama,'id'));
-  tkWho(d.nama,'Akun guru',tkKeluar);
+  const cth=d.contoh;if(cth)contohWho();else tkWho(d.nama,'Akun guru',tkKeluar);
   const ak=d.siswa.filter(x=>x.status==='Aktif'),lengkap=ak.filter(x=>x.r&&Object.keys(TK_MAPEL).every(m=>x.r.asesmen[m]!==undefined)),nol=ak.filter(x=>!x.r||!x.r.akhir),diam=ak.filter(lamaDiam),tj=x=>{const t=x.r&&x.r.tugas;return !t&&(x.r||x.status!=='Aktif')?'<span class="mut">–</span>':!t||!t.buka?'<span class="mut">Belum mulai</span>':'<b>'+t.selesai+'</b> selesai'+(t.lewat?'<br><small class="mut">'+t.lewat+' terlewat</small>':'')},ada=d.siswa.length>0;
   const as=(x,m)=>x.r&&x.r.asesmen[m]!==undefined?'<b>'+fmtNilai(x.r.asesmen[m])+'</b>':'<span class="mut">Belum</span>';
-  $('#tk-main').innerHTML=tkTagihanGuru(d)+'<div class="page-head"><div><h2>'+(d.kelasNama?'Kelas '+esc(d.kelasNama.replace(/^kelas\s+/i,'')):'Kelas saya')+'</h2><p class="mut">'+esc(d.sekolah)+' · '+d.siswa.length+' dari '+d.harga.maks+' siswa</p></div><div style="display:flex;gap:8px;flex-wrap:wrap">'+
-    (d.buka&&ada&&d.siswa.length<d.harga.maks?'<button class="btn primary" data-gtambah>'+ic('plus')+' Tambah siswa</button>':'')+(ada?'<button class="btn outline" id="gr-kl">'+ic('file')+' Kartu login</button>':'')+'<button class="btn outline" id="gr-pw">Ganti password</button></div></div>'+hitungMundur(d.tka)+
+  $('#tk-main').innerHTML=(cth?contohCetak():tkTagihanGuru(d))+'<div class="page-head"><div><h2>'+(d.kelasNama?'Kelas '+esc(d.kelasNama.replace(/^kelas\s+/i,'')):'Kelas saya')+'</h2><p class="mut">'+(cth?d.siswa.length+' siswa karangan. Ketuk nama siswa untuk melihat rapornya.':esc(d.sekolah)+' · '+d.siswa.length+' dari '+d.harga.maks+' siswa')+'</p></div><div style="display:flex;gap:8px;flex-wrap:wrap">'+
+    (cth?'':(d.buka&&ada&&d.siswa.length<d.harga.maks?'<button class="btn primary" data-gtambah>'+ic('plus')+' Tambah siswa</button>':'')+(ada?'<button class="btn outline" id="gr-kl">'+ic('file')+' Kartu login</button>':'')+'<button class="btn outline" data-go="tka/contoh">Lihat kelas contoh</button><button class="btn outline" id="gr-pw">Ganti password</button>')+'</div></div>'+hitungMundur(d.tka)+
     (!ada?'<div class="panel" style="text-align:center;padding:40px 24px"><h3>Masukkan daftar siswa dulu</h3><p class="mut" style="margin:8px auto 18px;max-width:46ch">Tempel nama siswa dari Excel atau ketik satu per baris. Username dan PIN dibuat otomatis.</p>'+(d.buka?'<button class="btn primary lg" data-gtambah>'+ic('plus')+' Tambah siswa</button>':'<p>Pendaftaran sedang ditutup.</p>')+'</div>':
     '<div class="stats">'+stat('student','g',ak.length,'Siswa aktif')+stat('check','o',lengkap.length,'Selesai kedua asesmen awal')+stat('clock','',nol.length,'Aktif, belum mengerjakan')+'</div>'+
     (diam.length?'<div class="alert warn">'+ic('alert')+'<div><b>'+diam.length+' siswa sudah 3 hari atau lebih tidak mengerjakan tugas</b><ul class="tl-a">'+diam.map(x=>'<li><button class="btn outline sm" data-lihat="'+esc(x.id)+'">'+esc(x.nama)+'</button></li>').join('')+'</ul></div></div>':'')+bersamaGuru(d)+
     '<h3 style="margin:22px 0 10px">Peta kompetensi kelas</h3>'+petaKelasHTML(d)+
     '<div class="panel"><div class="panel-h"><h3>Daftar siswa</h3></div><div class="tbl-wrap"><table class="tbl tk-kls"><thead><tr><th>Siswa</th><th>Status</th><th>Tugas 7 hari</th><th class="num">Asesmen MTK</th><th class="num">Asesmen B. Indo</th><th class="num">Kegiatan 7 hari</th><th>Terakhir belajar</th><th></th></tr></thead><tbody>'+
-      d.siswa.map(x=>'<tr><td><b>'+esc(x.nama)+'</b><br><small class="mut">Kelas '+esc(x.kelas)+' · <code>'+esc(x.username)+'</code></small>'+(lamaDiam(x)?'<br><span class="tl-j">! '+teksDiam(lamaDiam(x))+'</span>':'')+'</td><td>'+(x.menunggu?'<span class="badge done">Menunggu pemeriksaan</span>':badgeTka(x))+'</td><td style="white-space:nowrap">'+tj(x)+'</td><td class="num">'+as(x,'MTK')+'</td><td class="num">'+as(x,'BIN')+'</td><td class="num">'+(x.r?x.r.minggu:'–')+'</td><td>'+(x.r&&x.r.akhir?tglJam(x.r.akhir):'<span class="mut">–</span>')+'</td><td class="aksi">'+(x.r?'<button class="btn soft sm" data-lihat="'+esc(x.id)+'">Lihat rapor</button>':x.status==='Belum aktif'&&!x.menunggu?'<button class="btn outline sm" data-ghapus="'+esc(x.id)+'">Hapus</button>':'')+'</td></tr>').join('')+'</tbody></table></div></div>');
-  hydrateIcons($('#tk-main'));
+      d.siswa.map(x=>'<tr><td><b>'+esc(x.nama)+'</b><br><small class="mut">Kelas '+esc(x.kelas)+(x.username?' · <code>'+esc(x.username)+'</code>':'')+'</small>'+(lamaDiam(x)?'<br><span class="tl-j">! '+teksDiam(lamaDiam(x))+'</span>':'')+'</td><td>'+(x.menunggu?'<span class="badge done">Menunggu pemeriksaan</span>':badgeTka(x))+'</td><td style="white-space:nowrap">'+tj(x)+'</td><td class="num">'+as(x,'MTK')+'</td><td class="num">'+as(x,'BIN')+'</td><td class="num">'+(x.r?x.r.minggu:'–')+'</td><td>'+(x.r&&x.r.akhir?tglJam(x.r.akhir):'<span class="mut">–</span>')+'</td><td class="aksi">'+(x.r?'<button class="btn soft sm" data-lihat="'+esc(x.id)+'">Lihat rapor</button>':x.status==='Belum aktif'&&!x.menunggu?'<button class="btn outline sm" data-ghapus="'+esc(x.id)+'">Hapus</button>':'')+'</td></tr>').join('')+'</tbody></table></div></div>')+(cth?contohPita():'');
+  hydrateIcons($('#tk-main'));tkGo();
   const ulang=()=>tkOrtu().catch(()=>{}),cari=id=>d.siswa.find(x=>x.id===id);
+  if(cth){$$('[data-lihat]').forEach(b=>b.onclick=()=>guruRapor(d,b.dataset.lihat));return}
   $('#gr-pw').onclick=tkSandi;
   $$('[data-gtambah]').forEach(b=>b.onclick=()=>guruTambahUI(d));
   $$('[data-gbayar]').forEach(b=>b.onclick=()=>guruBayarUI(d));
@@ -2599,8 +2673,8 @@ function guruBayarUI(d,lama){
 }
 async function guruRapor(d,id){
   tkMuat();scrollTo(0,0);
-  try{const x=await T('guruSiswa',{siswaId:id});
-    $('#tk-main').innerHTML='<button class="btn outline sm no-print" id="gs-b" style="margin-bottom:16px">← Kembali ke kelas</button><section class="tk-anak"><div class="panel tk-ah"><div><h3>'+esc(x.nama)+'</h3><small class="mut">Kelas '+esc(x.kelas)+' · '+esc(d.sekolah)+' · username <code>'+esc(x.username)+'</code></small><div style="margin-top:8px">'+badgeTka(x)+'</div></div><button class="btn outline no-print" id="gs-p">'+ic('file')+' Cetak rapor</button></div>'+raporIsi(x.rapor,true)+'</section>';
+  try{const x=d.contoh?d.siswa.find(y=>y.id===id):await T('guruSiswa',{siswaId:id});
+    $('#tk-main').innerHTML=(d.contoh?contohCetak():'')+'<button class="btn outline sm no-print" id="gs-b" style="margin-bottom:16px">← Kembali ke kelas</button><section class="tk-anak"><div class="panel tk-ah"><div><h3>'+esc(x.nama)+'</h3><small class="mut">Kelas '+esc(x.kelas)+(d.contoh?' · '+esc(d.kelasNama):' · '+esc(d.sekolah)+' · username <code>'+esc(x.username)+'</code>')+'</small><div style="margin-top:8px">'+badgeTka(x)+'</div></div><button class="btn outline no-print" id="gs-p">'+ic('file')+' Cetak rapor</button></div>'+raporIsi(x.rapor,true)+'</section>'+(d.contoh?contohPita():'');
     hydrateIcons($('#tk-main'));$('#gs-p').onclick=()=>window.print();$('#gs-b').onclick=()=>{tkGuru(d);scrollTo(0,0)};
     $$('[data-tinjau]').forEach(b=>b.onclick=()=>tkTinjau(()=>T('ortuTinjau',{siswaId:id,attemptId:b.dataset.tinjau})));
   }catch(e){if(!e.auth){toast(e.message,'bad');tkGuru(d)}}
