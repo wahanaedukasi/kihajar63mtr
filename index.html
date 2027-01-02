@@ -523,12 +523,29 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
 }
 /* ---------- Persiapan TKA ---------- */
 #v-tka .topbar .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+/* Menu atas halaman depan Persiapan TKA. Kosong (tidak tampil) di semua halaman lain. */
+#v-tka [data-bag]{scroll-margin-top:84px}#v-tka [data-bag]:focus{outline:none}#tk-who:empty,#tk-nav:empty{display:none}
+#tk-nav{display:flex;align-items:center}.tn-b,.tn-l button{font:inherit;cursor:pointer}
+.tn-l{display:flex;align-items:center;gap:2px}.tn-l button{background:none;border:0;color:#D6E1F8;font-weight:600;font-size:14px;padding:0 11px;min-height:40px;border-radius:9px;white-space:nowrap;text-align:left}
+.tn-l button:hover{background:rgba(255,255,255,.12);color:#fff}#tk-nav button:focus-visible{outline:3px solid #93B6FB;outline-offset:1px}
+.tn-l [aria-current]{color:#fff;box-shadow:inset 0 -3px 0 var(--gold);border-radius:9px 9px 0 0}
+.tn-b{display:none;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;padding:0 13px;min-height:44px;font-weight:700}
+.tn-m{position:relative;margin-left:8px}.tn-m>button{background:var(--gold);color:var(--b950);font-weight:700;padding:0 15px}.tn-m>button:hover{background:#FFC23D;color:var(--b950)}.tn-m>button:after{content:"";display:inline-block;width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 0 3px 9px}
+.tn-d{display:none;position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 18px 40px -14px rgba(7,19,52,.5);min-width:210px}.tn-m.buka .tn-d{display:grid}.tn-d button{color:var(--ink);min-height:44px}.tn-d button:hover{background:var(--b100);color:var(--b900)}
+.tk-bagian>h2{font-size:23px;color:var(--b900);margin:28px 0 14px}
+.tk-unggul{list-style:none;padding:0;margin:0 0 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tk-unggul li{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.tk-unggul i{flex:none;width:44px;height:44px;border-radius:12px;background:var(--b100);color:var(--b700);display:grid;place-items:center;font-size:21px}.tk-unggul b{font-size:16px}.tk-unggul p{color:var(--mut);font-size:14.5px;margin-top:3px}
+@media(min-width:601px) and (max-width:940px){.tk-langkah{grid-template-columns:1fr 1fr}}@media(max-width:940px){.tk-unggul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:600px){.tk-unggul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1020px){.tn-b{display:inline-flex}.tn-l{display:none;position:absolute;left:0;right:0;top:100%;background:var(--b900);border-top:1px solid rgba(255,255,255,.14);padding:10px 14px 16px;box-shadow:0 22px 34px -16px rgba(7,19,52,.7);max-height:calc(100vh - 64px);overflow:auto}#tk-nav.buka .tn-l{display:grid;gap:2px}.tn-l button{min-height:48px;font-size:16px;padding:0 14px}.tn-l [aria-current]{box-shadow:inset 4px 0 0 var(--gold);border-radius:0 9px 9px 0}
+.tn-m{margin:10px 0 0}.tn-m>button{display:none}.tn-d,.tn-m.buka .tn-d{display:grid;position:static;background:none;border:0;padding:0;gap:8px;box-shadow:none}.tn-d button,.tn-d button:hover{background:var(--gold);color:var(--b950);text-align:center;font-weight:700}}
 .tk-box{background:var(--b50);border-color:var(--b200)}.tk-box b{color:var(--b900)}.tk-box small{color:var(--mut)}
 .tk-hero{background:linear-gradient(135deg,var(--b800),var(--b950));color:#fff;border-radius:20px;padding:34px 30px;margin-bottom:18px}
 .tk-hero h1{font-size:32px;line-height:1.2;margin:14px 0 8px}.tk-hero p{color:#D6E1F8;max-width:56ch;margin-bottom:16px}.tk-hero small.mut{color:#C3D1F0}
 .tk-harga{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.tk-harga b{font-size:28px;font-weight:800}
 .tk-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn.tk-l{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4)}.btn.tk-l:hover{background:rgba(255,255,255,.2)}
 .tk-langkah{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}.tk-langkah>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.tk-langkah p{color:var(--mut);font-size:14px;margin-top:4px}
+.tk-jml dl{margin:0;display:flex;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 8px}.tk-jml dl>div{flex:1 1 150px;display:flex;flex-direction:column-reverse;padding:6px 18px;text-align:center}.tk-jml dl>div+div{border-left:1px solid var(--line)}.tk-jml dd{margin:0;font-size:36px;line-height:1.15;font-weight:800;color:var(--b900);font-variant-numeric:tabular-nums}.tk-jml dt{color:var(--mut);font-weight:600}.tk-isi dl>div{flex-direction:column}.tk-isi dt{order:2}.tk-isi dd+dd{order:3;font-size:13.5px;line-height:1.4;font-weight:400;color:var(--mut);margin-top:4px}.tk-jml>p{font-size:14px;margin:10px 0 28px}
+@media(max-width:600px){.tk-jml dl{display:grid;grid-template-columns:1fr 1fr;padding:12px 6px}.tk-jml dl>div{padding:10px 6px}.tk-jml dl>div:nth-child(odd){border-left:0}.tk-jml dl>div:last-child:nth-child(odd){grid-column:1/-1}.tk-jml dd{font-size:30px}}
+.tk-priv{max-width:720px!important}.tk-priv h3{margin:22px 0 8px}.tk-priv ul{margin:0 0 12px;padding-left:20px}.tk-priv li{margin-bottom:6px}.tk-priv .ingat{margin:18px 0}
 .tk-sempit{max-width:560px;margin-left:auto;margin-right:auto}.tk-sempit .lbl{margin:16px 0 8px}
 .tk-ah{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}.tk-ah h3{font-size:20px}
 .tk-anak{margin-bottom:34px}
@@ -622,7 +639,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
 .tk-peran.tk-paket{grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 8px}.tk-paket label{padding:12px}
 .tg-tk{list-style:none;padding:0;margin:14px 0 16px;border-top:1px solid var(--line)}.tk-guru .tg-tk{gap:0;margin:14px 0 18px}.tk-guru .tg-tk li{justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
 fieldset.tk-fs{border:0;padding:0;margin:0;min-width:0}
-.tk-guru{background:#fff;border:1px solid var(--b200);border-radius:20px;padding:28px 30px;margin:0 0 24px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}.tk-guru h2{font-size:23px;color:var(--b900);text-wrap:balance}.tk-guru ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:9px}.tk-guru li{display:flex;gap:10px;font-size:15px}.tk-guru li .svg{color:var(--ok);flex:none;margin-top:3px}
+.tk-guru{background:#fff;border:1px solid var(--b200);border-radius:20px;padding:28px 30px;margin:0 0 24px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:start}.tk-guru h2{font-size:23px;color:var(--b900);text-wrap:balance}.tk-guru ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:9px}.tk-guru li{display:flex;gap:10px;font-size:15px}.tk-guru li .svg{color:var(--ok);flex:none;margin-top:3px}
 .tg-harga b{display:block;font-size:34px;font-weight:800;color:var(--b900);line-height:1.1}.tg-harga p{color:var(--mut);font-size:14.5px;margin:4px 0 16px}
 .tk-masuk-k{color:#D6E1F8;font-size:14px;margin:14px 0 0!important}
 .tk-pl{border:1px solid var(--line);border-radius:12px;max-height:260px;overflow:auto;margin:10px 0}.tk-pl label{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid #EDF1F8;cursor:pointer}.tk-pl label:last-child{border-bottom:0}.tk-pl label:first-child{background:var(--b50);font-weight:700;position:sticky;top:0}.tk-pl input{width:18px;height:18px;flex:none}.tk-pl small{margin-left:auto;color:var(--mut);white-space:nowrap}
@@ -705,14 +722,14 @@ fieldset.tk-fs{border:0;padding:0;margin:0;min-width:0}
         <div><b>Persiapan TKA untuk siswa SD</b><small id="tka-link-h"></small></div>
         <button type="button" class="btn primary" id="btn-tka">Lihat</button>
       </div>
-      <p style="text-align:center;margin-top:10px;font-size:13px"><a href="#" class="lihat-paket">Lihat paket &amp; harga</a> &nbsp;·&nbsp; <a href="#" class="btn-panduan">▶ Video panduan</a></p>
+      <p style="text-align:center;margin-top:10px;font-size:13px"><a href="#" class="lihat-paket">Lihat paket &amp; harga</a> &nbsp;·&nbsp; <a href="#" class="btn-panduan">▶ Video panduan</a> &nbsp;·&nbsp; <a href="#/tka/privasi">Privasi</a></p>
     </div>
   </div>
 </section>
 
 <!-- ============================ PERSIAPAN TKA ============================ -->
 <section id="v-tka" class="view">
-  <header class="topbar"><a class="brand" href="#" id="tk-home" style="color:inherit;text-decoration:none"><div class="logo sm" data-ic="trophy"></div><span>SAKTI &middot; Persiapan TKA</span></a><div class="who" id="tk-who"></div></header>
+  <header class="topbar"><a class="brand" href="#" id="tk-home" style="color:inherit;text-decoration:none"><div class="logo sm" data-ic="trophy"></div><span>SAKTI &middot; Persiapan TKA</span></a><nav id="tk-nav" aria-label="Menu halaman"></nav><div class="who" id="tk-who"></div></header>
   <main class="wrap" id="tk-main"></main>
 </section>
 
@@ -802,6 +819,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzXlzg9imuBCrQY03Y66xNl
 
 /* ---------------- Ikon ---------------- */
 const IC = {
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
   trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
   shuffle:'<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -998,6 +1016,7 @@ function bacaRute(){
 }
 function setRute(path,ganti){
   path=normRute(path);
+  if(path!==gaRute){gaRute=path;clearTimeout(gaTunda);gaTunda=setTimeout(ukurHalaman,350)}   // ditunda sebentar: halaman yang langsung dialihkan tidak dihitung
   if(DI_GAS){try{google.script.history[ganti?'replace':'push'](null,null,'/'+path)}catch(e){}return}
   const h=path?'#/'+path:location.pathname+location.search;
   if(ruteAsli(location.hash)===path)return;
@@ -1007,6 +1026,61 @@ function bindRute(){
   if(DI_GAS){try{google.script.history.setChangeHandler(e=>ikutiRute(normRute(e&&e.location&&e.location.hash)))}catch(e){}}
   else window.addEventListener('popstate',()=>ikutiRute(normRute(location.hash)));
 }
+/* ---------------- Statistik pengunjung (Google Analytics 4) ----------------
+   Hanya tiga halaman yang diukur: halaman utama, halaman depan Persiapan TKA, dan pendaftaran. Alamat yang dikirim diambil dari
+   daftar tetap di bawah, bukan dari address bar, jadi kode, ID, dan token tidak pernah ikut. 'ga-disable' selalu menyala dan hanya
+   dibuka sebentar oleh gaKirim, jadi pengukuran otomatis Google (riwayat, formulir, tautan keluar) tidak ikut terkirim.
+   Dari halaman lain hanya ada dua event tunggal: lihat_kelas_contoh dan kirim_bukti_bayar (ukurSekali).
+   Jangan pernah menambahkan nama, nomor HP, sekolah, nilai, atau kode login ke ukur().
+   Aktif hanya di we-sakti.click. Uji coba: buka alamat dengan ?ga_uji=1 (berlaku sampai tab ditutup, atau ?ga_uji=0). */
+const GA_ID='G-76L2ZSJMEZ',GA_HAL={'':['/','Halaman utama'],'tka':['/tka','Persiapan TKA'],'tka/daftar':['/tka/daftar','Pendaftaran']};
+const GA_UJI=(()=>{try{const q=new URLSearchParams(location.search).get('ga_uji');if(q==='1')sessionStorage.setItem('ga_uji','1');if(q==='0')sessionStorage.removeItem('ga_uji');return sessionStorage.getItem('ga_uji')==='1'}catch(e){return false}})();
+const GA_NYALA=!DI_GAS&&(location.hostname==='we-sakti.click'||GA_UJI);
+let gaRute=null,gaAkhir=null,gaDari='',gaIzin=0,gaMuat=false,gaTunda=0,gaUtm=true;
+function gtag(){(window.dataLayer=window.dataLayer||[]).push(arguments)}
+const gaTolak=()=>!!LS.get('lcc_tanpa_ukur');
+function gaBoleh(){
+  if(!GA_NYALA||gaTolak())return false;
+  if(gaRute===null||!GA_HAL[gaRute])return false;
+  return gaRute?$('#v-tka').classList.contains('on'):$('#v-home').classList.contains('on')&&!(S.admin&&S.admin.token)&&!(S.peserta&&S.peserta.token);
+}
+if(GA_NYALA)Object.defineProperty(window,'ga-disable-'+GA_ID,{get:()=>!(gaIzin>0)});
+function gaSiap(){
+  if(gaMuat)return;gaMuat=true;
+  const tanpaIklan={allow_google_signals:false,allow_ad_personalization_signals:false};
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+  gtag('set',tanpaIklan);gtag('set','send_page_view',false);gtag('js',new Date());   // 'set' ini wajib: tanpa itu page_view pertama terkirim dua kali
+  gtag('config',GA_ID,Object.assign({send_page_view:false},tanpaIklan,GA_UJI?{debug_mode:true}:{}));
+  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
+}
+/** Alamat biasa tanpa tanda pagar. Hanya parameter utm_ yang dibawa, dan hanya pada halaman pertama. */
+function gaAlamat(path){
+  const q=new URLSearchParams();
+  if(gaUtm)new URLSearchParams(location.search).forEach((v,k)=>{if(/^utm_(source|medium|campaign|term|content|id)$/.test(k)&&v)q.set(k,v.slice(0,100))});
+  const s=q.toString();return location.origin+path+(s?'?'+s:'');
+}
+function gaAsal(){try{const o=document.referrer?new URL(document.referrer).origin:'';return o&&o!==location.origin?o+'/':''}catch(e){return ''}}
+/** Satu-satunya jalan keluar ke Google: izin dibuka sampai event ini diproses, lalu ditutup lagi. */
+function gaKirim(nama,data){
+  let buka=true;const tutup=()=>{if(buka){buka=false;gaIzin--}};
+  gaIzin++;gaSiap();gtag('event',nama,Object.assign({event_callback:tutup},data));setTimeout(tutup,4000);
+}
+/** Satu page_view tiap halaman berganti. Menggulir lewat menu tidak mengganti halaman, jadi tidak dihitung. */
+function ukurHalaman(){
+  clearTimeout(gaTunda);if(!GA_NYALA||gaRute===gaAkhir)return;
+  gaAkhir=gaRute;if(!gaBoleh())return;
+  const h=GA_HAL[gaRute],d={page_location:gaAlamat(h[0]),page_title:h[1],page_referrer:gaDari||gaAsal()};
+  gaUtm=false;gaDari=location.origin+h[0];
+  gtag('set',d);gaKirim('page_view',d);
+}
+function ukur(nama,data){if(!GA_NYALA)return;ukurHalaman();if(gaBoleh())gaKirim(nama,data)}
+/** Satu event dari halaman yang tidak diukur: izin dibuka hanya sampai event itu terkirim. */
+function ukurSekali(nama,path,judul){
+  if(!GA_NYALA||gaTolak())return;ukurHalaman();
+  const d={page_location:gaAlamat(path),page_title:judul,page_referrer:gaDari||gaAsal()};
+  gaUtm=false;gtag('set',d);gaKirim(nama,d);
+}
+const ukurDaftar=()=>({peran:TKP==='Guru'?'guru':'orang_tua',paket:TKC?'uji_coba':'penuh'});
 const halamanAwal=()=>isRole('PEMILIK')?'ownDaftar':'dash';
 function showHome(tab,ganti){
   if(!$('#v-home').classList.contains('on'))show('v-home');
@@ -2282,15 +2356,16 @@ function hargaTka(h){
     (h.hargaNanti?'<small class="mut">Berlaku sampai '+tglID(h.sampai)+'. Setelah itu '+rupiah(h.hargaNanti)+'.</small>':'');
 }
 function bukaTka(path,ganti){
-  path=/^tka\/(ortu|siswa|daftar|contoh|materi\/[\w-]{1,20})$/.test(path)?path:'tka';
+  path=/^tka\/(ortu|siswa|daftar|contoh|privasi|materi\/[\w-]{1,20})$/.test(path)?path:'tka';
   if(path.indexOf('tka/materi/')===0&&(!siswaTka()||S.peserta.coba)){path='tka/siswa';ganti=true}
   show('v-tka');setRute(path,ganti);
   const m=$('#tk-main'),salah=e=>{if(!e.auth)m.innerHTML=errBox(e.message)+'<button class="btn outline" id="tk-ul">'+ic('refresh')+' Muat ulang</button>';const u=$('#tk-ul');if(u)u.onclick=()=>bukaTka(path,true)};
-  $('#tk-who').innerHTML='';
+  $('#tk-who').innerHTML='';$('#tk-nav').innerHTML='';
   if(path==='tka/ortu'){if(!OT.get())return tkMasukOrtu();tkMuat();return tkOrtu().catch(salah)}
   if(path==='tka/siswa'){if(!siswaTka())return tkMasukSiswa();tkMuat();return (S.peserta.coba?tkCobaSiswa:tkSiswa)().catch(e=>{if(e.auth)return logoutPeserta(e.message);salah(e)})}
   if(path.indexOf('tka/materi/')===0){tkMuat();return tkMateri(path.slice(11)).catch(e=>{if(e.auth)return logoutPeserta(e.message);toast(e.message,'warn');bukaTka('tka/siswa',true)})}
-  if(path==='tka/contoh')return tkGuru(contohKelas());
+  if(path==='tka/contoh'){ukurSekali('lihat_kelas_contoh','/tka/contoh','Kelas contoh');return tkGuru(contohKelas())}
+  if(path==='tka/privasi')return tkPrivasi();
   if(path==='tka/daftar')return tkInfo().then(tkDaftar).catch(salah);
   tkInfo().then(tkDepan).catch(salah);
 }
@@ -2304,7 +2379,7 @@ const tglPendek=ms=>new Date(ms).toLocaleDateString('id-ID',{day:'numeric',month
 function flayerTka(t){
   if(!t.harga)return '';
   const promo=t.hargaNanti>t.harga,sisa=promo?Math.floor((t.sampai-Date.now())/864e5):0,isi=['Asesmen awal Matematika & Bahasa Indonesia','Peta kompetensi 16 topik','Latihan dari topik terlemah, sampai 5 kali sehari','3 try out untuk tiap mapel','Akun orang tua berisi rapor dan saran belajar'];
-  return '<section class="tk-flayer'+(promo?'':' biasa')+'" id="tk-flayer"><div class="fl-kiri">'+
+  return '<section class="tk-flayer'+(promo?'':' biasa')+'" id="tk-flayer" data-bag="harga"><div class="fl-kiri">'+
     '<span class="fl-pita">'+(promo?'Promo diskon '+diskonTka(t)+'%':t.perdana?'Harga perdana':'Biaya paket')+'</span>'+
     (promo?'<p class="fl-lama"><s>'+rupiah(t.hargaNanti)+'</s><span>harga normal mulai '+tglPendek(t.sampai+36e5)+'</span></p>':'')+
     '<p class="fl-harga"><small>Rp</small><b>'+Number(t.harga).toLocaleString('id-ID').replace(/\.000$/,'')+'</b><span>ribu</span></p><p class="fl-per">untuk '+t.hari+' hari, per siswa</p>'+
@@ -2319,7 +2394,7 @@ const TK_VIDEO=[
   {id:'yUYTiP6S3LQ',judul:'Fitur akun orang tua',ket:'Membaca rapor, menambah anak, dan memperpanjang'},
   {id:'h6ZEB2NOp_w',judul:'Penggunaan oleh siswa',ket:'Asesmen awal, latihan topik, dan try out'},
   {id:'34FNbwxWZ_E',judul:'Panduan untuk guru',ket:'Mengelola satu kelas dalam satu akun'}];
-const tkVideoHTML=()=>'<section class="tk-video"><h2>Video tutorial</h2><p class="mut">Pilih video sesuai yang ingin dilihat. Bisa ditonton layar penuh.</p><div class="tk-vg">'+TK_VIDEO.map((v,i)=>
+const tkVideoHTML=()=>'<section class="tk-video" data-bag="panduan"><h2>Video tutorial</h2><p class="mut">Pilih video sesuai yang ingin dilihat. Bisa ditonton layar penuh.</p><div class="tk-vg">'+TK_VIDEO.map((v,i)=>
   '<button type="button" class="vp-card" data-tkv="'+i+'"><div class="vp-th" style="background-image:url(https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg)"></div><div class="vp-b"><b>'+(i+1)+'. '+esc(v.judul)+'</b><small>'+esc(v.ket)+'</small></div></button>').join('')+'</div></section>';
 function tkVideo(i){
   const v=TK_VIDEO[i],n=TK_VIDEO[i+1];
@@ -2347,16 +2422,96 @@ const namaTingkat=(g,i)=>g.tingkat[i][0]+(i===g.tingkat.length-1?' siswa atau le
 /** Tawaran untuk guru di halaman depan. */
 function guruTka(t){
   if(!t.guru)return '';
-  return '<section class="tk-guru"><div><h2>Untuk guru: satu kelas dalam satu akun</h2><ul>'+['Tempel daftar nama, semua akun siswa langsung jadi','Cetak kartu login untuk dibagikan','Lihat topik mana yang belum dikuasai, siswa demi siswa','Satu kali bayar untuk banyak siswa'].map(x=>'<li>'+ic('check')+'<span>'+x+'</span></li>').join('')+'</ul></div>'+
+  return '<section class="tk-guru" data-bag="guru"><div><h2>Untuk guru: satu kelas dalam satu akun</h2><ul>'+['Tempel daftar nama, semua akun siswa langsung jadi','Cetak kartu login untuk dibagikan','Lihat topik mana yang belum dikuasai, siswa demi siswa','Satu kali bayar untuk banyak siswa'].map(x=>'<li>'+ic('check')+'<span>'+x+'</span></li>').join('')+'</ul></div>'+
     '<div class="tg-harga"><b>'+rupiah(t.guru.harga)+'</b><p style="margin-bottom:0">per siswa, minimal '+t.guru.min+' siswa</p><ul class="tg-tk">'+t.guru.tingkat.map((x,i)=>'<li><span>'+namaTingkat(t.guru,i)+'</span><strong>aktif '+x[1]+' hari</strong></li>').join('')+'</ul>'+(t.buka?'<button class="btn primary lg block" data-go="tka/daftar" data-peran="Guru">Daftar sebagai guru</button>'+(t.coba&&t.coba.buka?'<button class="btn gold block" style="margin-top:10px" data-go="tka/daftar" data-peran="Guru" data-coba="1">Coba gratis '+cobaLama(t.coba.jam)+'</button>':''):'')+'<button class="btn outline block" style="margin-top:10px" data-go="tka/contoh">Lihat kelas contoh</button></div></section>';
+}
+/* ---------- Keunggulan & menu atas (hanya halaman depan) ---------- */
+const TK_UNGGUL=[
+  ['chart','Peta 16 topik','Persen benar terlihat di tiap topik: 9 topik Matematika dan 7 topik Bahasa Indonesia.'],
+  ['target','Latihan dari topik terlemah','Saat siswa mengulang topik yang sama, soalnya berganti.'],
+  ['book','Materi interaktif','Penjelasan bergambar dan contoh, lalu siswa langsung mencoba 5 soal.'],
+  ['check','Tugas harian','Setiap hari siswa tahu apa yang perlu dikerjakan. Hari yang terlewat digeser, tidak menumpuk.'],
+  ['file','Rapor kemajuan','Grafik nilai dan saran untuk mendampingi anak, bisa dicetak.'],
+  ['users','Try Out Bersama','Dikerjakan serentak sesuai jadwal. Yang pertama 24 Januari 2027.']];
+const unggulTka=()=>'<section class="tk-bagian" data-bag="unggul"><h2>Keunggulan</h2><ul class="tk-unggul">'+TK_UNGGUL.map(x=>'<li><i>'+ic(x[0])+'</i><div><b>'+x[1]+'</b><p>'+x[2]+'</p></div></li>').join('')+'</ul></section>';
+const TK_MENU=[['cara','Cara Kerja'],['unggul','Keunggulan'],['guru','Untuk Guru'],['harga','Harga'],['isi','Isi Paket'],['pengguna','Pengguna'],['panduan','Panduan']];
+const tkBag=k=>$('#tk-main [data-bag="'+k+'"]');
+let tnPilih='';   // menu yang baru diklik: tandanya tetap sampai pengunjung menggulir sendiri
+/** Bagian yang tidak ada di halaman tidak mendapat menu. Alamat tetap #/tka karena menggulir memakai scrollIntoView. */
+function tkMenu(){
+  const n=$('#tk-nav');tnPilih='';n.classList.remove('buka');
+  n.innerHTML='<button type="button" class="tn-b" aria-expanded="false" aria-controls="tn-l">'+ic('menu')+'<span>Menu</span></button><div class="tn-l" id="tn-l">'+
+    TK_MENU.map(x=>'<button type="button" data-ke="'+x[0]+'"'+(tkBag(x[0])?'':' hidden')+'>'+x[1]+'</button>').join('')+
+    '<div class="tn-m"><button type="button" aria-expanded="false" aria-controls="tn-d">Masuk</button><div class="tn-d" id="tn-d"><button type="button" data-masuk="tka/ortu">Masuk orang tua / guru</button><button type="button" data-masuk="tka/siswa">Masuk siswa</button></div></div></div>';
+  const b=n.querySelector('.tn-b'),m=n.querySelector('.tn-m'),mb=m.firstElementChild;
+  b.onclick=()=>tnBuka(n,b,!n.classList.contains('buka'));mb.onclick=()=>tnBuka(m,mb,!m.classList.contains('buka'));
+  n.querySelectorAll('[data-masuk]').forEach(x=>x.onclick=()=>{ukur('klik_menu',{nama_menu:x.textContent});bukaTka(x.dataset.masuk)});
+  n.querySelectorAll('[data-ke]').forEach(x=>x.onclick=()=>{
+    const s=tkBag(x.dataset.ke);tnTutup();if(!s)return;ukur('klik_menu',{nama_menu:x.textContent});
+    tnPilih=x.dataset.ke;tnTanda();s.tabIndex=-1;s.focus({preventScroll:true});
+    s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
+  n.onkeydown=e=>{if(e.key!=='Escape')return;const f=m.classList.contains('buka')?mb:b;if(tnTutup())f.focus()};
+  n.onfocusout=e=>{if(e.relatedTarget&&!n.contains(e.relatedTarget))tnTutup()};
+  tnTanda();
+}
+function tnBuka(el,btn,on){el.classList.toggle('buka',on);btn.setAttribute('aria-expanded',on)}
+function tnTutup(){const n=$('#tk-nav'),b=n.querySelector('.tn-b');if(!b)return false;const m=n.querySelector('.tn-m'),ada=n.classList.contains('buka')||m.classList.contains('buka');tnBuka(n,b,false);tnBuka(m,m.firstElementChild,false);return ada}
+function tnTanda(){
+  const l=$$('#tk-nav [data-ke]:not([hidden])');if(!l.length)return;
+  let k=tnPilih;
+  if(!k){const batas=innerHeight*.35;l.forEach(x=>{const s=tkBag(x.dataset.ke);if(s&&s.getBoundingClientRect().top<=batas)k=x.dataset.ke});
+    if(scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-4)k=l[l.length-1].dataset.ke}
+  l.forEach(x=>x.dataset.ke===k?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));
+}
+let tnAntre=0;
+addEventListener('scroll',()=>{if(tnAntre)return;tnAntre=requestAnimationFrame(()=>{tnAntre=0;tnTanda()})},{passive:true});
+['wheel','touchmove','keydown'].forEach(t=>addEventListener(t,e=>{if(t==='keydown'&&!/^(Arrow|Page|Home|End| )/.test(e.key))return;if(!$('#tk-nav').contains(e.target))tnPilih=''},{passive:true}));
+document.addEventListener('pointerdown',e=>{const n=$('#tk-nav');if(!n.contains(e.target)){tnPilih='';tnTutup()}});
+/* ---------- Isi paket program ----------
+   Tampil selama jumlah pengguna disembunyikan atau belum mencapai batas; tkPengguna() menggantinya bila angkanya tampil.
+   Angka harus sama dengan isi sebenarnya: 10 paket x 30 soal x 2 mapel, 3 try out tiap mapel, jadwal = PTKA_BERSAMA di Code.gs. */
+const TK_BERSAMA=['2027-01-24','2027-02-21','2027-03-21','2027-04-03'];
+function isiPaketTka(){
+  const b=TK_BERSAMA.map(x=>Date.parse(x+'T21:00:00+07:00')).filter(x=>x>Date.now()),tg=x=>WIB(x,{day:'numeric',month:'short',year:'numeric'});
+  const l=[['600','Soal','300 Matematika dan 300 Bahasa Indonesia'],['16','Topik','Lengkap dengan peta kompetensi dan materi'],['6','Try out','3 Matematika dan 3 Bahasa Indonesia']];
+  if(b.length)l.push([String(b.length),'Try Out Bersama',b.length>1?tg(b[0])+' sampai '+tg(b[b.length-1]):tg(b[0])]);
+  return '<section class="tk-bagian tk-jml tk-isi" id="tk-jml" data-bag="isi"><h2>Isi paket program</h2><dl>'+l.map(x=>'<div><dt>'+x[1]+'</dt><dd>'+x[0]+'</dd><dd>'+x[2]+'</dd></div>').join('')+'</dl>'+(b.length?'<p class="mut">Try Out Bersama bisa diikuti selama paket masih aktif pada tanggalnya.</p>':'')+'</section>';
+}
+/* ---------- Jumlah pengguna ----------
+   Dimuat sesudah halaman tampil. Gagal, disembunyikan, atau semua angka di bawah batas → bagian dan menunya tidak muncul. */
+const TK_JML=[['sekolah','Sekolah'],['guru','Guru'],['ortu','Orang Tua'],['siswa','Siswa']];
+let jmlData=null,jmlWaktu=0,jmlGerak=false;
+function tkPengguna(){
+  const ada=jmlData&&Date.now()-jmlWaktu<6e5?Promise.resolve(jmlData):api('jumlahPengguna').then(d=>{jmlWaktu=Date.now();return jmlData=d});
+  ada.then(d=>{
+    const el=$('#tk-jml'),l=TK_JML.filter(x=>d&&typeof d[x[0]]==='number'&&d[x[0]]>0),f=n=>n.toLocaleString('id-ID');if(!el||!l.length)return;
+    el.outerHTML='<section class="tk-bagian tk-jml" data-bag="pengguna"><h2>Pengguna Persiapan TKA</h2><dl>'+l.map(x=>'<div><dt>'+x[1]+'</dt><dd>'+f(d[x[0]])+'</dd></div>').join('')+'</dl><p class="mut">Akun pengguna Persiapan TKA SAKTI yang pernah aktif.</p></section>';
+    const m=$('#tk-nav [data-ke=pengguna]');if(m)m.hidden=false;const mi=$('#tk-nav [data-ke=isi]');if(mi)mi.hidden=true;tnTanda();
+    if(jmlGerak||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    const s=tkBag('pengguna'),io=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;io.disconnect();if(jmlGerak)return;jmlGerak=true;
+      const dd=[...s.querySelectorAll('dd')],akhir=l.map(x=>d[x[0]]),t0=performance.now(),beres=()=>dd.forEach((x,i)=>x.textContent=f(akhir[i]));let sudah=false;
+      const jalan=t=>{if(sudah)return;const p=Math.min(1,Math.max(0,(t-t0)/800)),q=1-Math.pow(1-p,3);if(p>=1){sudah=true;return beres()}dd.forEach((x,i)=>x.textContent=f(Math.round(akhir[i]*q)));requestAnimationFrame(jalan)};
+      requestAnimationFrame(jalan);setTimeout(()=>{sudah=true;beres()},1000)},{threshold:.4});
+    io.observe(s.querySelector('dl'))}).catch(()=>{});
+}
+/* ---------- Halaman privasi ---------- */
+function tkPrivasi(){
+  const b=(j,l)=>'<h3>'+j+'</h3><ul>'+l.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+  $('#tk-main').innerHTML='<article class="panel tk-sempit tk-priv"><h2>Privasi dan data Anda</h2><p>Halaman ini menjelaskan data apa yang dipakai Persiapan TKA SAKTI dan untuk apa.</p>'+
+    b('Data yang Anda isi',['<b>Orang tua atau guru:</b> nama, nomor WhatsApp, email bila diisi, dan nama sekolah untuk guru.','<b>Siswa:</b> nama, serta kelas dan asal sekolah bila diisi.','<b>Selama belajar:</b> jawaban dan nilai siswa.','<b>Saat membayar:</b> gambar bukti pembayaran.'])+
+    b('Dipakai untuk apa',['Membuat akun, menyusun latihan, dan menampilkan rapor.','Memeriksa pembayaran dan mengabari Anda.','Hasil siswa dilihat oleh orang tua atau guru pemilik akun dan pengelola SAKTI.'])+
+    b('Meminta data dihapus',['Hubungi pengelola Wahana Edukasi lewat WhatsApp. Tombolnya ada di halaman pembayaran pada akun Anda.'])+
+    '<h3>Statistik pengunjung</h3><p>Kami memakai Google Analytics untuk mengetahui berapa orang yang membuka halaman utama, halaman depan Persiapan TKA, dan pendaftaran, serta dari mana mereka datang. Google Analytics menyimpan cookie di perangkat Anda untuk membedakan pengunjung.</p><ul><li>Nama, nomor HP, sekolah, nilai, dan kode login tidak dikirim ke Google Analytics.</li><li>Halaman siswa dan halaman akun tidak diukur. Yang dicatat hanya bahwa sebuah bukti pembayaran telah dikirim, tanpa nama dan jumlahnya.</li><li>Fitur iklan Google (Google Signals dan personalisasi iklan) dimatikan.</li></ul>'+
+    '<label class="ingat"><input type="checkbox" id="pv-u"'+(gaTolak()?' checked':'')+'><span>Jangan hitung kunjungan dari perangkat ini</span></label><button class="btn outline" data-go="tka">← Halaman depan</button></article>';
+  tkGo();$('#pv-u').onchange=e=>{if(e.target.checked)LS.set('lcc_tanpa_ukur',1);else LS.del('lcc_tanpa_ukur');toast(e.target.checked?'Kunjungan dari perangkat ini tidak dihitung.':'Kunjungan dihitung lagi.','ok')};
 }
 function tkDepan(t){
   $('#tk-main').innerHTML=ajakanHTML(t)+'<div class="tk-hero"><span class="eyebrow">Sekolah Dasar</span><h1>Persiapan TKA di rumah dan di kelas</h1><p>Siswa mengerjakan asesmen awal, lalu berlatih dari topik yang paling perlu. Orang tua dan guru melihat hasil tiap anak di akun sendiri.</p>'+
     (t.buka&&t.hargaNanti?'<button type="button" class="tk-intip" id="tk-intip">'+ic('star')+' Ada harga khusus sampai '+tglPendek(t.sampai)+'. Lihat promonya</button>':'')+
     '<div class="tk-cta">'+(t.buka?(t.coba&&t.coba.buka?'<button class="btn gold lg" data-go="tka/daftar" data-coba="1">Coba gratis '+cobaLama(t.coba.jam)+'</button><button class="btn lg tk-l" data-go="tka/daftar">Daftar paket penuh</button>':'<button class="btn gold lg" data-go="tka/daftar">Daftar sekarang</button>'):'<span class="badge draft">Pendaftaran belum dibuka</span>')+'<button class="btn lg tk-l" data-go="tka/ortu">Masuk orang tua / guru</button><button class="btn lg tk-l" data-go="tka/siswa">Masuk siswa</button><button class="btn lg tk-l" data-go="tka/contoh">Lihat kelas contoh</button></div><p class="tk-masuk-k">Orang tua mendaftarkan anaknya sendiri. Guru mendaftarkan siswa di kelasnya.</p></div>'+
-    '<div class="tk-langkah"><div><b>1. Asesmen awal</b><p>30 soal Matematika dan 30 soal Bahasa Indonesia.</p></div><div><b>2. Peta kompetensi</b><p>16 topik ditandai siap, perlu latihan, atau prioritas.</p></div><div><b>3. Latihan topik</b><p>10 soal, 20 menit, dipilih dari topik terlemah.</p></div><div><b>4. Try out & rapor</b><p>Simulasi 30 soal, hasilnya masuk ke akun orang tua atau guru.</p></div></div>'+flayerTka(t)+guruTka(t)+tkVideoHTML()+
-    '<p class="mut" style="font-size:13px">Soal disusun Wahana Edukasi mengikuti susunan kisi-kisi TKA SD.</p>';
-  tkGo();
+    '<section class="tk-bagian" data-bag="cara"><h2>Cara kerja</h2><div class="tk-langkah"><div><b>1. Asesmen awal</b><p>30 soal Matematika dan 30 soal Bahasa Indonesia.</p></div><div><b>2. Peta kompetensi</b><p>16 topik ditandai siap, perlu latihan, atau prioritas.</p></div><div><b>3. Latihan topik</b><p>10 soal, 20 menit, dipilih dari topik terlemah.</p></div><div><b>4. Try out & rapor</b><p>Simulasi 30 soal, hasilnya masuk ke akun orang tua atau guru.</p></div></div></section>'+unggulTka()+guruTka(t)+flayerTka(t)+isiPaketTka()+tkVideoHTML()+
+    '<p class="mut" style="font-size:13px">Soal disusun Wahana Edukasi mengikuti susunan kisi-kisi TKA SD. <a href="#/tka/privasi" data-go="tka/privasi">Privasi dan data</a></p>';
+  tkGo();tkMenu();tkPengguna();
   $$('[data-tkv]').forEach(b=>b.onclick=()=>tkVideo(+b.dataset.tkv));
   const s=$('#tk-intip');if(s)s.onclick=()=>$('#tk-flayer').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
 }
@@ -2379,7 +2534,7 @@ function tkDaftar(t){
     '<fieldset class="tk-fs" data-fs="Guru"><div class="fd-pn"><fieldset class="tk-peran tk-paket"><legend>Pilih paket guru</legend>'+(g.tingkat||[]).map((x,i)=>'<label><input type="radio" name="pilihan" value="'+x[0]+'"'+(i?'':' checked')+'><span><b>'+x[0]+' siswa</b><small>Aktif '+x[1]+' hari<br>'+rupiah(x[0]*g.harga)+'</small></span></label>').join('')+'</fieldset><p class="mut" style="font-size:14px;margin-bottom:14px">Lebih dari 10 siswa juga aktif 100 hari. Masa aktif mengikuti jumlah siswa dalam satu kali bayar.</p></div><div class="lbl">Data kelas</div><div class="g2"><label class="f">Nama sekolah<input name="gsekolah" required maxlength="100" autocomplete="organization"></label><label class="f">Nama kelas (opsional)<input name="gkelas" maxlength="40" placeholder="cth. 6A"></label></div><p class="mut fd-pn" style="font-size:14px;margin-bottom:14px">Daftar siswa ditambahkan setelah akun jadi. Cukup tempel nama dari Excel.</p></fieldset><div id="fd-cs"></div>'+
     '<input class="hp-f" name="situs" tabindex="-1" autocomplete="off">'+
     '<label class="ingat"><input type="checkbox" name="setuju" required><span id="fd-s"></span></label><div class="tk-biaya fd-pn"><small>Biaya, dibayar setelah akun jadi</small><div id="fd-h"></div></div>'+
-    (cb?'<div class="alert info hidden" id="fd-cb">'+ic('info')+'<div>Waktu '+cobaLama(cb.jam)+' dihitung sejak siswa pertama mengerjakan soal. Mulai paling lambat '+cb.batas+' hari setelah mendaftar.<br><b>Data uji coba dihapus '+cb.simpan+' hari setelah uji coba berakhir bila tidak dilanjutkan.</b></div></div>':'')+'<button class="btn primary block lg" type="submit" id="fd-ok">Buat akun</button></form><p style="text-align:center;margin-top:12px;font-size:14px">Sudah punya akun? <a href="#" data-go="tka/ortu">Masuk</a></p></div>';
+    (cb?'<div class="alert info hidden" id="fd-cb">'+ic('info')+'<div>Waktu '+cobaLama(cb.jam)+' dihitung sejak siswa pertama mengerjakan soal. Mulai paling lambat '+cb.batas+' hari setelah mendaftar.<br><b>Data uji coba dihapus '+cb.simpan+' hari setelah uji coba berakhir bila tidak dilanjutkan.</b></div></div>':'')+'<button class="btn primary block lg" type="submit" id="fd-ok">Buat akun</button></form><p style="text-align:center;margin-top:12px;font-size:14px">Sudah punya akun? <a href="#" data-go="tka/ortu">Masuk</a> &nbsp;·&nbsp; <a href="#/tka/privasi" target="_blank" rel="noopener">Privasi dan data</a></p></div>';
   tkGo();
   let csk='';
   const atur=()=>{const gr=TKP==='Guru',k=TKC?TKP:'';
@@ -2392,10 +2547,11 @@ function tkDaftar(t){
   $$('#tk-fd [name=pilihan]').forEach(x=>x.onchange=()=>atur());
   $$('#tk-fd [name=peran]').forEach(x=>x.onchange=()=>{TKP=x.value;$('#tk-fd').setuju.checked=false;atur()});
   $$('#tk-fd [name=cara]').forEach(x=>x.onchange=()=>{TKC=x.value==='coba';atur()});atur();
+  let mulai=false;$('#tk-fd').addEventListener('input',e=>{if(mulai||/^(radio|checkbox)$/.test(e.target.type)||!e.target.value)return;mulai=true;ukur('mulai_daftar',ukurDaftar())});
   $('#tk-fd').onsubmit=e=>{e.preventDefault();const f=e.target,gr=TKP==='Guru';withBtn(f.querySelector('[type=submit]'),async()=>{
     try{if(TKC)return await cobaKirimDaftar(f,cb);
       const r=await api('tkaDaftar',{ortu:{nama:f.nama.value,wa:f.wa.value,email:f.email.value,password:f.password.value,peran:TKP,sekolah:gr?f.gsekolah.value:'',kelasNama:gr?f.gkelas.value:'',pilihan:gr?+f.pilihan.value:0},siswa:gr?null:tkAmbilSiswa(f),ajakan:kodeAjakan(),setuju:f.setuju.checked,situs:f.situs.value});
-      if(!r.token)return;
+      if(!r.token)return;ukur('selesai_daftar',ukurDaftar());
       if(gr){OT.set({token:r.token,nama:r.nama});toast('Akun guru berhasil dibuat.','ok');return bukaTka('tka/ortu',true)}
       OT.set({token:r.token,nama:r.nama});tkAkun('Akun berhasil dibuat',r.akun,'Langkah berikutnya: bayar lewat QRIS dan unggah buktinya dari akun orang tua.');bukaTka('tka/ortu',true)}
     catch(err){toast(err.message,'bad')}})};
@@ -2729,16 +2885,16 @@ function cobaSisa(ms){const j=Math.floor(ms/36e5),h=Math.floor(j/24);return j<1?
 const cobaSiswaIni=()=>siswaTka()&&S.peserta.coba;
 function cobaJadiSiswa(r){LS.del('lcc_cur');LS.del('lcc_ready');S.peserta=Object.assign({ptka:1,token:r.token},r.peserta);LS.set('lcc_p',S.peserta);bukaTka('tka/siswa')}
 /** Isian nama siswa uji coba: n siswa, yang pertama wajib. */
-const cobaFormSiswa=(n,gr)=>'<div class="lbl">'+(gr?'Siswa yang ikut uji coba':'Data anak')+'</div>'+Array.from({length:n},(_,i)=>'<div class="g2 cb-fs"><label class="f">Nama '+(gr?'siswa':'anak')+(n>1?' '+(i+1)+(i?' (boleh dikosongkan)':''):'')+'<input name="cnama'+i+'"'+(i?'':' required')+' maxlength="60"></label>'+tkKelasIn('ckelas'+i)+'</div>').join('')+(gr?'<p class="mut" style="font-size:14px;margin-bottom:14px">Siswa lain bisa ditambahkan nanti, saat kelas dilanjutkan ke paket penuh.</p>':'');
+const cobaFormSiswa=(n,gr)=>'<div class="lbl">'+(gr?'Siswa yang ikut uji coba':'Data anak')+'</div>'+Array.from({length:n},(_,i)=>'<div class="g2 cb-fs"><label class="f">Nama '+(gr?'siswa':'anak')+(n>1?' '+(i+1)+(i?' (boleh dikosongkan)':''):'')+'<input name="cnama'+i+'"'+(i?'':' required')+' maxlength="60"></label>'+tkKelasIn('ckelas'+i)+'</div>').join('')+(gr?'':'<label class="f">Asal sekolah (opsional)<input name="csekolah" maxlength="100"></label>')+(gr?'<p class="mut" style="font-size:14px;margin-bottom:14px">Siswa lain bisa ditambahkan nanti, saat kelas dilanjutkan ke paket penuh.</p>':'');
 async function cobaKirimDaftar(f,at){
   const gr=TKP==='Guru',siswa=[];
-  for(let i=0;i<(gr?at.guru:at.ortu);i++){const nama=f['cnama'+i].value.trim();if(!nama&&!i)return toast('Isi nama siswa.','warn');if(nama)siswa.push({nama,kelas:tkKelas(f['ckelas'+i].value),sekolah:''})}
+  for(let i=0;i<(gr?at.guru:at.ortu);i++){const nama=f['cnama'+i].value.trim();if(!nama&&!i)return toast('Isi nama siswa.','warn');if(nama)siswa.push({nama,kelas:tkKelas(f['ckelas'+i].value),sekolah:gr?'':f.csekolah.value})}
   let alat=LS.get('lcc_alat');if(!alat){alat=Math.random().toString(36).slice(2)+Date.now().toString(36);LS.set('lcc_alat',alat)}
   const r=await api('cobaDaftar',{ortu:{nama:f.nama.value,wa:f.wa.value,email:f.email.value,password:f.password.value,peran:TKP,sekolah:gr?f.gsekolah.value:'',kelasNama:gr?f.gkelas.value:''},siswa,alat,ajakan:kodeAjakan(),setuju:f.setuju.checked,situs:f.situs.value});
   if(r.tolak){const ada=r.tolak==='akun';
     modal('<h3>'+(ada?'Nomor ini sudah punya akun':'Nomor ini sudah pernah ikut uji coba')+'</h3><p>'+(ada?'Uji coba gratis hanya untuk nomor yang belum punya akun. Silakan masuk dengan nomor dan password yang sudah dibuat.':'Uji coba gratis hanya sekali untuk satu nomor WhatsApp. Anda tetap bisa mendaftar paket penuh dengan nomor ini.')+'</p><div class="m-actions"><button class="btn outline" id="cb-x">Tutup</button><button class="btn primary" id="cb-ok">'+(ada?'Masuk':'Daftar paket penuh')+'</button></div>');
     $('#cb-x').onclick=closeModal;$('#cb-ok').onclick=()=>{closeModal();if(ada)return bukaTka('tka/ortu');const c=$('#tk-fd [name=cara][value=penuh]');if(c){c.checked=true;c.onchange()}};return}
-  if(!r.token)return;
+  if(!r.token)return;ukur('selesai_daftar',ukurDaftar());
   OT.set({token:r.token,nama:r.nama});bukaTka('tka/ortu',true);
   const web=(S.tkaUrl||location.origin+location.pathname)+'#/tka/siswa';
   modal('<h3>Uji coba siap dimulai</h3><p>Catat username dan PIN '+(r.akun.length>1?'tiap siswa':esc(r.akun[0].nama))+'. PIN hanya tampil sekali.</p>'+r.akun.map(a=>'<div class="cred"><b>'+esc(a.nama)+'</b><br>Username: <code>'+esc(a.username)+'</code><br>PIN: <code>'+esc(a.pin)+'</code></div>').join('')+'<p style="margin-top:12px">Waktu '+cobaLama(at.jam)+' belum berjalan. Waktunya dihitung sejak siswa pertama mulai mengerjakan.</p><div class="m-actions"><button class="btn outline" id="cb-c">'+ic('copy')+' Salin</button><button class="btn primary" id="cb-ok">Sudah saya catat</button></div>');
@@ -2958,7 +3114,7 @@ function guruBayarUI(d,lama){
   $('#tb-x').onclick=closeModal;if($('#tb-zoom'))$('#tb-zoom').onclick=$('#tb-qr').onclick=()=>pr&&pr.sibuk()?toast('Tunggu sebentar, kode sedang diperiksa.','warn'):zoomQris(d.qrisUrl,total(),'Persiapan TKA');
   f.bukti.onchange=async()=>{bukti=null;const fl=f.bukti.files[0],pv=$('#tb-pv');pv.classList.add('hidden');if(!fl)return;try{bukti=await bacaGambar(fl);pv.src=bukti.data;pv.classList.remove('hidden')}catch(e){f.bukti.value='';toast(e.message,'bad')}};
   f.onsubmit=e=>{e.preventDefault();if(!lama&&!ids.length)return toast('Pilih siswa yang dibayar.','warn');if(kurang())return toast('Akun guru minimal '+h.min+' siswa.','warn');if(pr&&pr.sibuk())return toast('Tunggu sebentar, kode sedang diperiksa.','warn');if(!bukti)return toast('Unggah bukti pembayaran terlebih dahulu.','warn');
-    withBtn(f.querySelector('[type=submit]'),async()=>{try{await T('guruBayar',{ids,kode:pr?pr.kode():'',bayarId:lama?lama.id:'',bukti,catatan:f.catatan.value});LS.del('lcc_ajak');closeModal();toast('Bukti terkirim. Menunggu pemeriksaan pengelola.','ok');tkOrtu().catch(()=>{})}catch(err){toast(err.message,'bad')}})};
+    withBtn(f.querySelector('[type=submit]'),async()=>{try{await T('guruBayar',{ids,kode:pr?pr.kode():'',bayarId:lama?lama.id:'',bukti,catatan:f.catatan.value});ukurSekali('kirim_bukti_bayar','/tka/bayar','Pembayaran');LS.del('lcc_ajak');closeModal();toast('Bukti terkirim. Menunggu pemeriksaan pengelola.','ok');tkOrtu().catch(()=>{})}catch(err){toast(err.message,'bad')}})};
 }
 async function guruRapor(d,id){
   tkMuat();scrollTo(0,0);
@@ -3000,7 +3156,7 @@ function tkBayar(d,x){
   let pr=null;pr=lama?{total:()=>lama.nominal,kode:()=>'',sibuk:()=>false}:promoUI(d,{ids:()=>[x.id],biasa:()=>h.harga,awal:tahan&&tahan.ids.join()===x.id?tahan.kode:awalKode(d),ganti:(t,s)=>{const k=$('#tb-t');if(k)k.textContent=s?'Menghitung…':rupiah(t);const w=$('#tb-wa');if(w&&!s)w.href=pesanWa(t,pr?pr.kode():'')}});
   if($('#tb-zoom'))$('#tb-zoom').onclick=$('#tb-qr').onclick=()=>pr.sibuk()?toast('Tunggu sebentar, kode sedang diperiksa.','warn'):zoomQris(d.qrisUrl,pr.total(),'Persiapan TKA');
   f.bukti.onchange=async()=>{bukti=null;const fl=f.bukti.files[0],pv=$('#tb-pv');pv.classList.add('hidden');if(!fl)return;try{bukti=await bacaGambar(fl);pv.src=bukti.data;pv.classList.remove('hidden')}catch(e){f.bukti.value='';toast(e.message,'bad')}};
-  f.onsubmit=e=>{e.preventDefault();if(pr.sibuk())return toast('Tunggu sebentar, kode sedang diperiksa.','warn');if(!bukti)return toast('Unggah bukti pembayaran terlebih dahulu.','warn');withBtn(f.querySelector('[type=submit]'),async()=>{try{await T('ortuBayar',{siswaId:x.id,kode:pr.kode(),bukti:bukti,catatan:f.catatan.value});LS.del('lcc_ajak');closeModal();toast('Bukti terkirim. Menunggu pemeriksaan pengelola.','ok');tkOrtu().catch(()=>{})}catch(err){toast(err.message,'bad')}})};
+  f.onsubmit=e=>{e.preventDefault();if(pr.sibuk())return toast('Tunggu sebentar, kode sedang diperiksa.','warn');if(!bukti)return toast('Unggah bukti pembayaran terlebih dahulu.','warn');withBtn(f.querySelector('[type=submit]'),async()=>{try{await T('ortuBayar',{siswaId:x.id,kode:pr.kode(),bukti:bukti,catatan:f.catatan.value});ukurSekali('kirim_bukti_bayar','/tka/bayar','Pembayaran');LS.del('lcc_ajak');closeModal();toast('Bukti terkirim. Menunggu pemeriksaan pengelola.','ok');tkOrtu().catch(()=>{})}catch(err){toast(err.message,'bad')}})};
 }
 
 /* ---------- Try Out Bersama ---------- */
@@ -3272,6 +3428,21 @@ function tkHasil(r){
 }
 
 /* ---------- Layar pemilik ---------- */
+/** Jumlah pengguna: angka asli, pengaturan tampil, dan tanda akun tes. */
+async function ownPengguna(buka){
+  const el=$('#pk-jml');if(!el)return;let d;
+  try{d=await O('ownerPengguna')}catch(e){if($('#pk-jml'))el.innerHTML=errBox(e.message);return}
+  if(!$('#pk-jml'))return;
+  const st=d.setelan,nyala=st.pengguna_tampil==='Ya',tampil=x=>nyala&&d.angka[x[0]]>0&&d.angka[x[0]]>=+st['pengguna_min_'+x[0]],ada=TK_JML.some(tampil);
+  el.innerHTML='<div class="panel"><div class="panel-h"><h3>Jumlah pengguna</h3><span class="tk-st '+(ada?'SIAP':'')+'">'+(!nyala?'Disembunyikan':ada?'Tampil di halaman depan':'Belum ada yang mencapai batas')+'</span></div>'+
+    '<form id="pj-f"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Pengguna</th><th class="num">Jumlah asli</th><th>Tampil mulai</th><th>Di halaman depan</th></tr></thead><tbody>'+TK_JML.map(x=>'<tr><td><b>'+x[1]+'</b></td><td class="num" data-pj="'+x[0]+'">'+d.angka[x[0]].toLocaleString('id-ID')+'</td><td><input class="inp" style="width:110px" type="number" min="0" max="999999" required name="pengguna_min_'+x[0]+'" value="'+esc(st['pengguna_min_'+x[0]])+'" aria-label="Batas minimal '+x[1]+'"></td><td>'+(tampil(x)?'Tampil':'<span class="mut">Tidak tampil</span>')+'</td></tr>').join('')+'</tbody></table></div>'+
+    '<div class="g2" style="margin-top:14px"><label class="f">Bagian jumlah pengguna<select name="pengguna_tampil"><option value="Tidak">Sembunyikan</option><option value="Ya"'+(nyala?' selected':'')+'>Tampilkan</option></select><span class="h">Perubahan jumlah tampil di halaman depan paling lama 10 menit kemudian.</span></label></div><button class="btn primary" type="submit">Simpan</button></form>'+
+    '<details id="pj-d" style="margin-top:18px"'+(buka?' open':'')+'><summary style="cursor:pointer;font-weight:700">Akun tes ('+d.akun.filter(x=>x.tes).length+' ditandai dari '+d.akun.length+' akun)</summary><p class="mut" style="margin:8px 0 12px">Tandai akun yang Anda buat untuk mencoba. Akunnya tetap bisa dipakai, hanya tidak ikut dihitung.</p>'+
+    (d.akun.length?'<div class="tbl-wrap" style="max-height:420px"><table class="tbl"><thead><tr><th>Akun</th><th>Siswa</th><th>Status</th><th></th></tr></thead><tbody>'+d.akun.map(x=>'<tr><td><b>'+esc(x.nama)+'</b> <span class="chip">'+(x.guru?'Guru':'Orang tua')+'</span><br><small class="mut">+'+esc(x.wa)+(x.sekolah?' · '+esc(x.sekolah):'')+'</small></td><td><small>'+(x.siswa.slice(0,3).map(esc).join('<br>')+(x.siswa.length>3?'<br>dan '+(x.siswa.length-3)+' lainnya':'')||'–')+'</small></td><td>'+(x.tes?'Akun tes':x.hitung?'Dihitung':'<span class="mut">Belum pernah aktif</span>')+'</td><td><button type="button" class="btn '+(x.tes?'outline':'soft')+' sm" data-tes="'+esc(x.id)+'" data-ke-tes="'+(x.tes?'':'1')+'">'+(x.tes?'Hitung lagi':'Tandai akun tes')+'</button></td></tr>').join('')+'</tbody></table></div>':'<p class="mut">Belum ada akun.</p>')+'</details></div>';
+  $('#pj-f').onsubmit=e=>{e.preventDefault();const f=e.target,s={pengguna_tampil:f.pengguna_tampil.value};TK_JML.forEach(x=>s['pengguna_min_'+x[0]]=f['pengguna_min_'+x[0]].value);
+    withBtn(f.querySelector('[type=submit]'),async()=>{try{await O('ownerSaveSetting',{setelan:s});jmlData=null;toast('Pengaturan jumlah pengguna disimpan.','ok');ownPengguna($('#pj-d').open)}catch(err){toast(err.message,'bad')}})};
+  $$('[data-tes]').forEach(b=>b.onclick=()=>withBtn(b,async()=>{try{await O('ownerAkunTes',{ortuId:b.dataset.tes,tes:!!b.dataset.keTes});jmlData=null;toast(b.dataset.keTes?'Ditandai sebagai akun tes.':'Akun dihitung lagi.','ok');await ownPengguna(true)}catch(err){toast(err.message,'bad')}}));
+}
 async function ownPTKA(){
   const d=await O('ownerPTKA'),tunggu=d.bayar.filter(x=>x.status==='Menunggu'),kurang=d.paket.filter(x=>x.terisi<x.jumlah),siapBuka=d.siap&&d.paket.length>0&&!kurang.length;
   const bdg=s=>s==='Menunggu'||s==='Belum aktif'?'<span class="badge done">'+s+'</span>':s==='Disetujui'||s==='Aktif'?'<span class="badge live" style="animation:none">'+s+'</span>':'<span class="badge bad">'+esc(s)+'</span>';
@@ -3287,10 +3458,10 @@ async function ownPTKA(){
     '<div class="stats">'+stat('inbox','o',tunggu.length,'Pembayaran menunggu')+stat('student','g',d.siswa.filter(x=>x.status==='Aktif').length,'Siswa aktif')+stat('users','',d.siswa.length,'Akun siswa')+'</div>'+
     '<div class="panel"><div class="panel-h"><h3>Pembayaran</h3><span class="mut" style="font-size:13px">Aktifkan setelah uang diterima</span></div>'+(d.bayar.length?'<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Waktu</th><th>Siswa</th><th>Orang tua / guru</th><th>Jenis</th><th>Bukti</th><th>Status</th><th></th></tr></thead><tbody>'+d.bayar.map(x=>'<tr><td style="white-space:nowrap">'+esc(tglJam(x.waktu))+'</td><td><b>'+esc(x.siswa)+'</b><br>'+(x.guru?'<small class="mut">aktif '+x.hari+' hari</small><details><summary class="mut" style="cursor:pointer;font-size:13px">Lihat nama</summary><small>'+x.daftar.map(esc).join('<br>')+'</small></details>':'<code>'+esc(x.username)+'</code>')+'</td><td>'+esc(x.ortu)+(x.guru?' <span class="chip">Guru</span><br><small class="mut">'+esc(x.sekolah)+'</small>':'')+'<br><a href="https://wa.me/'+esc(x.wa)+'" target="_blank" rel="noopener">+'+esc(x.wa)+'</a>'+(x.catatan?'<br><small class="mut">'+esc(x.catatan)+'</small>':'')+'</td><td>'+esc(x.jenis)+'<br>'+(x.promo?'<small class="mut">'+rupiah(x.hargaAwal)+'<br>Kode '+esc(x.promo)+' -'+rupiah(x.potongan)+'</small><br><b>'+rupiah(x.nominal)+'</b>':'<small class="mut">'+rupiah(x.nominal)+'</small>')+'</td><td><button class="btn soft sm" data-pbk="'+esc(x.id)+'">Lihat bukti</button></td><td>'+bdg(x.status)+(x.ket?'<br><small class="mut">'+esc(x.ket)+'</small>':'')+'</td><td style="white-space:nowrap">'+(x.status==='Menunggu'?'<button class="btn primary sm" data-pok="'+esc(x.id)+'">Aktifkan</button> <button class="btn outline sm" data-pno="'+esc(x.id)+'">Tolak</button>':'')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="mut">Belum ada pembayaran.</p>')+'</div>'+
     ''+(d.guru.length?'<div class="panel"><div class="panel-h"><h3>Guru</h3></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Guru</th><th>Sekolah</th><th class="num">Siswa</th><th></th></tr></thead><tbody>'+d.guru.map(x=>'<tr><td><b>'+esc(x.nama)+'</b><br><a href="https://wa.me/'+esc(x.wa)+'" target="_blank" rel="noopener">+'+esc(x.wa)+'</a></td><td>'+esc(x.sekolah)+(x.kelasNama?'<br><small class="mut">'+esc(x.kelasNama)+'</small>':'')+'</td><td class="num">'+x.jumlah+'</td><td style="white-space:nowrap">'+(d.siswa.some(s=>s.ortu.id===x.id&&s.berlaku)?'<button class="btn soft sm" data-pmg="'+esc(x.id)+'">'+ic('edit')+' Ubah masa aktif</button> ':'')+'<button class="btn outline sm" data-psw="'+esc(x.id)+'">Reset password</button></td></tr>').join('')+'</tbody></table></div></div>':'')+'<div class="panel"><div class="panel-h"><h3>Siswa</h3></div>'+(d.siswa.length?'<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Siswa</th><th>Kelas</th><th>Orang tua / guru</th><th>Status</th><th>Berlaku</th><th></th></tr></thead><tbody>'+d.siswa.map(x=>'<tr><td><b>'+esc(x.nama)+'</b><br><code>'+esc(x.username)+'</code></td><td>'+tkJenjang(x.kelas)+(x.sekolah?'<br><small class="mut">'+esc(x.sekolah)+'</small>':'')+'</td><td>'+esc(x.ortu.nama||'')+(x.ortu.guru?' <span class="chip">Guru</span>':'')+'<br><small class="mut">+'+esc(x.ortu.wa||'')+'</small></td><td>'+(x.coba?'<span class="chip">Uji coba</span>':bdg(x.status))+'</td><td>'+(x.berlaku?tglID(x.berlaku):'—')+'</td><td style="white-space:nowrap"><button class="btn soft sm" data-pms="'+esc(x.id)+'">'+ic('edit')+' Ubah</button> '+(x.ortu.guru?'':'<button class="btn outline sm" data-psw="'+esc(x.ortu.id||'')+'">Reset password orang tua</button>')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="mut">Belum ada siswa.</p>')+'</div>'+
-    '<div id="pk-coba"></div><div id="pk-promo"></div>'+
+    '<div id="pk-coba"></div><div id="pk-promo"></div><div id="pk-jml"></div>'+
     '<div class="panel"><div class="panel-h"><h3>Pendaftaran & harga</h3></div><form id="pk-f"><div class="g2"><label class="f">Pendaftaran<select name="tka_buka"'+(siapBuka?'':' disabled')+'><option value="Tidak">Tutup</option><option value="Ya"'+(st.tka_buka==='Ya'?' selected':'')+'>Buka</option></select></label><label class="f">Harga perdana per 30 hari (Rp)<input name="tka_harga" type="number" min="1000" step="1000" required value="'+esc(st.tka_harga)+'"></label></div>'+
     '<div class="g2"><label class="f">Harga perdana berlaku sampai<input name="tka_harga_sampai" type="date" value="'+tglIn(st.sampai)+'"><span class="h">Kosongkan bila belum ditentukan.</span></label><label class="f">Harga sesudahnya (Rp)<input name="tka_harga_normal" type="number" min="0" step="1000" value="'+esc(st.tka_harga_normal)+'"><span class="h">Tampil bila tanggal diisi, dan otomatis dipakai setelah tanggal itu.</span></label></div><div class="g2"><label class="f">Harga guru per siswa (Rp)<input name="tka_harga_guru" type="number" min="1000" step="1000" required value="'+esc(st.tka_harga_guru)+'"><span class="h">2 siswa aktif 30 hari, 6 siswa 60 hari, 10 siswa atau lebih 100 hari. Harga ini tidak ikut berubah saat harga perdana berakhir.</span></label><label class="f">Tanggal TKA SD<input name="tka_tanggal" type="date" value="'+esc(st.tka_tanggal||'')+'"><span class="h">Untuk hitung mundur di halaman siswa, orang tua, dan guru. Kosongkan untuk menyembunyikannya.</span></label></div><button class="btn primary" type="submit">Simpan</button></form></div>';
-  ownCoba();ownPromo();
+  ownCoba();ownPromo();ownPengguna();
   $('#pk-link').onclick=()=>salin((S.own&&S.own.webUrl||location.origin)+'/#/tka','Link pendaftaran');
   const isiSoal=(tombol,prog,daftar,pesan)=>{const b=$(tombol);if(b)b.onclick=()=>withBtn(b,async()=>{const g=t=>{const q=$(prog);if(q)q.textContent=t};
     try{g('Menyiapkan kelas…');await O('ownerPTKASiap');for(let i=0;i<daftar.length;i++){g('Mengisi '+daftar[i].nama+' ('+(i+1)+' dari '+daftar.length+'). Jangan tutup halaman.');await O('ownerPTKAIsi',{kode:daftar[i].kode})}toast(pesan,'ok');ownPTKA()}catch(err){g('Berhenti: '+err.message+' Klik lagi untuk melanjutkan.')}})};
